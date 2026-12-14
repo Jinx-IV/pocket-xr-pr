@@ -24,8 +24,8 @@ android {
         // 1.6.73: 273, those fixes released.
         // 1.6.87: 303, Pocket XR's own helper replaces Shizuku (299 to 302 were test builds).
         // 1.6.90: 308 (307 was the 6doftest4 test build).
-        versionCode = 308
-        versionName = "1.6.90"
+        versionCode = 313
+        versionName = "1.6.90.5-bridge3d1"
         // The Flip 7 is arm64; MediaPipe's native code for other ABIs only adds size.
         ndk { abiFilters += "arm64-v8a" }
         // 1.5.2: Google Play requires every native library to load on 16 KB memory pages. NDK r27 still links with 4 KB
