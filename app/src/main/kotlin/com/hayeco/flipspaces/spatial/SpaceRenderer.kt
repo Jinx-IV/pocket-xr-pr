@@ -6046,7 +6046,11 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             val colour = if (active) Look.ACCENT else Look.INK
             // 0.5.17: the reticle: 2.5 m out over nothing, a hover ring tweening in over
             // 0.15 s from 0.6 of its size, 0.7 while pressed.
-            val look = if (eyePass == 0) reticle.at(hover != null, pointer.pressing, frameClockMs).also { reticleLook = it } else reticleLook
+            // 1.6.91 (Crr66, 14 Dec 2026: over YouTube "an extra white ring with black borders are added. For me the circle
+            // with black border would be enough"): the ring is for buttons, the Move pill and the grab band, not a window's own
+            // content, where the window's app shows what can be pressed.
+            val ringOver = hover != null && hover.zone != PanelZone.BODY
+            val look = if (eyePass == 0) reticle.at(ringOver, pointer.pressing, frameClockMs).also { reticleLook = it } else reticleLook
             // 0.5.20: in front of whatever it covers, the launcher and menus included ([CursorDepth]).
             val at = cursorPoint(ray, hover?.distance, com.hayeco.flipspaces.core.spatial.ReticleAnim.DEFAULT_DISTANCE_M) * (1f - liftUnder(hover))
             // 0.5.26: on a close window, at the same comfortable convergence as the window.

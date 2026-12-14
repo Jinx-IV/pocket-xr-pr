@@ -24,6 +24,9 @@ object GlassesBridgeStereo {
     private const val TAG = "FlipSpaces/Display"
     private const val BIND_MS = 3000L
 
+    /** How long the glasses get to be free after this app's reader lets go, before the bridge opens them. */
+    private const val YIELD_SETTLE_MS = 300L
+
     /** The same ask again this soon is left alone: the display re-plug after a switch asks for the mode again. */
     private const val REPEAT_MS = 5_000L
 
@@ -111,7 +114,14 @@ object GlassesBridgeStereo {
             // An older bridge does not know the call: it would look like success, so its version is checked first.
             val version = b.version()
             if (version < 2) return "This Pocket XR Glasses Bridge (link version $version) cannot switch 3D: update it"
-            return b.setStereo(sbs)
+            // 1.6.91 (Crr66's Luma XR: "xr_device_provider_initialize returned -2"): this app's own VITURE reader lets go
+            // of the glasses first, or VITURE's SDK cannot open them.
+            if (HeadTracker.yieldVitureToBridge("a ${if (sbs) "3D" else "2D"} switch")) Thread.sleep(YIELD_SETTLE_MS)
+            try {
+                return b.setStereo(sbs)
+            } finally {
+                HeadTracker.vitureBackFromBridge()
+            }
         } catch (e: Exception) {
             return "The Pocket XR Glasses Bridge failed: ${e.javaClass.simpleName}: ${e.message}"
         } finally {
