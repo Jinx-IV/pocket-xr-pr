@@ -7,6 +7,7 @@ import android.hardware.usb.UsbDeviceConnection
 import android.hardware.usb.UsbEndpoint
 import android.hardware.usb.UsbInterface
 import android.hardware.usb.UsbManager
+import com.hayeco.flipspaces.core.spatial.AirCalibration
 import com.hayeco.flipspaces.core.spatial.AirImuFramer
 import com.hayeco.flipspaces.core.spatial.AirImuProtocol
 import com.hayeco.flipspaces.core.spatial.FramerCounts
@@ -91,6 +92,7 @@ class AirImuLink private constructor(
                 throw IOException("could not claim HID interface ${intf.id} (another app may hold it)")
             }
             val link = AirImuLink(manager, device, connection, intf, input, readTimeoutMs)
+            readCalibration(context, device, connection, intf, input)
             val sent = send(connection, intf, AirImuProtocol.streamCommand(on = true), readTimeoutMs)
             if (!sent) {
                 link.close()
@@ -98,6 +100,31 @@ class AirImuLink private constructor(
             }
             return link
         }
+
+        /**
+         * 1.6.94: reads the glasses' factory calibration ([AirCalibration]) while the stream is stopped, keeps it in the
+         * app's files and logs its IMU values. Read only: nothing is applied yet. A failure is logged and the stream starts
+         * as before.
+         */
+        private fun readCalibration(context: Context, device: UsbDevice, connection: UsbDeviceConnection, intf: UsbInterface, input: UsbEndpoint) {
+            val started = android.os.SystemClock.elapsedRealtime()
+            val port = object : AirCalibration.Port {
+                override fun send(packet: ByteArray) = send(connection, intf, packet, CAL_TIMEOUT_MS)
+                override fun read(buf: ByteArray) = connection.bulkTransfer(input, buf, buf.size, CAL_TIMEOUT_MS)
+            }
+            val r = AirCalibration.read(port, readsPerAnswer = 20)
+            val ms = android.os.SystemClock.elapsedRealtime() - started
+            val json = r.json
+            if (json == null) {
+                android.util.Log.w(TAG, "Air factory calibration: none read from ${glassesName(device)} (${r.why}, $ms ms)")
+                return
+            }
+            runCatching { java.io.File(context.filesDir, "air-calibration-%04x.json".format(java.util.Locale.ROOT, device.productId)).writeText(json) }
+            android.util.Log.i(TAG, "Air factory calibration from ${glassesName(device)}: ${r.why} in $ms ms; ${AirCalibration.summary(json)}")
+        }
+
+        private const val TAG = "FlipSpaces/Head"
+        private const val CAL_TIMEOUT_MS = 100
 
         private fun inEndpoint(intf: UsbInterface): UsbEndpoint? = (0 until intf.endpointCount).map { intf.getEndpoint(it) }
             .firstOrNull { it.direction == UsbConstants.USB_DIR_IN && it.type == UsbConstants.USB_ENDPOINT_XFER_INT }
