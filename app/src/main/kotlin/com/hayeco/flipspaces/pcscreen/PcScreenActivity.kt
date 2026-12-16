@@ -199,6 +199,7 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
         adoptedPending = true
         surface.visibility = View.VISIBLE
         setup.visibility = View.GONE
+        PcScreenCursor.setStreamCursorHidden(this, main, true, root, surface)
         Log.i(TAG, "the Space came back: carrying on the held stream, no reconnect")
         PcScreenSurfaces.current?.takeIf { it.isValid }?.let { moveDecoder(it, "the Space's panel") }
         startClipboard()
@@ -1119,6 +1120,7 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
         starting = false
         if (streaming) runCatching { gamepad.releaseAll() }
         streaming = false
+        if (::root.isInitialized && ::surface.isInitialized) PcScreenCursor.setStreamCursorHidden(this, main, false, root, surface)
         clip?.stop()
         clip = null
         runCatching { java.io.File(filesDir, "pc_screen_stats_${slot + 1}").delete() }
@@ -1433,6 +1435,7 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
         main.post { startClipboard() }
         main.post {
             setup.visibility = View.GONE
+            PcScreenCursor.setStreamCursorHidden(this, main, true, root, surface)
             if (lostAtMs > 0) Log.i(TAG, "reconnect: back after ${(android.os.SystemClock.uptimeMillis() - lostAtMs) / 1000} s, try $attempt")
             lostAtMs = 0
             attempt = 0
