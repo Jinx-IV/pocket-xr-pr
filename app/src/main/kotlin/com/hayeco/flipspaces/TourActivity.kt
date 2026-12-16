@@ -110,9 +110,10 @@ class TourActivity : ComponentActivity() {
                 val helper = remember(asked, helperStatus, builtIn) {
                     if (!builtIn) null
                     else HelperTour.Facts(
-                        developerOptions = HelperSetup.globalFlag(this@TourActivity, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED),
+                        developerOptions = HelperSetup.developerOptions(this@TourActivity),
                         wirelessDebugging = HelperSetup.globalFlag(this@TourActivity, HelperSetup.ADB_WIFI_ENABLED),
                         status = debugHelper() ?: helperStatus,
+                        notificationsBlocked = HelperSetup.notificationsBlocked(this@TourActivity),
                     )
                 }
                 val addon = remember(asked) { AddonInstaller.step(this@TourActivity) }

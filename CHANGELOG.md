@@ -2,6 +2,56 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.6.93: Hand tracking keeps to Google Play's rules
+
+- **Hand tracking runs in Pocket XR's glasses service.** Google Play turned down 1.6.92 because hand tracking used a
+  camera service. Pocket XR reads the glasses' camera straight over USB, so it now runs as a connected-device service,
+  like the rest of Pocket XR's glasses work. Hands start, stop and look the same as before.
+- Also in this version, from 1.6.92 (which did not reach Google Play): the trackpad keeps clear of the phone's Back,
+  Home and Recents buttons with three-button navigation.
+
+This was tried with builds and checks, not yet with a glasses camera.
+
+## 1.6.92: Trackpad clear of the phone's navigation buttons
+
+- **The trackpad's bottom row is no longer under the phone's buttons.** With three-button navigation, the phone's Back,
+  Home and Recents buttons covered the lower part of the trackpad's Back, Recenter and Home bar, so taps there went to
+  the phone. The trackpad now sits above those buttons, or beside them in landscape. Gesture navigation and the cover
+  screen look as before. Reported by dann1551.
+
+This was tried on the Android emulator, not yet on a phone.
+
+## 1.6.91: Helper setup that always asks for the pairing code
+
+- **The helper setup no longer gets stuck before the pairing code.** The code is typed into a Pocket XR notification.
+  With Pocket XR's notifications off, Set up helper opened Wireless debugging and then nothing asked for the code. This
+  showed most with Developer options already on, where pairing is the first step. The button now says **Allow
+  notifications** and opens Pocket XR's notification settings first, then **Pair with code**. The setup screen also has
+  **Pair again** for a phone whose pairing was cleared in Settings. Reported by Mutton_Chap on a Pixel 10 Fold.
+- **The PC wake relay is easier to find.** It was tucked away in the trackpad Menu's Help and more. It is now on the
+  PC screens page (Settings, then PC screens), under your PC screens, showing whether it is on. Each PC screen's Set up
+  has it too, next to Away from home. A short line says what it does: it wakes your sleeping PC when you connect from
+  away, so keep it on, on a spare phone left at home on your Wi-Fi.
+- The magnetometer yaw hold (Developer, off by default) now works through the shell helper and reads the glasses'
+  field correctly. It stays off by default.
+
+The helper setup steps were tried on the Android emulator, not yet on a phone.
+
+## 1.6.90: 6DoF on the XREAL Aura in the normal Space, and hands on VITURE
+
+- **6DoF in the Space on the Aura.** Turn off Head tracking and 3D in Pocket XR's Settings, then turn on Spatial
+  Anchor in the glasses' own menu. The glasses then hold the picture in the room as you lean in and move. Pocket XR
+  used to turn Spatial Anchor off again each time the glasses reconnected, which undid it after a re-plug. It now
+  leaves it on while Head tracking is off. With Head tracking on it still goes off, so the picture doesn't move twice.
+- Steady mode in 6DoF is unchanged and still holds the wide screen still in the room.
+- **Hand tracking on VITURE glasses with a camera.** The Luma Pro, Luma Cyber, Luma Ultra and Beast have a camera on
+  the front, which Pocket XR now picks as the glasses' hand camera. Open Hands and tap Start to point, pinch and drag.
+  Their camera carries its maker's USB id, not VITURE's, so Pocket XR now knows it by that. Not yet tried on VITURE
+  glasses, so Send logs after trying helps a lot. The plain Luma, Pro and Pro 2 have no camera.
+
+The Spatial Anchor steps were tried on a Galaxy Z Flip 7 with an XREAL Aura. Leaving it on after a re-plug, and hand
+tracking on VITURE glasses, are new and not yet tried on the glasses.
+
 ## 1.6.89: Your windows stay in the glasses while the phone is locked
 
 - **Use your windows with the phone locked.** Locking the phone hid every app window in the glasses until you

@@ -578,7 +578,7 @@
     </plurals>
     <string name="hands_could_not_save">Не удалось сохранить модель</string>
     <string name="hands_download_failed">Ошибка скачивания: %1$s</string>
-    <string name="hands_no_camera">У этих очков нет камеры для отслеживания рук (у XREAL Aura она есть). Трекпад и Пространственная мышь работают как обычно.</string>
+    <string name="hands_no_camera">У этих очков нет камеры для отслеживания рук (она есть у XREAL Aura, у XREAL One с XREAL Eye и у VITURE Luma Pro, Luma Ultra и Beast). Трекпад и Пространственная мышь работают как обычно.</string>
     <string name="hands_needs_camera_permission">Разрешение на камеру (Android требует его перед доступом к USB-камере)</string>
     <string name="hands_needs_usb_access">Доступ по USB к %1$s</string>
     <string name="hands_needs_model">Скачать модель рук MediaPipe (около 7,5 МБ, один раз)</string>
@@ -865,6 +865,7 @@
     <string name="core_settings_home">Открыть настройки</string>
     <string name="core_settings_home_hint">Перейдите в «Подключенные устройства», «Samsung DeX», включите его и вернитесь.</string>
     <string name="core_mirror_message_other">Очки в режиме дублирования, поэтому приложения не могут открыться в них. Телефон должен расширять экран на очки, а не копировать его: шаги ниже.</string>
+    <string name="mirror_only_title">Pocket XR не может открыться на этих очках</string>
     <string name="core_mirror_only_no_dex">Этот телефон только дублирует свой экран на очки. Android не даёт открыть на них ни одно приложение, даже с помощником Pocket XR. Для Pocket XR нужен Samsung DeX или телефон, который умеет расширять экран на очки.</string>
     <string name="core_settings_developer">Открыть «Для разработчиков»</string>
     <string name="core_settings_developer_hint">В разделе «Для разработчиков» включите \"Force desktop mode\", \"Enable freeform windows\", \"Force activities to be resizable\", а также \"Enable desktop experience features\", если он есть. Затем перезагрузите телефон и подключите очки. На вашем телефоне названия могут немного отличаться.</string>

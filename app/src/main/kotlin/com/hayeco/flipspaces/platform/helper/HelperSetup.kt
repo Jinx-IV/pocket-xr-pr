@@ -3,6 +3,7 @@ package com.hayeco.flipspaces.platform.helper
 import android.Manifest
 import android.app.Activity
 import android.app.ActivityOptions
+import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -61,10 +62,27 @@ object HelperSetup {
 
     /** What the phone says now. */
     fun facts(context: Context): HelperTour.Facts = HelperTour.Facts(
-        developerOptions = globalFlag(context, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED),
+        developerOptions = developerOptions(context),
         wirelessDebugging = globalFlag(context, ADB_WIFI_ENABLED),
         status = BuiltInShell.helperStatus(context),
+        notificationsBlocked = notificationsBlocked(context),
     )
+
+    /**
+     * Unreleased: whether Developer options are on, from their own setting, USB debugging and Wireless debugging
+     * ([HelperNextStep.developerOptions]); after the About phone step was already shown once, a 0 no longer holds setup up.
+     */
+    fun developerOptions(context: Context): Boolean? {
+        val flag = globalFlag(context, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED)
+        val usb = globalFlag(context, Settings.Global.ADB_ENABLED)
+        val wireless = globalFlag(context, ADB_WIFI_ENABLED)
+        val on = HelperNextStep.developerOptions(flag, usb, wireless, developerStepShown)
+        if (flag != on) Log.i(TAG, "setup: Developer options read $flag, USB debugging $usb, Wireless debugging $wireless, the step shown before $developerStepShown: taken as $on")
+        return on
+    }
+
+    /** Unreleased: About phone was opened for Developer options once since Pocket XR started. Main thread only. */
+    private var developerStepShown = false
 
     /** A 0/1 global setting, or null when it is missing or this app may not read it (some phones hide Wireless debugging's). */
     fun globalFlag(context: Context, name: String): Boolean? = runCatching {
@@ -87,8 +105,18 @@ object HelperSetup {
         return true
     }
 
+    /**
+     * The pairing notification cannot show: notifications refused or switched off for Pocket XR, or its pairing channel
+     * switched off. Then Wireless debugging would open and nothing would ask for the code.
+     */
+    fun notificationsBlocked(context: Context): Boolean = runCatching {
+        val manager = context.getSystemService(NotificationManager::class.java)
+        !manager.areNotificationsEnabled() ||
+            manager.getNotificationChannel(AdbPairing.CHANNEL)?.importance == NotificationManager.IMPORTANCE_NONE
+    }.getOrDefault(false)
+
     private fun needsNotificationsFor(step: HelperNextStep.Step) =
-        step == HelperNextStep.Step.DEVELOPER_OPTIONS || step == HelperNextStep.Step.PAIR
+        step == HelperNextStep.Step.DEVELOPER_OPTIONS || step == HelperNextStep.Step.NOTIFICATIONS || step == HelperNextStep.Step.PAIR
 
     /** The button: does the next missing step. [from] is for the log. */
     fun go(context: Context, from: String) {
@@ -106,17 +134,17 @@ object HelperSetup {
             HelperNextStep.Step.READY -> stopWatching("the helper runs")
             HelperNextStep.Step.STARTING -> Unit
             HelperNextStep.Step.DEVELOPER_OPTIONS -> {
+                developerStepShown = true
                 hint(app, step, facts)
                 openAboutPhone(app)
                 watch(app, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED) { go(app, "Developer options turned on") }
             }
-            HelperNextStep.Step.PAIR -> {
-                stopWatching("pairing next")
-                // The listener first, so the code is caught however quickly it is shown.
-                AdbPairing.begin(app)
+            HelperNextStep.Step.NOTIFICATIONS -> {
+                stopWatching("notifications first")
                 hint(app, step, facts)
-                openWirelessDebugging(app)
+                openNotificationSettings(app)
             }
+            HelperNextStep.Step.PAIR -> pair(app, facts)
             HelperNextStep.Step.WIRELESS_DEBUGGING -> {
                 hint(app, step, facts)
                 openWirelessDebugging(app)
@@ -127,6 +155,30 @@ object HelperSetup {
                 start(app, bringBack = false, from = from)
             }
         }
+    }
+
+    /**
+     * "Pair again" on the setup screen: pairing by hand on a paired phone (Wireless debugging forgot Pocket XR). The
+     * notification still has to be able to show, so blocked notifications are sent to their settings first.
+     */
+    fun pairAgain(context: Context) {
+        val app = context.applicationContext
+        val facts = facts(app)
+        Log.i(TAG, "setup: pair again (${facts.status}, notifications blocked ${facts.notificationsBlocked})")
+        if (facts.notificationsBlocked) {
+            hint(app, HelperNextStep.Step.NOTIFICATIONS, facts)
+            openNotificationSettings(app)
+        } else {
+            pair(app, facts.copy(status = HelperStatus.NOT_PAIRED))
+        }
+    }
+
+    private fun pair(app: Context, facts: HelperTour.Facts) {
+        stopWatching("pairing next")
+        // The listener first, so the code is caught however quickly it is shown.
+        AdbPairing.begin(app)
+        hint(app, HelperNextStep.Step.PAIR, facts)
+        openWirelessDebugging(app)
     }
 
     /** From [AdbPairing] once the code is accepted: start at once and come back, with no Start tap. */
@@ -243,10 +295,20 @@ object HelperSetup {
     @StringRes
     fun hintText(hint: HelperNextStep.Hint): Int? = when (hint) {
         HelperNextStep.Hint.TAP_BUILD_NUMBER -> R.string.helper_setup_next_developer
+        HelperNextStep.Hint.ALLOW_NOTIFICATIONS -> R.string.helper_setup_next_notifications
         HelperNextStep.Hint.TURN_ON_WIRELESS_THEN_PAIR -> R.string.helper_setup_next_pair_wireless_off
         HelperNextStep.Hint.PAIR_WITH_CODE -> R.string.helper_setup_next_pair
         HelperNextStep.Hint.TURN_ON_WIRELESS -> R.string.helper_setup_next_wireless
         HelperNextStep.Hint.NONE -> null
+    }
+
+    /** The one button's words, on the tour and the setup screen. */
+    @StringRes
+    fun buttonText(button: HelperNextStep.Button): Int = when (button) {
+        HelperNextStep.Button.SET_UP -> R.string.spatial_fix_get_shizuku_helper
+        HelperNextStep.Button.ALLOW_NOTIFICATIONS -> R.string.helper_setup_button_notifications
+        HelperNextStep.Button.PAIR -> R.string.helper_setup_button_pair
+        HelperNextStep.Button.START -> R.string.spatial_fix_open_shizuku_helper
     }
 
     /**
@@ -273,6 +335,27 @@ object HelperSetup {
         if (startOnPhone(app, intent)) return
         if (startOnPhone(app, Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))) return
         startOnPhone(app, Intent(Settings.ACTION_SETTINGS))
+    }
+
+    /**
+     * Pocket XR's notification settings: the pairing channel's page when only that channel is off, else the app's.
+     * Returning to the tour or setup screen reads them again.
+     */
+    private fun openNotificationSettings(app: Context) {
+        val manager = app.getSystemService(NotificationManager::class.java)
+        val channelOff = manager.areNotificationsEnabled() &&
+            manager.getNotificationChannel(AdbPairing.CHANNEL)?.importance == NotificationManager.IMPORTANCE_NONE
+        val intent = if (channelOff) {
+            Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, app.packageName)
+                .putExtra(Settings.EXTRA_CHANNEL_ID, AdbPairing.CHANNEL)
+        } else {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, app.packageName)
+        }
+        Log.i(TAG, "setup: opening ${if (channelOff) "the pairing channel's" else "Pocket XR's"} notification settings")
+        if (!startOnPhone(app, intent)) {
+            startOnPhone(app, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", app.packageName, null)))
+        }
     }
 
     /** The setup screen; with [go], it does the next step as soon as it opens. */

@@ -613,8 +613,12 @@ object GlassesCameraProvider {
             Log.i(TAG, "Streaming ${choice.label}" + when {
                 ultra -> " (XREAL Air 2 Ultra: camera 0 of the grey pair, unscrambled)"
                 XrealEyeCamera.isOneSeries(device.vendorId, device.productId) -> " (XREAL Eye on a One series pair)"
+                GlassesUsb.isVitureCamera(device.vendorId, device.productId) -> " (VITURE glasses camera)"
                 else -> ""
             })
+            if (GlassesUsb.isVitureCamera(device.vendorId, device.productId)) {
+                Log.i(TAG, "VITURE camera formats: " + streaming.formats.joinToString(" | ") { f -> f.label + ": " + f.frames.joinToString(", ") { it.label } })
+            }
             val eye = XrealEyeCamera.isOneSeries(device.vendorId, device.productId)
             if (eye) Log.i(TAG, "XREAL Eye formats: " + streaming.formats.joinToString(" | ") { f -> f.label + ": " + f.frames.joinToString(", ") { it.label } })
             // 8 December 2026: the XREAL Eye gets its own low hand and far hand limits (HandFeed).
@@ -717,7 +721,14 @@ object GlassesCameraProvider {
                     }
                 },
                 // 8 December 2026: the Eye's exposure for hands, not the window (EyeExposure).
-                afterCommit = { session -> if (eye) com.hayeco.flipspaces.hands.uvc.EyeExposure.apply(context, session) },
+                // 16 December 2026: other glasses cameras (not XREAL's) get auto exposure if they start in manual
+                // (CameraExposure; a Luma Ultra's hands preview was near black). XREAL cameras are left as they were.
+                afterCommit = { session ->
+                    when {
+                        eye -> com.hayeco.flipspaces.hands.uvc.EyeExposure.apply(context, session)
+                        device.vendorId != XrealEyeCamera.XREAL_VENDOR -> com.hayeco.flipspaces.hands.uvc.CameraExposure.apply(session)
+                    }
+                },
             )
             if (!stopRequested) throw UsbLinkLostException("The camera stream ended")
         } finally {

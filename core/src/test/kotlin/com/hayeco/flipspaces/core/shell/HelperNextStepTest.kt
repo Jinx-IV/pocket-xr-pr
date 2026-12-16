@@ -85,4 +85,49 @@ class HelperNextStepTest {
         assertFalse(HelperNextStep.showSteps(f))
         assertEquals(Hint.NONE, HelperNextStep.hint(Step.READY, f))
     }
+
+    @Test fun developerOptionsAlreadyOnSaysPairWithCode() {
+        // Mutton_Chap, Pixel 10 Fold: Developer options were on before Pocket XR, so pairing is the first thing to do.
+        val f = facts(dev = true, wifi = false, status = HelperStatus.NOT_PAIRED)
+        assertEquals(Button.PAIR, HelperNextStep.button(f))
+        assertFalse(HelperNextStep.canPairAgain(f))
+    }
+
+    @Test fun blockedNotificationsComeBeforePairing() {
+        // The code is typed into a notification: with them blocked, Wireless debugging would open and nothing would ask.
+        val f = Facts(true, true, HelperStatus.NOT_PAIRED, notificationsBlocked = true)
+        assertEquals(Step.NOTIFICATIONS, HelperNextStep.next(f))
+        assertEquals(Hint.ALLOW_NOTIFICATIONS, HelperNextStep.hint(Step.NOTIFICATIONS, f))
+        assertEquals(Button.ALLOW_NOTIFICATIONS, HelperNextStep.button(f))
+        assertNull(HelperNextStep.watch(Step.NOTIFICATIONS))
+        // Allowed again: pairing next.
+        assertEquals(Step.PAIR, HelperNextStep.next(f.copy(notificationsBlocked = false)))
+    }
+
+    @Test fun developerOptionsStillComeFirstWithNotificationsBlocked() {
+        val f = Facts(false, false, HelperStatus.NOT_PAIRED, notificationsBlocked = true)
+        assertEquals(Step.DEVELOPER_OPTIONS, HelperNextStep.next(f))
+        assertEquals(Button.SET_UP, HelperNextStep.button(f))
+    }
+
+    @Test fun blockedNotificationsDoNotStopAPairedPhone() {
+        val f = Facts(true, true, HelperStatus.STOPPED, notificationsBlocked = true)
+        assertEquals(Step.START, HelperNextStep.next(f))
+        assertEquals(Button.START, HelperNextStep.button(f))
+        assertTrue(HelperNextStep.canPairAgain(f))
+    }
+
+    @Test fun developerOptionsCountAsOnWhenDebuggingIsOn() {
+        // 1.6.92 tester: the setting read 0 although Developer options showed as on, so setup stopped at that step.
+        assertEquals(true, HelperNextStep.developerOptions(flag = false, usbDebugging = true, wirelessDebugging = null))
+        assertEquals(true, HelperNextStep.developerOptions(flag = null, usbDebugging = null, wirelessDebugging = true))
+        assertEquals(true, HelperNextStep.developerOptions(flag = true, usbDebugging = false, wirelessDebugging = false))
+    }
+
+    @Test fun developerOptionsOffStaysOffUntilTheStepWasShown() {
+        assertEquals(false, HelperNextStep.developerOptions(flag = false, usbDebugging = false, wirelessDebugging = false))
+        // After Settings was opened once, a flag that still reads 0 no longer holds setup at this step.
+        assertNull(HelperNextStep.developerOptions(flag = false, usbDebugging = false, wirelessDebugging = false, shownOnce = true))
+        assertNull(HelperNextStep.developerOptions(flag = null, usbDebugging = null, wirelessDebugging = null))
+    }
 }

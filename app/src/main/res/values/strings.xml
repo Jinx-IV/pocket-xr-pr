@@ -698,7 +698,7 @@
     <string name="hands_download_failed">Download failed: %1$s</string>
 
     <!-- Hand tracking status and notification -->
-    <string name="hands_no_camera">These glasses have no camera for hand tracking (the XREAL Aura has one, and so does an XREAL One or One Pro with the XREAL Eye). The trackpad and Spatial Mouse work as usual.</string>
+    <string name="hands_no_camera">These glasses have no camera for hand tracking (the XREAL Aura has one, and so do an XREAL One or One Pro with the XREAL Eye and the VITURE Luma Pro, Luma Ultra and Beast). The trackpad and Spatial Mouse work as usual.</string>
     <string name="hands_eye_turning_on">Turning on the XREAL Eye camera. The glasses leave USB for a few seconds and come back with it.</string>
     <string name="hands_eye_not_turned_on">The XREAL Eye camera could not be turned on (%1$s)</string>
     <string name="hands_eye_settling">The XREAL Eye camera is on. Letting it settle for a few seconds before hand tracking starts.</string>
@@ -1075,6 +1075,7 @@
     <string name="core_settings_home">Open Settings</string>
     <string name="core_settings_home_hint">Go to Connected devices, Samsung DeX, turn it on, then come back.</string>
     <string name="core_mirror_message_other">The glasses are in mirror mode, so apps can\'t open on them. Your phone has to extend its screen to the glasses instead of copying it: the steps are below.</string>
+    <string name="mirror_only_title">Pocket XR can\'t open on these glasses</string>
     <string name="core_mirror_only_no_dex">This phone only mirrors its screen to the glasses. Android won\'t let any app open on them, not even with the Pocket XR helper. Pocket XR needs Samsung DeX or a phone that can extend its screen to the glasses.</string>
     <string name="core_settings_developer">Open Developer options</string>
     <string name="core_settings_developer_hint">In Developer options, turn on \"Force desktop mode\", \"Enable freeform windows\" and \"Force activities to be resizable\", and \"Enable desktop experience features\" if you see it. Then restart the phone and plug in the glasses. Your phone may name them a little differently.</string>

@@ -89,7 +89,8 @@ This list only says what someone has actually seen working. Thanks to everyone w
 | Other glasses | Help wanted. Windows are drawn with plain fallbacks; head tracking works only if they send it the way a known model does. |
 
 Hand tracking works on the XREAL Aura. On the XREAL One series it comes through the XREAL Eye camera add-on, in test
-builds for now (it works for @MrPopkorn and gets steadier with each build). Since 1.6.9 the XREAL Air 2 Ultra can try
+builds for now (it works for @MrPopkorn and gets steadier with each build). From 1.6.90 VITURE glasses with a camera (Luma Pro, Luma Cyber, Luma Ultra
+and Beast) can try it through that camera; not yet tried on them. Since 1.6.9 the XREAL Air 2 Ultra can try
 it too, through its grey tracking cameras; that is experimental and not yet seen working. **Aura firmware 16.1.04
 turns the camera off for phones** (the puck still uses it), so on that firmware hand tracking can't see your hands,
 and no setting from the phone turns it back on. Everything else works. If you use hand tracking, hold off on updating
@@ -161,9 +162,12 @@ Other phones with video out should work. Own glasses or a phone not marked as co
 I wanted to get 1.0 into people's hands rather than wait until everything was done, so some big pieces are left open
 on purpose. These are the ones I'm most excited to see the community build:
 
-- **6DoF tracking.** Pocket XR follows your head turning (3DoF), and on the XREAL Aura Steady mode holds in 6DoF
-  (1.4.0). 6DoF all around you, on more glasses, is open: docs/6DOF-PLAN.md says where a head position can come from
-  on each pair, and the app already carries one through the Space.
+- **6DoF tracking.** Pocket XR follows your head turning (3DoF). On the XREAL Aura, **Steady mode in 6DoF** (on in
+  Settings) holds the wide screen still in the room as you lean in and move (1.4.0). For 6DoF in the normal Space on the
+  Aura, turn off Head tracking and 3D in Pocket XR's Settings, then turn on **Spatial Anchor** in the glasses' own menu.
+  The glasses then hold the picture in front of you in 6DoF. 6DoF all around you, on more glasses, is open:
+  docs/6DOF-PLAN.md says where a head position can come from on each pair, and the app already carries one through the
+  Space.
 - **Hand tracking on the One series**, through the XREAL Eye camera add-on: it works in test builds and is getting
   ready for a release.
 - **More glasses and phones.** Testing and Glasses reports from anything under "Early or experimental support", and
