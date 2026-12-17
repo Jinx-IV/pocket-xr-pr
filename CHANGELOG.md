@@ -2,6 +2,16 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.6.95: A hint for YouTube's full player with Fit video
+
+- **Pocket XR now says how to leave YouTube's full player.** With Fit video on, an app is laid out as if on a phone
+  held sideways, and at that size YouTube keeps its player full. Pressing Back or YouTube's own exit button left the
+  full player for a moment, then it came straight back. Now the first Back on a Fit video window shows a short note:
+  Fit video keeps the player full, and pressing Fit video again leaves it. Reported by Crr66.
+- Send logs now also records what the app asks for just after Back, to help pin down the rest.
+
+This was tried with builds and checks, not yet on glasses.
+
 ## 1.6.94: Helper setup past Developer options, and a smoother trackpad
 
 - **The helper setup no longer stops at Developer options.** On some phones Developer options showed as on, but
