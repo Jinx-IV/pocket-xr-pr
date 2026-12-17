@@ -64,6 +64,7 @@
     <string name="space_task_bluetooth_access">Bluetooth 访问权限</string>
     <string name="space_fit_video_on">适配视频：16:9，手机布局</string>
     <string name="space_fit_video_off">适配视频已关闭</string>
+    <string name="space_fit_video_back_hint">适配视频会让播放器保持全屏。再按一次适配视频即可退出。</string>
     <string name="space_lock_screens_on">锁定屏幕已开启</string>
     <string name="space_shape">形状 %1$s</string>
     <string name="space_pick_app_for">为 %1$s 选择应用</string>

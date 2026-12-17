@@ -68,6 +68,7 @@
     <string name="space_task_bluetooth_access">Accès Bluetooth</string>
     <string name="space_fit_video_on">Ajuster la vidéo : 16:9, mise en page du téléphone</string>
     <string name="space_fit_video_off">Ajuster la vidéo désactivé</string>
+    <string name="space_fit_video_back_hint">Ajuster la vidéo garde le lecteur en plein écran. Appuyez de nouveau sur Ajuster la vidéo pour en sortir.</string>
     <string name="space_lock_screens_on">Verrouiller les écrans est activé</string>
     <string name="space_shape">Format %1$s</string>
     <string name="space_pick_app_for">Choisissez une app pour %1$s</string>

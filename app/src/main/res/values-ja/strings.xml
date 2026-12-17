@@ -64,6 +64,7 @@
     <string name="space_task_bluetooth_access">Bluetooth へのアクセス</string>
     <string name="space_fit_video_on">動画に合わせる: 16:9、スマホのレイアウト</string>
     <string name="space_fit_video_off">動画に合わせる: オフ</string>
+    <string name="space_fit_video_back_hint">「動画に合わせる」ではプレーヤーが全面表示のままです。もう一度「動画に合わせる」を押すと解除されます。</string>
     <string name="space_lock_screens_on">画面のロックがオンです</string>
     <string name="space_shape">形 %1$s</string>
     <string name="space_pick_app_for">%1$s 用のアプリを選択</string>

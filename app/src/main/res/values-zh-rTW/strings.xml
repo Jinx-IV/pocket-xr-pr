@@ -64,6 +64,7 @@
     <string name="space_task_bluetooth_access">Bluetooth 存取權</string>
     <string name="space_fit_video_on">影片填滿：16:9，手機版面配置</string>
     <string name="space_fit_video_off">影片填滿已關閉</string>
+    <string name="space_fit_video_back_hint">影片填滿會讓播放器維持全螢幕。再按一次影片填滿即可結束。</string>
     <string name="space_lock_screens_on">鎖定螢幕已開啟</string>
     <string name="space_shape">形狀 %1$s</string>
     <string name="space_pick_app_for">為 %1$s 選擇應用程式</string>

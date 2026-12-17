@@ -89,6 +89,7 @@
     <string name="space_task_bluetooth_access">Bluetooth access</string>
     <string name="space_fit_video_on">Fit video: 16:9, phone layout</string>
     <string name="space_fit_video_off">Fit video off</string>
+    <string name="space_fit_video_back_hint">Fit video keeps the player full. Press Fit video again to leave it.</string>
     <string name="space_lock_screens_on">Lock screens is on</string>
     <!-- %1$s: a window shape, such as 16:9 -->
     <string name="space_shape">Shape %1$s</string>

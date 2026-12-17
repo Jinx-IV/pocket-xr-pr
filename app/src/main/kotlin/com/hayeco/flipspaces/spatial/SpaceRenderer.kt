@@ -155,6 +155,9 @@ private class PanelGl(var panel: SpacePanel, private val frames: PanelDrain, bro
     /** 0.5.24: when Fit video was last pressed (the same 1 s debounce as Wide view). */
     var fitToggledMs = 0L
 
+    /** Unreleased (Crr66): Fit video's Back hint has shown on this window ([com.hayeco.flipspaces.core.spatial.VideoFit.backHint]). */
+    var fitBackHinted = false
+
     /** 0.5.23: a released resize waits for the app's own size to be read ([com.hayeco.flipspaces.core.spatial.PanelFit]); the nudges sent since. */
     var fitArmed = false
     var fitNudges = 0
@@ -3879,6 +3882,17 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
 
     private fun sendBack(p: PanelGl, display: Int) {
         Log.i(PANEL_TAG, "Back on panel ${p.panel.id} ${p.panel.label}")
+        // Unreleased (Crr66, S20 + Luma XR on bridge3d1: YouTube's full player "back or the exit button just work for a
+        // split second, then it switches back"): with Fit video on, the app is laid out at a phone's width held sideways,
+        // where YouTube keeps its player full. Once per window, say how to leave it, and read what the app asks for soon
+        // after, so the next logs show whether it asked for portrait.
+        val now = SystemClock.uptimeMillis()
+        if (com.hayeco.flipspaces.core.spatial.VideoFit.backHint(appDensity.isVideo(p.panel.packageName), p.fitBackHinted)) {
+            p.fitBackHinted = true
+            Log.i(PANEL_TAG, "panel ${p.panel.id} ${p.panel.label}: Back with Fit video on: the app is laid out as a phone held sideways, so a video app may put its player full again; hint shown")
+            showNotice(p, str(R.string.space_fit_video_back_hint), now)
+        }
+        if (appDensity.isVideo(p.panel.packageName)) shapeSoon(p, FIT_BACK_SHAPE_MS)
         val down = SystemClock.uptimeMillis()
         listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP).forEach { action ->
             PanelHost.key(display, action, KeyRouting.KEYCODE_BACK, 0, 0, down) { problem = str(R.string.space_problem_back, p.panel.label, it) }
@@ -6528,6 +6542,9 @@ private const val PIN_NOTICE_MS = 2_000L
 
 /** 0.5.22: the first read of what an app asks for, after its launch or a new display size. */
 private const val SHAPE_AFTER_LAUNCH_MS = 1_500L
+
+/** Unreleased (Crr66): what a Fit video window's app asks for is read this soon after a Back. */
+private const val FIT_BACK_SHAPE_MS = 400L
 
 /** 0.5.21: the least time between two reads of what the apps ask for, over every window (each read is a dumpsys). */
 private const val SHAPE_GAP_MS = 2_000L

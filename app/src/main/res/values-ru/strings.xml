@@ -70,6 +70,7 @@
     <string name="space_task_bluetooth_access">Доступ к Bluetooth</string>
     <string name="space_fit_video_on">Вписать видео: 16:9, раскладка телефона</string>
     <string name="space_fit_video_off">Вписать видео: выкл.</string>
+    <string name="space_fit_video_back_hint">«Вписать видео» держит плеер на весь экран. Нажмите «Вписать видео» ещё раз, чтобы выйти.</string>
     <string name="space_lock_screens_on">Блокировка экранов включена</string>
     <string name="space_shape">Форма %1$s</string>
     <string name="space_pick_app_for">Выберите приложение для %1$s</string>
