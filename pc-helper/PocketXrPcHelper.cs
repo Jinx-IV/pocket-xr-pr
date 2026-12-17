@@ -21,7 +21,8 @@
 // A phone is allowed once on the PC (pair); its token is enough after that. Tokens live in
 // %APPDATA%\PocketXR\pc-helper.json; "Forget phones" in the tray menu clears them.
 //
-// Installs itself: run from anywhere, it copies itself to %LOCALAPPDATA%\PocketXR\PcHelper and starts with Windows.
+// Installs itself: run from anywhere, it copies itself to %LOCALAPPDATA%\PocketXR\PcHelper, starts with Windows and adds
+// itself to the Start menu (so Windows search finds it). Opened again while it runs, it shows a tray balloon.
 //
 // PC screens: the PC screens setup (pc-screens\PocketXR-PC-Screens.ps1) is built in, run from the tray menu or when a
 // phone asks; it saves Apollo's web login for this helper (DPAPI, this Windows user only), so the helper can type
@@ -62,22 +63,44 @@ namespace PocketXr
             if (Install.Here(args)) return;
             bool created = false;
             Mutex mutex = null;
-            // The copy that just installed this one may still be closing: wait for it a moment.
-            for (int i = 0; i < 50 && !created; i++)
+            // The copy that just installed this one may still be closing: wait for it a moment. Opened any other way (the
+            // Start menu, a double-click) while a helper already runs, this copy asks that one to say where it is, and ends.
+            int tries = args.Contains("--installed") ? 50 : 1;
+            for (int i = 0; i < tries && !created; i++)
             {
                 if (mutex != null) mutex.Dispose();
                 mutex = new Mutex(true, "Global\\PocketXrPcHelper", out created);
-                if (!created) Thread.Sleep(100);
+                if (!created && i + 1 < tries) Thread.Sleep(100);
             }
             using (mutex)
             {
-                if (!created) return;
+                if (!created) { AlreadyRunning.Tell(); return; }
+                Install.AddToStartMenu();
                 // Installed just now: it starts with Windows from here on (the menu can turn that off).
                 if (args.Contains("--installed")) Install.SetStartWithWindows(true);
                 Log.Line("started from " + Application.ExecutablePath + (Install.StartsWithWindows ? ", starts with Windows" : ""));
                 Application.EnableVisualStyles();
                 Application.Run(new Tray());
             }
+        }
+    }
+
+    /// <summary>A second copy, opened while a helper runs, asks the running one to show where it is (a tray balloon).</summary>
+    static class AlreadyRunning
+    {
+        const string EventName = "Local\\PocketXrPcHelperShow";
+
+        public static void Tell()
+        {
+            try { using (var e = EventWaitHandle.OpenExisting(EventName)) e.Set(); }
+            catch (Exception e) { Log.Line("already running, could not tell it: " + e.Message); }
+        }
+
+        /** Runs show on the tray's own thread each time another copy is opened. */
+        public static void Listen(SynchronizationContext ui, Action show)
+        {
+            var signal = new EventWaitHandle(false, EventResetMode.AutoReset, EventName);
+            new Thread(() => { while (signal.WaitOne()) ui.Post(_ => show(), null); }) { IsBackground = true, Name = "show" }.Start();
         }
     }
 
@@ -119,6 +142,36 @@ namespace PocketXr
             {
                 Log.Line("install: " + e.Message);
                 return false;
+            }
+        }
+
+        /** The Start menu entry, so Windows search finds the helper. Made when it is missing; left alone after that. */
+        public static readonly string StartMenuLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), RunName + ".lnk");
+
+        public static void AddToStartMenu()
+        {
+            if (File.Exists(StartMenuLink)) return;
+            object shell = null, link = null;
+            try
+            {
+                var flags = System.Reflection.BindingFlags.InvokeMethod;
+                var set = System.Reflection.BindingFlags.SetProperty;
+                Type type = Type.GetTypeFromProgID("WScript.Shell");
+                shell = Activator.CreateInstance(type);
+                link = type.InvokeMember("CreateShortcut", flags, null, shell, new object[] { StartMenuLink });
+                Type lt = link.GetType();
+                lt.InvokeMember("TargetPath", set, null, link, new object[] { Exe });
+                lt.InvokeMember("WorkingDirectory", set, null, link, new object[] { Dir });
+                lt.InvokeMember("IconLocation", set, null, link, new object[] { Exe + ",0" });
+                lt.InvokeMember("Description", set, null, link, new object[] { "Lets Pocket XR start SteamVR and PC screens from your phone" });
+                lt.InvokeMember("Save", flags, null, link, null);
+                Log.Line("added to the Start menu: " + StartMenuLink);
+            }
+            catch (Exception e) { Log.Line("start menu: " + e.Message); }
+            finally
+            {
+                if (link != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(link);
+                if (shell != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(shell);
             }
         }
 
@@ -995,6 +1048,7 @@ namespace PocketXr
             new Thread(Discovery) { IsBackground = true, Name = "discovery" }.Start();
             new Thread(Requests) { IsBackground = true, Name = "requests" }.Start();
             SoundKeeper.Start();
+            AlreadyRunning.Listen(ui, () => Balloon("Already running. Its menu is on the Pocket XR icon by the clock (under ^ if it's hidden)."));
             Log.Line("listening on port " + Port);
             Balloon(Environment.GetCommandLineArgs().Contains("--installed")
                 ? "Installed. It starts with Windows, and Pocket XR can now start SteamVR from your phone."
