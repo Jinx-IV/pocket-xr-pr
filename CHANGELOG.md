@@ -2,6 +2,16 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.6.96: One pointer over your PC screens
+
+- **Only your PC's pointer shows over a PC screen on Android XR.** Android's own pointer was drawn on top of a
+  streaming PC screen, so you saw two. Pocket XR now hides Android's pointer over the stream while it plays, and brings
+  it back when the stream stops. Contributed by Jinx-IV, and tried on an XREAL Aura with its Android XR puck.
+- **PC screens are more careful about connections.** A PC screen now opens only for a computer picked in Pocket XR
+  itself, and saved pairings are reused only over a secure connection.
+
+The pointer change was tried on the Aura. The connection change was tried with builds and checks, not yet on glasses.
+
 ## 1.6.95: A hint for YouTube's full player with Fit video
 
 - **Pocket XR now says how to leave YouTube's full player.** With Fit video on, an app is laid out as if on a phone
