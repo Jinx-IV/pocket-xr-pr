@@ -159,7 +159,7 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
         // A stream held while the Space reopened (the glasses switching 2D and 3D): carried on here, no reconnect.
         // Else, paired before: straight to the PC's screen, nothing to tap.
         val held = PcScreenParked.take()
-        val chosen = if (savedInstanceState == null) intent?.getStringExtra(PcScreenSlots.EXTRA_CHOOSE) else null
+        val chosen = if (savedInstanceState == null) chosenFrom(intent) else null
         if (held != null) adopt(held)
         else if (chosen != null) chooseFromHome(chosen)
         else if (store.paired && savedInstanceState == null) connect()
@@ -171,11 +171,20 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
         if (store.paired && PcScreenAddress.parse(address) == PcScreenAddress.parse(store.address)) connect() else choose(address)
     }
 
+    /** A computer chosen by Pocket XR's own XR home; a choice from any other app (no key, [PcScreenChooseKey]) is ignored. */
+    private fun chosenFrom(intent: android.content.Intent?): String? {
+        val chosen = PcScreenChooseKey.chosen(this, intent)
+        if (chosen == null && intent?.hasExtra(PcScreenSlots.EXTRA_CHOOSE) == true) {
+            Log.w(TAG, "a computer choice without Pocket XR's key: ignored")
+        }
+        return chosen
+    }
+
     /** singleTask: the XR home choosing a computer for this PC screen while its window is already open. */
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        val chosen = intent.getStringExtra(PcScreenSlots.EXTRA_CHOOSE) ?: return
+        val chosen = chosenFrom(intent) ?: return
         if (connection == null && !starting) chooseFromHome(chosen)
         else Log.i(TAG, "the XR home chose $chosen, but PC screen ${slot + 1} is already streaming: kept")
     }
@@ -317,7 +326,8 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
         for (cert in certs) {
             val ok = runCatching {
                 val http = NvHTTP(tuple(address), 0, store.uniqueId, cert, crypto)
-                val info = http.getServerInfo(true)
+                // HTTPS only, with this certificate: the plain-HTTP fallback would let any host answer "paired".
+                val info = http.getServerInfoHttpsOnly(true)
                 if (http.getPairState(info) != PairingManager.PairState.PAIRED) return@runCatching false
                 store.savePairing(address, http.getHttpsPort(info), cert, macOf(info))
                 Log.i(TAG, "pairing: $address already knows this phone; saved without a PIN")
@@ -658,7 +668,7 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
                 val cert = http.pairingManager.pairedCert
                 if (result == PairingManager.PairState.PAIRED && cert != null) {
                     // The MAC (for Wake-on-LAN) only comes over HTTPS to a paired phone.
-                    val secure = runCatching { NvHTTP(tuple(address), details.httpsPort, store.uniqueId, cert, crypto).getServerInfo(true) }.getOrNull()
+                    val secure = runCatching { NvHTTP(tuple(address), details.httpsPort, store.uniqueId, cert, crypto).getServerInfoHttpsOnly(true) }.getOrNull()
                     store.savePairing(address, details.httpsPort, cert, secure?.let { macOf(it) })
                     if (store.pcName == null) store.pcName = details.name
                     val other = sharedWith(address)

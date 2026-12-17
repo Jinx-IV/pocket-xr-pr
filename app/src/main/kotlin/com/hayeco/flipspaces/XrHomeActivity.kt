@@ -165,7 +165,7 @@ class XrHomeActivity : ComponentActivity() {
         Log.i(TAG, "XR home: opens PC screen ${slot + 1}")
         try {
             val i = Intent().setClassName(packageName, PcScreenSlots.activity(slot)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (choose != null) i.putExtra(PcScreenSlots.EXTRA_CHOOSE, choose)
+            if (choose != null) com.hayeco.flipspaces.pcscreen.PcScreenChooseKey.put(this, i, choose)
             startActivity(i)
         } catch (e: RuntimeException) {
             Log.w(TAG, "XR home: PC screen ${slot + 1} did not open: ${e.message}")
