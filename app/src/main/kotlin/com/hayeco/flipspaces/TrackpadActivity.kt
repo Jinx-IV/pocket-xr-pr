@@ -614,6 +614,7 @@ class TrackpadActivity : Activity(), PadHost {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             (backCallback as? OnBackInvokedCallback)?.let { onBackInvokedDispatcher.unregisterOnBackInvokedCallback(it) }
         }
+        setupWork.shutdown()
         super.onDestroy()
     }
 
@@ -1308,7 +1309,8 @@ class TrackpadActivity : Activity(), PadHost {
 
     /** The glasses plugged in, else the ones the Space last ran on (the model from their display's EDID). */
     private fun checkTarget(): Pair<com.hayeco.flipspaces.core.spatial.GlassesModel, Plugged?>? {
-        val p = plugged()
+        // 1.6.94 (Play ANR): the glasses seen by the last check off the main thread, not UsbManager here.
+        val p = lastPlugged
         val model = p?.model ?: spaceStore.model.takeIf { it != com.hayeco.flipspaces.core.spatial.GlassesModel.UNKNOWN } ?: return null
         return model to p
     }
@@ -1345,19 +1347,51 @@ class TrackpadActivity : Activity(), PadHost {
     private var glassesCheckedMs = 0L
 
     /**
+     * 1.6.94 (Play ANR, TrackpadActivity on 1.6.63 and 1.6.72): UsbManager.getDeviceList and the launcher's app labels
+     * ([setupHost]) are binder calls that can stall for seconds, for example while the glasses' USB comes up. They ran
+     * on the main thread once a second, so the trackpad froze and Android called it an ANR. They run here now.
+     */
+    private val setupWork = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "trackpad-setup-check") }
+    private var setupChecking = false
+
+    /** The glasses on USB as the last check off the main thread saw them. */
+    @Volatile private var lastPlugged: Plugged? = null
+
+    /**
      * 1.1.9, once a second from [ticker]: (issue 31) a glasses model plugged in for the first time shows its setup page
      * by itself, and glasses that are likely in their own Anchor mode get a card with one tap to that page. Never over
      * another card or the Menu, and not on the cover screen, so the page waits for the open phone.
      * 1.1.16 (issue 12): the setup check instead of the page, with what applies to this host too; once passed or skipped
      * it never opens by itself, and once passed the Anchor card is not shown either.
+     * 1.6.94: USB and the app labels are read on [setupWork]; the rest runs back on the main thread.
      */
     private fun checkGlassesSetup(now: Long) {
-        if (now - glassesCheckedMs < GLASSES_CHECK_MS) return
+        if (setupChecking || now - glassesCheckedMs < GLASSES_CHECK_MS) return
         glassesCheckedMs = now
         if (cover || screen.introOpen || screen.dialogOpen || screen.drawerOpen) return
-        val p = plugged()
+        setupChecking = true
+        runCatching {
+            setupWork.execute {
+                val p = plugged()
+                lastPlugged = p
+                val hasAdvice = runCatching {
+                    // setupHost is read here every time, so its first (slow) read is never on the main thread.
+                    val host = setupHost
+                    p != null && com.hayeco.flipspaces.core.spatial.GlassesSetup.page(p.model, host, p.productId).hasAdvice
+                }.getOrDefault(false)
+                runOnUiThread {
+                    setupChecking = false
+                    if (!isFinishing && !isDestroyed) glassesSetupChecked(p, hasAdvice)
+                }
+            }
+        }.onFailure { setupChecking = false }
+    }
+
+    /** The main-thread half of [checkGlassesSetup], with what [setupWork] read. */
+    private fun glassesSetupChecked(p: Plugged?, hasAdvice: Boolean) {
+        // The phone may have closed or a card opened while USB was read.
+        if (cover || screen.introOpen || screen.dialogOpen || screen.drawerOpen) return
         if (p != null) {
-            val hasAdvice = com.hayeco.flipspaces.core.spatial.GlassesSetup.page(p.model, setupHost, p.productId).hasAdvice
             if (com.hayeco.flipspaces.core.spatial.GlassesCheckMemory.showOnConnect(p.model.key, hasAdvice, prefs.glassesCheck, checkShownThisRun)) {
                 openGlassesCheck(p.model, p, "${p.model.label} connected (not passed here yet)")
                 return
@@ -1374,7 +1408,7 @@ class TrackpadActivity : Activity(), PadHost {
             com.hayeco.flipspaces.core.spatial.GlassesSetup.ANCHOR_CARD,
             ok = com.hayeco.flipspaces.core.spatial.GlassesSetup.ANCHOR_CARD_OK,
             cancel = com.hayeco.flipspaces.core.spatial.GlassesSetup.ANCHOR_CARD_LATER,
-        ) { openGlassesCheck(model, plugged(), "the Anchor card") }
+        ) { openGlassesCheck(model, lastPlugged, "the Anchor card") }
     }
 
     override fun followChosen(mode: FollowMode) {
