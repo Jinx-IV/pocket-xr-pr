@@ -2,6 +2,26 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.6.94: Helper setup past Developer options, and a smoother trackpad
+
+- **The helper setup no longer stops at Developer options.** On some phones Developer options showed as on, but
+  Android still reported them as off, so the setup waited on that step and never moved on. It now carries on when USB
+  or Wireless debugging is on, or once you have been shown that step. Reported by Mutton_Chap.
+- **The "this phone only mirrors" message can be read in full.** It used to be a short pop-up that Android cuts to two
+  lines. It is now a notification, and longer trackpad messages show in a dialog.
+- **The trackpad no longer freezes for a moment.** Once a second the trackpad checked for plugged-in glasses, and on
+  opening it read every app's name. Both could stall the phone for a few seconds on some phones, which Google Play
+  showed as "app not responding". They now run in the background.
+- **Hands names your glasses.** The plug-in hint on the Hands screen named the XREAL Aura whatever glasses were
+  attached. It now names the glasses you have plugged in.
+- **Brighter glasses camera on non-XREAL glasses.** If a glasses camera other than XREAL's starts with fixed exposure,
+  Pocket XR now turns on auto exposure, and the camera settings go into Send logs. Reported by a VITURE Luma Ultra
+  tester whose hand preview was nearly black.
+- Also in this version, from 1.6.93 (which reached Google Play but not GitHub): hand tracking now runs in Pocket XR's
+  glasses service, to keep to Google Play's rules. Hands start, stop and look the same as before.
+
+None of this has been tried on glasses yet. The fixes come from testers' reports and logs, plus builds and checks.
+
 ## 1.6.93: Hand tracking keeps to Google Play's rules
 
 - **Hand tracking runs in Pocket XR's glasses service.** Google Play turned down 1.6.92 because hand tracking used a
