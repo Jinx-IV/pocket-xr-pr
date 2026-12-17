@@ -66,6 +66,7 @@
     <string name="space_task_bluetooth_access">Bluetooth-Zugriff</string>
     <string name="space_fit_video_on">Video anpassen: 16:9, Handy-Layout</string>
     <string name="space_fit_video_off">Video anpassen aus</string>
+    <string name="space_fit_video_back_hint">„Video anpassen“ hält den Player im Vollbild. Drücke „Video anpassen“ erneut, um es zu beenden.</string>
     <string name="space_lock_screens_on">Fenster fixieren ist an</string>
     <string name="space_shape">Format %1$s</string>
     <string name="space_pick_app_for">App für %1$s wählen</string>

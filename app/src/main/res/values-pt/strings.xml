@@ -68,6 +68,7 @@
     <string name="space_task_bluetooth_access">Acesso ao Bluetooth</string>
     <string name="space_fit_video_on">Ajustar vídeo: 16:9, layout do celular</string>
     <string name="space_fit_video_off">Ajustar vídeo desligado</string>
+    <string name="space_fit_video_back_hint">Ajustar vídeo mantém o leitor em ecrã inteiro. Prima Ajustar vídeo de novo para sair.</string>
     <string name="space_lock_screens_on">Travar telas está ligado</string>
     <string name="space_shape">Formato %1$s</string>
     <string name="space_pick_app_for">Escolha um app para %1$s</string>

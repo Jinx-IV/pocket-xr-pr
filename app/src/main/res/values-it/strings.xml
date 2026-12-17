@@ -68,6 +68,7 @@
     <string name="space_task_bluetooth_access">Accesso al Bluetooth</string>
     <string name="space_fit_video_on">Adatta video: 16:9, layout del telefono</string>
     <string name="space_fit_video_off">Adatta video disattivato</string>
+    <string name="space_fit_video_back_hint">Adatta video tiene il lettore a schermo intero. Premi di nuovo Adatta video per uscire.</string>
     <string name="space_lock_screens_on">Blocca schermi è attivo</string>
     <string name="space_shape">Forma %1$s</string>
     <string name="space_pick_app_for">Scegli un\'app per %1$s</string>

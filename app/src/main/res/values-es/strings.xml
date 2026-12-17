@@ -68,6 +68,7 @@
     <string name="space_task_bluetooth_access">Acceso a Bluetooth</string>
     <string name="space_fit_video_on">Ajustar video: 16:9, diseño del teléfono</string>
     <string name="space_fit_video_off">Ajustar video desactivado</string>
+    <string name="space_fit_video_back_hint">Ajustar video mantiene el reproductor completo. Pulsa Ajustar video otra vez para salir.</string>
     <string name="space_lock_screens_on">Bloquear pantallas está activado</string>
     <string name="space_shape">Forma %1$s</string>
     <string name="space_pick_app_for">Elige una app para %1$s</string>

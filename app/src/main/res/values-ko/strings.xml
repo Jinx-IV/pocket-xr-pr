@@ -64,6 +64,7 @@
     <string name="space_task_bluetooth_access">Bluetooth 접근</string>
     <string name="space_fit_video_on">동영상 맞춤: 16:9, 휴대전화 레이아웃</string>
     <string name="space_fit_video_off">동영상 맞춤 꺼짐</string>
+    <string name="space_fit_video_back_hint">동영상 맞춤에서는 플레이어가 전체 화면으로 유지됩니다. 동영상 맞춤을 다시 누르면 해제됩니다.</string>
     <string name="space_lock_screens_on">화면 고정이 켜져 있어요</string>
     <string name="space_shape">비율 %1$s</string>
     <string name="space_pick_app_for">%1$s에 쓸 앱 선택</string>
