@@ -851,17 +851,12 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
                 // before trying (a refused launch is a bare 403).
                 // The PC no longer knows this phone (Apollo reinstalled, or the phone removed from it): serverinfo came
                 // over plain HTTP, with Permission 0 (Mike's PC, 19 Nov 2026: "Apollo is blocking this phone" after a
-                // fresh Apollo). Pair again by itself, the PC helper typing the PIN.
+                // fresh Apollo). That answer is not authenticated, so the pairing is kept and the phone does not pair
+                // again by itself: the setup page says so, and a tap on the PC pairs again ([choose]).
                 if (xml(info, "PairStatus") != "1") {
-                    Log.i(TAG, "the PC does not know this phone any more: pairing again")
-                    main.post {
-                        stopStream()
-                        store.unpair()
-                        surface.visibility = View.GONE
-                        setup.visibility = View.VISIBLE
-                        addressField.setText(home)
-                        pair()
-                    }
+                    Log.i(TAG, "the PC says it does not know this phone: asking to pair again")
+                    showSetup(trouble(PcScreenTrouble.NOT_PAIRED, ""))
+                    main.post { addressField.setText(home) }
                     return@Thread
                 }
                 xml(info, "Permission")?.toLongOrNull()?.let { perm ->

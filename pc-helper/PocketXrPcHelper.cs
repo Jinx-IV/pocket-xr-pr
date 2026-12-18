@@ -661,7 +661,7 @@ namespace PocketXr
         public static bool Known(string token)
         {
             if (string.IsNullOrEmpty(token)) return false;
-            lock (Gate) return Load().Any(p => (p["token"] as string) == token);
+            lock (Gate) return Load().Any(p => Crypto.Same(p["token"] as string ?? "", token));
         }
 
         public static string Add(string name)
@@ -828,7 +828,7 @@ namespace PocketXr
         public static Dictionary<string, object> Pin(string pin, string name, int port, bool virtualDisplay = false)
         {
             string user, password;
-            if (string.IsNullOrEmpty(pin)) return No("no PIN");
+            if (pin == null || pin.Length != 4 || !pin.All(c => c >= '0' && c <= '9')) return No("no PIN");
             if (!Login(out user, out password)) return No("no Apollo login saved: run Set up PC screens from the tray menu");
             string web = "https://localhost:" + (port + 1);
             var cookies = new CookieContainer();
@@ -1171,6 +1171,9 @@ namespace PocketXr
             }
         }
 
+        const int MaxLine = 65536, MaxClients = 16, MaxPerAddress = 4;
+        readonly Dictionary<string, int> clients = new Dictionary<string, int>();
+
         void Requests()
         {
             var tcp = new TcpListener(IPAddress.Any, Port);
@@ -1180,8 +1183,53 @@ namespace PocketXr
                 TcpClient client;
                 try { client = tcp.AcceptTcpClient(); }
                 catch { continue; }
-                ThreadPool.QueueUserWorkItem(_ => Serve(client));
+                string from;
+                try { from = ((IPEndPoint)client.Client.RemoteEndPoint).Address.ToString(); }
+                catch { client.Close(); continue; }
+                // At most 16 connections at once, 4 from one address: more are closed at once.
+                lock (clients)
+                {
+                    int mine;
+                    clients.TryGetValue(from, out mine);
+                    if (clients.Values.Sum() >= MaxClients || mine >= MaxPerAddress) { client.Close(); continue; }
+                    clients[from] = mine + 1;
+                }
+                ThreadPool.QueueUserWorkItem(_ =>
+                {
+                    try { Serve(client); }
+                    finally
+                    {
+                        lock (clients)
+                        {
+                            int left;
+                            if (clients.TryGetValue(from, out left) && left > 1) clients[from] = left - 1;
+                            else clients.Remove(from);
+                        }
+                    }
+                });
             }
+        }
+
+        /** One request line, at most 64 KiB: a longer one is refused, not read on and on. */
+        static string ReadLine(StreamReader reader)
+        {
+            var line = new StringBuilder();
+            int c;
+            while ((c = reader.Read()) != -1)
+            {
+                if (c == '\n') return line.ToString().TrimEnd('\r');
+                if (line.Length >= MaxLine) throw new InvalidDataException("request too long");
+                line.Append((char)c);
+            }
+            return line.Length > 0 ? line.ToString() : null;
+        }
+
+        /** The phone's name as a dialog shows it: no control characters, at most 48. */
+        static string PhoneName(string raw)
+        {
+            var name = new string((raw ?? "").Where(ch => !char.IsControl(ch)).ToArray()).Trim();
+            if (name.Length > 48) name = name.Substring(0, 48).Trim();
+            return name.Length > 0 ? name : "A phone";
         }
 
         void Serve(TcpClient client)
@@ -1194,7 +1242,7 @@ namespace PocketXr
                     var stream = client.GetStream();
                     var reader = new StreamReader(stream);
                     var writer = new StreamWriter(stream) { AutoFlush = true };
-                    var request = (Dictionary<string, object>)json.DeserializeObject(reader.ReadLine() ?? "{}");
+                    var request = (Dictionary<string, object>)json.DeserializeObject(ReadLine(reader) ?? "{}");
                     if (Text(request, "op") == "hello")
                     {
                         writer.WriteLine(json.Serialize(Signed(reader, writer)));
@@ -1221,7 +1269,8 @@ namespace PocketXr
             var notPaired = new Dictionary<string, object> { { "ok", false }, { "why", "not paired" } };
             string nonce = Crypto.Nonce();
             writer.WriteLine(json.Serialize(new Dictionary<string, object> { { "ok", true }, { "v", 2 }, { "nonce", nonce } }));
-            var env = (Dictionary<string, object>)json.DeserializeObject(reader.ReadLine() ?? "{}");
+            var env = json.DeserializeObject(ReadLine(reader) ?? "{}") as Dictionary<string, object>;
+            if (env == null) return notPaired;
             string body = Text(env, "body"), auth = Text(env, "auth");
             string token = Phones.ByHash(Text(env, "id"));
             if (token == null || body == null || auth == null || !Crypto.Same(Crypto.Sign(token, nonce, body), auth.ToLowerInvariant()))
@@ -1239,7 +1288,7 @@ namespace PocketXr
         Dictionary<string, object> Answer(Dictionary<string, object> request)
         {
             string op = Text(request, "op");
-            if (op == "pair") return Pair(Text(request, "phone") ?? "A phone");
+            if (op == "pair") return Pair(PhoneName(Text(request, "phone")));
             if (!Phones.Known(Text(request, "token"))) return new Dictionary<string, object> { { "ok", false }, { "why", "not paired" } };
             // PC screens.
             if (op == "apollo-pin")
@@ -1248,9 +1297,9 @@ namespace PocketXr
                 int p = request.TryGetValue("port", out port) ? Convert.ToInt32(port) : 47989;
                 object vd;
                 bool wantsVirtual = request.TryGetValue("virtual", out vd) && true.Equals(vd);
-                return Apollo.Pin(Text(request, "pin"), Text(request, "name") ?? "Pocket XR", p, wantsVirtual);
+                return Apollo.Pin(Text(request, "pin"), PhoneName(Text(request, "name") ?? "Pocket XR"), p, wantsVirtual);
             }
-            if (op == "screens-setup") return ScreensSetup(Text(request, "phone") ?? "A phone");
+            if (op == "screens-setup") return ScreensSetup(PhoneName(Text(request, "phone")));
             bool steam = Pc.SteamExe != null;
             bool alvr = Streamer.Installed || Streamer.Matches(Pc.AlvrDir);
             if (op == "idr")
@@ -1278,7 +1327,9 @@ namespace PocketXr
         /// <summary>PC screens: asks the PC's user, then runs the setup (Windows then asks for admin rights).</summary>
         Dictionary<string, object> ScreensSetup(string phone)
         {
-            lock (pairGate)
+            // One question at a time: another ask while one is open is refused, not queued.
+            if (!Monitor.TryEnter(pairGate)) return new Dictionary<string, object> { { "ok", false }, { "why", "the PC is already asking" } };
+            try
             {
                 var done = new ManualResetEvent(false);
                 bool yes = false;
@@ -1295,12 +1346,14 @@ namespace PocketXr
                 PcScreens.RunSetup();
                 return new Dictionary<string, object> { { "ok", true } };
             }
+            finally { Monitor.Exit(pairGate); }
         }
 
         /// <summary>Asks the PC's user once, on the tray's thread; one question at a time.</summary>
         Dictionary<string, object> Pair(string phone)
         {
-            lock (pairGate)
+            if (!Monitor.TryEnter(pairGate)) return new Dictionary<string, object> { { "ok", false }, { "why", "the PC is already asking" } };
+            try
             {
                 var done = new ManualResetEvent(false);
                 bool allowed = false;
@@ -1324,6 +1377,7 @@ namespace PocketXr
                 ui.Post(_ => Balloon(phone + " can now start SteamVR on this PC."), null);
                 return new Dictionary<string, object> { { "ok", true }, { "token", token }, { "pc", Environment.MachineName } };
             }
+            finally { Monitor.Exit(pairGate); }
         }
     }
 }
