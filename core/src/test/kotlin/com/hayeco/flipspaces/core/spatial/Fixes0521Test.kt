@@ -175,7 +175,7 @@ Display #68 (activities from top to bottom):
         assertEquals(665f, fullHd.smallestDp, 1f)
         // A small window keeps the rule too: more pixels, the picture scaled down.
         val small = PanelDisplaySize.of(wide.copy(widthDeg = 20f, heightDeg = 12f).sizedByUser(), broad = true)
-        assertTrue(small.smallestDp >= 599.5f)
+        assertTrue("smallest ${small.smallestDp}", small.smallestDp >= WideView.MIN_SMALLEST_DP)
         // An app that asks for nothing keeps its window's shape with Wide view off.
         assertEquals(WideView.Shape.FREE, WideView.shape(false, AppShape.parse(twitchDump, 68)))
         assertEquals(w, WideView.reshape(w, WideView.Shape.FREE))
