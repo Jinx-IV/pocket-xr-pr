@@ -592,6 +592,13 @@ object HeadTracker {
         Log.i(TAG, "taps on the glasses ${if (on) "on: two recentre, three open or close the launcher" else "off"}")
     }
 
+    /**
+     * 1.6.91 (Crr66, Luma XR on 1.6.87: "this glass is not sending taps ... previously tapping worked quite good"): first
+     * generation VITURE glasses read by this app's reader because the experimental switch is on, with the Glasses Bridge
+     * installed. The bridge reads taps; the notice says how to get them back.
+     */
+    @Volatile private var ownGen1WithBridge = false
+
     /** 1.6.73: the stream whose missing accelerometer was last said, so it is said once a stream. */
     @Volatile private var saidNoTapsFor: ImuReportSource? = null
 
@@ -607,7 +614,7 @@ object HeadTracker {
         if (source.measuresAccel || saidNoTapsFor === source) return
         saidNoTapsFor = source
         Log.i(TAG, "taps on the glasses: $label sends a head pose without its accelerometer, so taps cannot be read; a quick left and right head shake still recenters")
-        GlassesNotice.post(FlipSpacesApp.text(R.string.head_taps_need_bridge), 10_000L)
+        GlassesNotice.post(FlipSpacesApp.text(if (ownGen1WithBridge) R.string.head_taps_bridge_switch_off else R.string.head_taps_need_bridge), 10_000L)
     }
 
     private fun tapped(n: Int) {
@@ -810,6 +817,7 @@ object HeadTracker {
             // app's own reader even with the bridge installed; through it their raw gyro drifted ([VitureGen1Protocol.ownReaderTracks]).
             val vitureSwitch = SpaceStore(context).vitureHeadTracking
             val ownGen1 = com.hayeco.flipspaces.core.spatial.VitureGen1Protocol.ownReaderTracks(viture?.productId, bridgeTakes, vitureSwitch)
+            ownGen1WithBridge = ownGen1
             if (viture != null && bridgeTakes && !ownGen1) {
                 if (!streamBridge(viture, context, fusion, backoff)) return
                 continue
@@ -1003,6 +1011,37 @@ object HeadTracker {
         vitureInterfaceIndex = next
     }
 
+    /**
+     * 1.6.91 (Crr66, VITURE Luma XR 35CA:1131 on 1.6.87, 14 Dec 2026: "Can't switch to 3D anymore", the bridge's answer
+     * "xr_device_provider_initialize returned -2", VITURE's USB_UNAVAILABLE): since 1.6.78 first generation glasses are read
+     * by this app's own reader while the experimental switch is on ([VitureGen1Protocol.ownReaderTracks]), and it holds both
+     * HID interfaces, so VITURE's SDK in the Glasses Bridge could not open the glasses to switch 2D and 3D. Until this
+     * uptime the reader leaves them alone ([yieldVitureToBridge], [vitureBackFromBridge]).
+     */
+    @Volatile private var vitureYieldUntilMs = 0L
+
+    /**
+     * Lets go of first generation VITURE glasses this app reads itself, so the Glasses Bridge can open them; the reader
+     * opens them again after [vitureBackFromBridge] (or [VITURE_YIELD_MAX_MS] at most). True when they were open here.
+     * Any thread.
+     */
+    fun yieldVitureToBridge(why: String): Boolean {
+        vitureYieldUntilMs = SystemClock.uptimeMillis() + VITURE_YIELD_MAX_MS
+        val link = synchronized(vitureReconnect) { vitureLink } as? VitureGen1Link ?: return false
+        Log.i(TAG, "head tracking: ${link.label} let go for the Glasses Bridge ($why); read again once it is done")
+        runCatching { link.close() }
+        return true
+    }
+
+    /** The Glasses Bridge is done with the glasses: the reader may open them again now. */
+    fun vitureBackFromBridge() {
+        if (vitureYieldUntilMs == 0L) return
+        vitureYieldUntilMs = 0L
+        kick("the Glasses Bridge is done with the VITURE glasses")
+    }
+
+    private const val VITURE_YIELD_MAX_MS = 8_000L
+
     /** Closes the open VITURE link (the stop, its answer, the interface released) and marks it closed. Reader thread. */
     private fun closeViture() {
         val link = synchronized(vitureReconnect) {
@@ -1141,6 +1180,9 @@ object HeadTracker {
         val rayneo = com.hayeco.flipspaces.core.spatial.RayNeoProtocol.isRayNeo(device.vendorId)
         val name = if (rayneo) RayNeoLink.glassesName(device) else VitureImuLink.glassesName(device)
         val print = GlassesNetwork.scan(context).fingerprint
+        // 1.6.91: the Glasses Bridge has the glasses for a 2D / 3D switch ([yieldVitureToBridge]).
+        val yieldMs = vitureYieldUntilMs - SystemClock.uptimeMillis()
+        if (!rayneo && yieldMs > 0) return waitFor(minOf(yieldMs, 250L), print, context)
         // 1.2.10 (Discussion #24, second report): USB access checked before every open, and asked for again after a
         // plug-in, the switch turned on or access lost ([VitureReconnect]); 1.2.8 asked once per device name for good.
         val permitted = VitureImuLink.manager(context).hasPermission(device)
