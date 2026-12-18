@@ -150,9 +150,13 @@ object PanelDisplaySize {
      */
     fun densityFor(wp: Int, hp: Int, areaDp: Float, minSmallestDp: Float): Int {
         val area = if (areaDp.isFinite() && areaDp > 0f) areaDp else 853f * 480f
-        var dpi = 160f * sqrt(wp.toFloat() * hp / area)
-        dpi = minOf(dpi, minOf(wp, hp) * 160f / minSmallestDp)
-        return dpi.roundToInt().coerceIn(LOWEST_DPI, HIGHEST_DPI)
+        val dpi = (160f * sqrt(wp.toFloat() * hp / area)).roundToInt()
+        // Unreleased (Crr66, S20 + Luma XR: YouTube's full player came back after Back even with Fit video off; the log
+        // read "2094x880 at 235 dpi (1426x599 dp, smallest width 599 dp), Wide view on"): the floor is rounded down, never
+        // to the nearest. 880 px at 234.67 rounded up to 235 dpi gave 599 dp, and Android counts whole dp, so Wide view's
+        // 600 dp tablet line was missed by one and apps kept their phone layout.
+        val floor = floor(minOf(wp, hp) * 160f / minSmallestDp).toInt()
+        return minOf(dpi, floor).coerceIn(LOWEST_DPI, HIGHEST_DPI)
     }
 
     /**
