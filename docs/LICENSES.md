@@ -91,6 +91,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## XREAL XBX A01 and A01+ heartbeat
+
+The handshake and heartbeat that open the IMU stream of these glasses (`core/spatial/AirMcuHeartbeat.kt`: the command
+ids, their order, the SDK version text and the 100 ms interval) come from the heartbeat mode of
+wheaney/nrealAirLinuxDriver (https://gitlab.com/wheaney/nrealAirLinuxDriver, `interface_lib/src/mcu_hid.c`), the library
+wheaney/XRLinuxDriver uses: MIT License, Copyright (c) 2023-2024 thejackimonster. That file credits taowen/ar-glass-lib
+with finding it. Pocket XR for Steam Deck and for Mac do the same handshake from the same source. Keeping the
+heartbeat going, one every 100 ms, for as long as the glasses are plugged in follows the Deck app, which learned it from
+Pierre Zammit's logs of an A01+. The code in Pocket XR was written for this project and checked on an A01+; no source file was copied.
+
 ## XREAL Air 2 Ultra cameras (1.6.9)
 
 - The Ultra's camera frame layout, which camera a frame is from and the block order table in

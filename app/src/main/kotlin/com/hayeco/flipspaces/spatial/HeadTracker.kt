@@ -401,6 +401,9 @@ object HeadTracker {
         users = 0
         graceHandler.removeCallbacks(stopAfterGrace)
         stop()
+        // Unreleased: the XBX A01's heartbeat outlives head tracking ([McuHeartbeat]), but not Pocket XR. On its own thread:
+        // it can wait for a handshake in hand, too long for the main one.
+        Thread({ McuHeartbeat.stop() }, "PocketXR-MCU-stop").start()
     }
 
     @Synchronized
@@ -1153,6 +1156,8 @@ object HeadTracker {
         _route.value = link.label
         sourceLine = link.label
         Log.i(TAG, "head tracking route: ${link.label}, the IMU's start command sent")
+        // Unreleased (XBX A01+ on a Beam Pro): the MCU handshake and heartbeat those glasses need ([AirMcuHeartbeat]).
+        link.mcuLine?.let { Log.i(TAG, "head tracking: $it") }
         val opened = SystemClock.elapsedRealtime()
         val streamed = try {
             stream(link, link.label, fusion)
@@ -1161,9 +1166,10 @@ object HeadTracker {
             sourceLine = null
             _route.value = null
         }
-        Log.i(TAG, "head tracking stream over ${link.label} ended after ${(SystemClock.elapsedRealtime() - opened) / 1000.0} s: ${_status.value.summary}; ${link.timestampLine}")
+        Log.i(TAG, "head tracking stream over ${link.label} ended after ${(SystemClock.elapsedRealtime() - opened) / 1000.0} s: ${_status.value.summary}; ${link.timestampLine}" + (link.mcuLine?.let { "; $it" } ?: ""))
         if (Thread.currentThread().isInterrupted) return false
-        if (streamed) backoff.reset()
+        // Unreleased: an XBX A01 that sent nothing with its heartbeat going is woken afresh on the next try.
+        if (streamed) backoff.reset() else McuHeartbeat.stop()
         val delay = backoff.nextDelayMs()
         val why = if (streamed) FlipSpacesApp.text(R.string.head_stream_stopped) else FlipSpacesApp.text(R.string.head_air_no_reports, name)
         _answer.value = why
@@ -1349,8 +1355,9 @@ object HeadTracker {
         val rest = fusion.takeRestGravity() ?: return
         val c = appContext ?: return
         val store = SpaceStore(c)
-        // 1.6.20: a tested model's own layout is known, so a head lying back never turns it ([GravityAxes]).
-        val verdict = com.hayeco.flipspaces.core.spatial.GravityAxes.check(rest, settings.axes, store.modelAxes, store.model.layoutKnown)
+        // 1.6.20: a tested model's own layout is known, so a head lying back never turns it ([GravityAxes]). Unreleased: the
+        // XBX A01's and A01+'s too ([SpaceStore.layoutKnown]).
+        val verdict = com.hayeco.flipspaces.core.spatial.GravityAxes.check(rest, settings.axes, store.modelAxes, store.layoutKnown)
         lastRestGravity = rest.raw
         lastAxesCheck = verdict.line
         Log.i(TAG, verdict.line)
