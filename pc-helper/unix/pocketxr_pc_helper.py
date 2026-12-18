@@ -30,6 +30,8 @@ Run: python3 pocketxr_pc_helper.py   (the setup starts it at sign-in: systemd us
 """
 
 import base64
+import hashlib
+import hmac
 import json
 import os
 import platform
@@ -74,6 +76,50 @@ def load_tokens():
 
 def known(token):
     return bool(token) and any(p.get("token") == token for p in load_tokens())
+
+
+# Protocol v2 (Dec 2026, pc-helper/PROTOCOL-V2.md): the phone's token never crosses the network after pairing. The phone
+# says {"op":"hello","v":2}, gets a nonce, and sends {"v":2,"id":sha256(token),"body":<request JSON string>,
+# "auth":HMAC-SHA256(token, nonce + "\n" + body)} on the same connection.
+def token_id(token):
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def sign(token, nonce, body):
+    return hmac.new(token.encode(), (nonce + "\n" + body).encode(), hashlib.sha256).hexdigest()
+
+
+def token_by_id(token_id_hex):
+    if not token_id_hex:
+        return None
+    for p in load_tokens():
+        t = p.get("token")
+        if t and hmac.compare_digest(token_id(t), str(token_id_hex).lower()):
+            return t
+    return None
+
+
+def uses_v2(token):
+    return bool(token) and any(p.get("token") == token and p.get("v2") for p in load_tokens())
+
+
+def mark_v2(token):
+    with _lock:
+        phones = load_tokens()
+        for p in phones:
+            if p.get("token") == token and not p.get("v2"):
+                p["v2"] = True
+                with open(TOKENS, "w", encoding="utf-8") as f:
+                    json.dump({"phones": phones}, f)
+                os.chmod(TOKENS, 0o600)
+                return
+
+
+def self_check():
+    t = "0123456789abcdef0123456789abcdef"
+    return (token_id(t) == "3eb1bd439947eb762998e566ccc2e099c791118b2f40579cc4f7da2b5061b7f9" and
+            sign(t, "00112233445566778899aabbccddeeff", '{"op":"status"}') ==
+            "7b5aa916a838a81cbd3415c3357c4dc0a3b964540b6dce70c7ab6ab975b092f8")
 
 
 def add_phone(phone):
@@ -715,11 +761,39 @@ def client(conn, phone_address):
     with conn:
         try:
             conn.settimeout(130)
-            line = conn.makefile("r", encoding="utf-8").readline()
-            reply = answer(json.loads(line or "{}"), phone_address)
+            reader = conn.makefile("r", encoding="utf-8")
+            request = json.loads(reader.readline() or "{}")
+            if request.get("op") == "hello":
+                reply = signed(conn, reader, phone_address)
+            elif uses_v2(request.get("token")):
+                # A phone that has signed before never sends its bare token, so this is someone else's copy.
+                log("tcp: a bare token from a phone that uses v2: refused")
+                reply = {"ok": False, "why": "update Pocket XR"}
+            else:
+                reply = answer(request, phone_address)
             conn.sendall((json.dumps(reply) + "\n").encode())
         except Exception as e:
             log("tcp: %s" % e)
+
+
+def signed(conn, reader, phone_address):
+    """Protocol v2: a nonce out, then one signed request in."""
+    not_paired = {"ok": False, "why": "not paired"}
+    nonce = secrets.token_hex(16)
+    conn.sendall((json.dumps({"ok": True, "v": 2, "nonce": nonce}) + "\n").encode())
+    env = json.loads(reader.readline() or "{}")
+    body, auth = env.get("body"), env.get("auth")
+    token = token_by_id(env.get("id"))
+    if not token or not isinstance(body, str) or not isinstance(auth, str) or \
+            not hmac.compare_digest(sign(token, nonce, body), auth.lower()):
+        log("tcp: a v2 request that does not check out: refused")
+        return not_paired
+    request = json.loads(body)
+    if not isinstance(request, dict):
+        return not_paired
+    mark_v2(token)
+    request["token"] = token
+    return answer(request, phone_address)
 
 
 def serve_udp():
