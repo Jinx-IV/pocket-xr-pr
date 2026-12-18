@@ -134,41 +134,13 @@ public class NvHTTP {
                 throw new IllegalStateException("Should never be called");
             }
             public void checkServerTrusted(X509Certificate[] certs, String authType) throws CertificateException {
-                try {
-                    // Try the default trust manager first to allow pairing with certificates
-                    // that chain up to a trusted root CA. This will raise CertificateException
-                    // if the certificate is not trusted (expected for GFE's self-signed certs).
-                    defaultTrustManager.checkServerTrusted(certs, authType);
-                } catch (CertificateException e) {
-                    // Check the server certificate if we've paired to this host
-                    if (certs.length == 1 && NvHTTP.this.serverCert != null) {
-                        if (!certs[0].equals(NvHTTP.this.serverCert)) {
-                            throw new CertificateException("Certificate mismatch");
-                        }
-                    }
-                    else {
-                        // The cert chain doesn't look like a self-signed cert or we don't have
-                        // a certificate pinned, so re-throw the original validation error.
-                        throw e;
-                    }
-                }
+                checkServer(certs, authType, NvHTTP.this.serverCert, defaultTrustManager);
             }
         };
 
         HostnameVerifier hv = new HostnameVerifier() {
             public boolean verify(String hostname, SSLSession session) {
-                try {
-                    Certificate[] certificates = session.getPeerCertificates();
-                    if (certificates.length == 1 && certificates[0].equals(NvHTTP.this.serverCert)) {
-                        // Allow any hostname if it's our pinned cert
-                        return true;
-                    }
-                } catch (SSLPeerUnverifiedException e) {
-                    e.printStackTrace();
-                }
-
-                // Fall back to default HostnameVerifier for validating CA-issued certs
-                return HttpsURLConnection.getDefaultHostnameVerifier().verify(hostname, session);
+                return verifyHost(hostname, session, NvHTTP.this.serverCert);
             }
         };
 
@@ -200,6 +172,36 @@ public class NvHTTP {
         return new HttpUrl.Builder().scheme("https").host(baseUrlHttp.host()).port(httpsPort).build();
     }
     
+    /**
+     * Pocket XR: a host with a pinned certificate (a paired one) must present exactly that certificate. Upstream
+     * Moonlight tried the system's trusted roots first and compared the pinned certificate only when they refused, so a
+     * CA-issued certificate passed even for a paired host. With nothing pinned (pairing), the system's roots decide.
+     */
+    static void checkServer(X509Certificate[] certs, String authType, X509Certificate pinned,
+                            X509TrustManager system) throws CertificateException {
+        if (pinned != null) {
+            if (certs == null || certs.length != 1 || !certs[0].equals(pinned)) {
+                throw new CertificateException("Certificate mismatch");
+            }
+            return;
+        }
+        system.checkServerTrusted(certs, authType);
+    }
+
+    /** The host name check to go with [checkServer]: a pinned certificate is the only one a paired host may show. */
+    static boolean verifyHost(String hostname, SSLSession session, X509Certificate pinned) {
+        if (pinned != null) {
+            try {
+                Certificate[] certificates = session.getPeerCertificates();
+                return certificates.length == 1 && certificates[0].equals(pinned);
+            } catch (SSLPeerUnverifiedException e) {
+                return false;
+            }
+        }
+        // Nothing pinned: the default HostnameVerifier, for CA-issued certificates
+        return HttpsURLConnection.getDefaultHostnameVerifier().verify(hostname, session);
+    }
+
     public NvHTTP(ComputerDetails.AddressTuple address, int httpsPort, String uniqueId, X509Certificate serverCert, LimelightCryptoProvider cryptoProvider) throws IOException {
         // Use the same UID for all Moonlight clients so we can quit games
         // started by other Moonlight clients.
