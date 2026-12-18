@@ -2,6 +2,14 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.6.97: A safer link to the PC helper
+
+- **Your phone's PC helper key stays on your phone.** After you allow a phone on a PC, Pocket XR used to send a saved
+  key with every request to the PC helper. It now proves it has that key without sending it, so nothing on the network
+  can pick it up and use it again. This needs the PC helper 1.4. Older helpers keep working as before.
+
+This was tried with builds and checks, not yet with a phone and a PC helper together.
+
 ## 1.6.96: One pointer over your PC screens
 
 - **Only your PC's pointer shows over a PC screen on Android XR.** Android's own pointer was drawn on top of a
