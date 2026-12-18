@@ -2,6 +2,24 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.6.98: YouTube in Wide view, VITURE 3D switching and XREAL replugs
+
+- **Wide view now gives apps their tablet layout.** On some glasses Wide view came out one step short of the tablet
+  size, so YouTube kept its phone layout and its full player kept coming back after Back. Pocket XR now rounds that
+  size down so the window reaches the tablet size. Reported by Crr66.
+- **3D switching works with Experimental VITURE head tracking on.** With the Glasses Bridge installed, first-generation
+  VITURE glasses could fail to switch between 2D and 3D, because Pocket XR's own head tracking reader held the glasses.
+  Pocket XR now steps aside while the bridge switches, then carries on. If glasses taps don't come through, Pocket XR
+  now says to turn off Experimental VITURE head tracking. Reported by Crr66.
+- **The hover ring shows only where you can press.** It no longer appears over the body of a window, only over
+  buttons, the Move pill and the grab band.
+- **XREAL glasses ask for USB access again after a replug.** Unplugging the glasses and plugging them back in could
+  leave head tracking without the USB prompt until Pocket XR restarted. Contributed by gvuser.
+- Send logs now shows XREAL Air glasses' temperature in °C. Contributed by gvuser.
+
+The VITURE and hover ring changes ran in a test build Crr66 used. Nothing else here was tried on glasses yet, only
+with builds and checks.
+
 ## 1.6.97: A safer link to the PC helper
 
 - **Your phone's PC helper key stays on your phone.** After you allow a phone on a PC, Pocket XR used to send a saved
