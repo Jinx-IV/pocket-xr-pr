@@ -18,6 +18,12 @@
 //            screen needs (launch, mouse, keyboard); with "virtual":true (Moonlight on Linux and macOS, which cannot ask for
 //            one) also Apollo's "always use virtual display"; {"ok":true} or {"ok":false,"why":"..."}
 //        {"op":"screens-setup","token":"...","phone":"..."}  asks the PC's user, then runs the PC screens setup
+// Protocol v2 (Dec 2026): the token never crosses the network after pairing. The phone sends {"op":"hello","v":2}; the
+// helper answers {"ok":true,"v":2,"nonce":"<hex>"} and reads one more line on the same connection:
+//   {"v":2,"id":"<SHA-256 hex of the token>","body":"<the request above, as a JSON string, without token>",
+//    "auth":"<HMAC-SHA256 hex, key = the token, over nonce + "\n" + body>"}
+// and answers the body as if it carried the token. Once a phone has used v2, its token alone (v1) is refused. Old phones
+// still use v1. See pc-helper/PROTOCOL-V2.md.
 // A phone is allowed once on the PC (pair); its token is enough after that. Tokens live in
 // %APPDATA%\PocketXR\pc-helper.json; "Forget phones" in the tray menu clears them.
 //
@@ -59,6 +65,8 @@ namespace PocketXr
         [STAThread]
         static void Main(string[] args)
         {
+            // A build check (protocol v2's hashes against the phone's test vector): exit code 0 when they match.
+            if (args.Contains("--selfcheck")) { Environment.ExitCode = Crypto.SelfCheck() ? 0 : 1; return; }
             // A fresh install first (no lock held, so the installed copy it starts can take it), then one helper at a time.
             if (Install.Here(args)) return;
             bool created = false;
@@ -79,6 +87,7 @@ namespace PocketXr
                 // Installed just now: it starts with Windows from here on (the menu can turn that off).
                 if (args.Contains("--installed")) Install.SetStartWithWindows(true);
                 Log.Line("started from " + Application.ExecutablePath + (Install.StartsWithWindows ? ", starts with Windows" : ""));
+                Log.Line("protocol v2 self check: " + (Crypto.SelfCheck() ? "ok" : "FAILED"));
                 Application.EnableVisualStyles();
                 Application.Run(new Tray());
             }
@@ -669,6 +678,81 @@ namespace PocketXr
         }
 
         public static void Forget() { lock (Gate) if (File.Exists(File_)) File.Delete(File_); }
+
+        /** v2: the token whose SHA-256 hex is [id], or null. */
+        public static string ByHash(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            lock (Gate)
+            {
+                foreach (var p in Load())
+                {
+                    var t = p.ContainsKey("token") ? p["token"] as string : null;
+                    if (!string.IsNullOrEmpty(t) && Crypto.Same(Crypto.Sha256Hex(t), id.ToLowerInvariant())) return t;
+                }
+                return null;
+            }
+        }
+
+        /** v2: this phone has signed a request, so its bare token (v1) is refused from now on. */
+        public static void MarkV2(string token)
+        {
+            lock (Gate)
+            {
+                var list = Load();
+                var p = list.FirstOrDefault(x => (x["token"] as string) == token);
+                if (p == null || true.Equals(p.ContainsKey("v2") ? p["v2"] : null)) return;
+                p["v2"] = true;
+                File.WriteAllText(File_, Json.Serialize(new Dictionary<string, object> { { "phones", list } }));
+            }
+        }
+
+        public static bool IsV2(string token)
+        {
+            if (string.IsNullOrEmpty(token)) return false;
+            lock (Gate) return Load().Any(p => (p["token"] as string) == token && p.ContainsKey("v2") && true.Equals(p["v2"]));
+        }
+    }
+
+    /// <summary>Protocol v2's hashes, the same as the phone's (PcVrHelper.tokenId, PcVrHelper.sign).</summary>
+    static class Crypto
+    {
+        public static string Hex(byte[] b) { var sb = new StringBuilder(b.Length * 2); foreach (var x in b) sb.Append(x.ToString("x2")); return sb.ToString(); }
+
+        public static string Sha256Hex(string text)
+        {
+            using (var sha = System.Security.Cryptography.SHA256.Create()) return Hex(sha.ComputeHash(Encoding.UTF8.GetBytes(text)));
+        }
+
+        public static string Sign(string token, string nonce, string body)
+        {
+            using (var mac = new System.Security.Cryptography.HMACSHA256(Encoding.UTF8.GetBytes(token)))
+                return Hex(mac.ComputeHash(Encoding.UTF8.GetBytes(nonce + "\n" + body)));
+        }
+
+        public static string Nonce()
+        {
+            var b = new byte[16];
+            using (var rng = System.Security.Cryptography.RandomNumberGenerator.Create()) rng.GetBytes(b);
+            return Hex(b);
+        }
+
+        /** Constant time, so a wrong guess says nothing of how close it was. */
+        public static bool Same(string a, string b)
+        {
+            if (a == null || b == null || a.Length != b.Length) return false;
+            int d = 0;
+            for (int i = 0; i < a.Length; i++) d |= a[i] ^ b[i];
+            return d == 0;
+        }
+
+        /** Checked at start: the same answers as the phone's test (PcVrHelperV2Test). */
+        public static bool SelfCheck()
+        {
+            const string t = "0123456789abcdef0123456789abcdef";
+            return Sha256Hex(t) == "3eb1bd439947eb762998e566ccc2e099c791118b2f40579cc4f7da2b5061b7f9" &&
+                Sign(t, "00112233445566778899aabbccddeeff", "{\"op\":\"status\"}") == "7b5aa916a838a81cbd3415c3357c4dc0a3b964540b6dce70c7ab6ab975b092f8";
+        }
     }
 
     /**
@@ -1111,6 +1195,18 @@ namespace PocketXr
                     var reader = new StreamReader(stream);
                     var writer = new StreamWriter(stream) { AutoFlush = true };
                     var request = (Dictionary<string, object>)json.DeserializeObject(reader.ReadLine() ?? "{}");
+                    if (Text(request, "op") == "hello")
+                    {
+                        writer.WriteLine(json.Serialize(Signed(reader, writer)));
+                        return;
+                    }
+                    // v1: a phone that has signed before never sends its bare token, so this is someone else's copy.
+                    if (Phones.IsV2(Text(request, "token")))
+                    {
+                        Log.Line("tcp: a bare token from a phone that uses v2: refused");
+                        writer.WriteLine(json.Serialize(new Dictionary<string, object> { { "ok", false }, { "why", "update Pocket XR" } }));
+                        return;
+                    }
                     writer.WriteLine(json.Serialize(Answer(request)));
                 }
                 catch (Exception e) { Log.Line("tcp: " + e.Message); }
@@ -1118,6 +1214,27 @@ namespace PocketXr
         }
 
         static string Text(Dictionary<string, object> r, string key) { object v; return r.TryGetValue(key, out v) ? v as string : null; }
+
+        /** Protocol v2: a nonce out, then one signed request in (see the top of this file). */
+        Dictionary<string, object> Signed(StreamReader reader, StreamWriter writer)
+        {
+            var notPaired = new Dictionary<string, object> { { "ok", false }, { "why", "not paired" } };
+            string nonce = Crypto.Nonce();
+            writer.WriteLine(json.Serialize(new Dictionary<string, object> { { "ok", true }, { "v", 2 }, { "nonce", nonce } }));
+            var env = (Dictionary<string, object>)json.DeserializeObject(reader.ReadLine() ?? "{}");
+            string body = Text(env, "body"), auth = Text(env, "auth");
+            string token = Phones.ByHash(Text(env, "id"));
+            if (token == null || body == null || auth == null || !Crypto.Same(Crypto.Sign(token, nonce, body), auth.ToLowerInvariant()))
+            {
+                Log.Line("tcp: a v2 request that does not check out: refused");
+                return notPaired;
+            }
+            var request = json.DeserializeObject(body) as Dictionary<string, object>;
+            if (request == null) return notPaired;
+            Phones.MarkV2(token);
+            request["token"] = token;
+            return Answer(request);
+        }
 
         Dictionary<string, object> Answer(Dictionary<string, object> request)
         {
