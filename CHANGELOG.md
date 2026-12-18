@@ -2,6 +2,17 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.6.99: Steadier PC screens and PC helper
+
+- **PC screens check the PC more carefully.** A paired PC is now accepted only with its own saved certificate.
+- **PC screens ask before pairing again.** When a PC says it no longer knows your phone, Pocket XR keeps the pairing
+  and asks you to tap the PC to pair again, instead of pairing again by itself. If your PC's Apollo was reinstalled,
+  that is now one tap.
+- **The PC helper copes better with odd requests.** The Windows and Linux PC helper 1.5 refuses oversized requests,
+  limits how many connections it serves at once, and shows one pairing question at a time.
+
+Tried with builds and checks only, not yet with glasses, a PC screen or the PC helper.
+
 ## 1.6.98: YouTube in Wide view, VITURE 3D switching and XREAL replugs
 
 - **Wide view now gives apps their tablet layout.** On some glasses Wide view came out one step short of the tablet
