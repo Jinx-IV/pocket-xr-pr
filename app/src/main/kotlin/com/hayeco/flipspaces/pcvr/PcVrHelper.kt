@@ -279,10 +279,23 @@ class PcVrHelper(context: Context) {
         fun tokenId(token: String): String = hex(java.security.MessageDigest.getInstance("SHA-256").digest(token.toByteArray()))
 
         /** Helper protocol v2: HMAC-SHA256 keyed by the token, over the helper's nonce, a newline and the request. */
-        fun sign(token: String, nonce: String, body: String): String {
-            val mac = javax.crypto.Mac.getInstance("HmacSHA256")
-            mac.init(javax.crypto.spec.SecretKeySpec(token.toByteArray(), "HmacSHA256"))
-            return hex(mac.doFinal("$nonce\n$body".toByteArray()))
+        fun sign(token: String, nonce: String, body: String): String = hex(hmacSha256(token.toByteArray(), "$nonce\n$body".toByteArray()))
+
+        /**
+         * HMAC-SHA256 (RFC 2104) on MessageDigest alone: javax.crypto.Mac could not start under the unit tests' JDK on
+         * Mike's PC (Oracle's provider check), and MessageDigest works everywhere. The shared test vector checks it.
+         */
+        private fun hmacSha256(key: ByteArray, message: ByteArray): ByteArray {
+            val block = 64
+            val k = (if (key.size > block) java.security.MessageDigest.getInstance("SHA-256").digest(key) else key).copyOf(block)
+            val inner = java.security.MessageDigest.getInstance("SHA-256").run {
+                update(ByteArray(block) { (k[it].toInt() xor 0x36).toByte() })
+                digest(message)
+            }
+            return java.security.MessageDigest.getInstance("SHA-256").run {
+                update(ByteArray(block) { (k[it].toInt() xor 0x5c).toByte() })
+                digest(inner)
+            }
         }
 
         /** The v2 request line: {"v":2,"id","body","auth"}, the request itself as a string so both ends sign the same bytes. */
