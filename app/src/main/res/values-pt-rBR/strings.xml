@@ -1122,6 +1122,7 @@
     <string name="spatial_depth_glasses_menu">Ative primeiro o 3D no menu dos seus óculos</string>
     <string name="spatial_depth_glasses_button">Alterne entre 2D e 3D nos próprios óculos</string>
     <string name="spatial_steady_turn_on_6dof">Modo Steady em 6DoF: ative o 6DoF no menu dos óculos (Spatial Display) para a tela ficar parada enquanto você se move</string>
+    <string name="spatial_glasses_hold_on">O modo âncora dos óculos mantém as janelas paradas. Aperte o botão deles de novo para ter janelas ao seu redor</string>
     <string name="spatial_steady_not_kept">O modo Steady está desligado: estes óculos reiniciam quando o Ultrawide é ligado e voltam sem ele</string>
     <string name="spatial_steady_turn_off_6dof">O modo Steady está desligado: desligue o 6DoF de novo no menu dos óculos e use o modo Follow com o Stabilizer desligado</string>
     <string name="spatial_lock_label">Travar telas</string>

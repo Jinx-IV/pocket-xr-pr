@@ -1102,6 +1102,7 @@
     <string name="spatial_depth_glasses_menu">先にグラスのメニューで 3D をオンにしてください</string>
     <string name="spatial_depth_glasses_button">2D と 3D の切り替えはグラス本体で行ってください</string>
     <string name="spatial_steady_turn_on_6dof">6DoF で Steady モード: 動いても画面がその場に留まるよう、グラスのメニュー（Spatial Display）で 6DoF をオンにしてください</string>
+    <string name="spatial_glasses_hold_on">グラスのアンカーモードがウィンドウを固定しています。周囲にウィンドウを置くには、もう一度グラスのボタンを押してください</string>
     <string name="spatial_steady_not_kept">Steady モードはオフです: このグラスは Ultrawide をオンにすると再起動し、Ultrawide なしで戻ります</string>
     <string name="spatial_steady_turn_off_6dof">Steady モードはオフです: グラスのメニューで 6DoF をオフに戻し、スタビライザーをオフにしてフォローモードを使ってください</string>
     <string name="spatial_lock_label">画面のロック</string>

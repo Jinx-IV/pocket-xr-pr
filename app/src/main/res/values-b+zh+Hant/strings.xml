@@ -1102,6 +1102,7 @@
     <string name="spatial_depth_glasses_menu">請先在眼鏡選單中開啟 3D</string>
     <string name="spatial_depth_glasses_button">請在眼鏡上切換 2D 和 3D</string>
     <string name="spatial_steady_turn_on_6dof">Steady 模式使用 6DoF：請在眼鏡選單的「空間顯示」(Spatial Display) 中開啟 6DoF，移動時螢幕就會固定不動</string>
+    <string name="spatial_glasses_hold_on">眼鏡的錨定模式讓視窗保持不動。再按一次眼鏡按鈕即可讓視窗環繞在你周圍</string>
     <string name="spatial_steady_not_kept">Steady 模式已關閉：這副眼鏡在開啟 Ultrawide 時會重新啟動，回來時沒有 Ultrawide</string>
     <string name="spatial_steady_turn_off_6dof">Steady 模式已關閉：請在眼鏡選單中再次關閉 6DoF，並使用跟隨模式且關閉穩定器</string>
     <string name="spatial_lock_label">鎖定螢幕</string>

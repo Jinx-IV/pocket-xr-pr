@@ -313,8 +313,28 @@ object GlassesDisplayControl {
         private set
     @Volatile private var hoverTestApplied = false
 
-    /** 1.1.0: the glasses were asked to hover, so the Space draws head locked (their anchor holds the picture). */
-    val hoverHeadLocked: Boolean get() = link != null && commands.hover.headLocked
+    /**
+     * 1.1.0: the glasses were asked to hover, so the Space draws head locked (their anchor holds the picture).
+     * Unreleased ([com.hayeco.flipspaces.core.spatial.GlassesHold]): also whenever the Aura says it holds the picture
+     * itself (Spatial Anchor on, or its own hover), however it got there, so the windows are not turned twice.
+     */
+    val holdHeadLocked: Boolean get() = link != null && (commands.hover.headLocked || (auraLink && glassesHolding))
+
+    /** Unreleased: the Aura holds the picture now, as last read ([com.hayeco.flipspaces.core.spatial.GlassesHold.holding]). */
+    @Volatile private var glassesHolding = false
+
+    /** Unreleased: the Aura's hold is watched while a Space is up (set each beat). */
+    @Volatile private var holdWatch = false
+
+    /** Unreleased: the glasses' hover is the user's own button, so no follow is sent while it lasts. */
+    @Volatile private var userHover = false
+    private var lastSpaceMode: Int? = null
+    private var holdReadMs = Long.MIN_VALUE / 2
+    private var holdLine: String? = null
+    private var holdSaid = false
+
+    /** Unreleased: hover seen this long after the glasses took 3D is still that change's, not the user's button. */
+    private const val HOLD_AFTER_3D_MS = 5_000L
 
     /** The glasses' own 2D / 3D state as last read (10273), to tell Ultrawide from 3D; null with no link. */
     val stereoState: Int? get() = if (link != null) commands.stereo else null
@@ -475,12 +495,56 @@ object GlassesDisplayControl {
         synchronized(lock) { commands.recenter() }
     }
 
+    /**
+     * Unreleased ([com.hayeco.flipspaces.core.spatial.GlassesHold]): each beat on an Aura link with a Space up, Spatial
+     * Anchor and the space mode are read every second, Spatial Anchor is turned on with the setting on, and the Space is
+     * told whether the glasses hold the picture. Called with [lock] held.
+     */
+    private fun holdBeat(now: Long) {
+        val hold = com.hayeco.flipspaces.core.spatial.GlassesHold
+        if (!spaceUp || !auraLink || !holdWatch || hoverTestWanted) {
+            glassesHolding = false
+            userHover = false
+            return
+        }
+        val steadyBusy = steadyWant != null || steadyHeld
+        if (!steadyBusy && now - holdReadMs >= hold.POLL_MS && now - linkOpenedMs > SETTINGS_FRESH_MS) {
+            holdReadMs = now
+            commands.readHold()
+        }
+        val mode = commands.spaceMode
+        if (mode != lastSpaceMode) {
+            val stereoChanging = stereoWant != null || commands.spaceSettling || commands.followSettling(now) || now - stereoTookMs < HOLD_AFTER_3D_MS
+            val settled = now - linkOpenedMs > SPACE_WAIT_MS
+            userHover = when (mode) {
+                com.hayeco.flipspaces.core.spatial.GlassesControl.SPACE_HOVER -> userHover || hold.userChose(lastSpaceMode, mode, settled, steadyBusy, stereoChanging)
+                else -> false
+            }
+            lastSpaceMode = mode
+        }
+        glassesHolding = !steadyBusy && hold.holding(commands.spatialAnchor, mode, commands.ultrawide, commands.stereo)
+        val line = hold.line(commands.spatialAnchor, mode, commands.ultrawide, commands.stereo, userHover)
+        if (line != holdLine) {
+            holdLine = line
+            Log.i(TAG, line)
+        }
+        if (glassesHolding && userHover) {
+            if (!holdSaid) {
+                holdSaid = true
+                GlassesNotice.post(hold.HOLDING, 6_000L)
+            }
+        } else {
+            holdSaid = false
+        }
+    }
+
     /** The Space's settings beat (every 0.5 s): whether a Space is up and the turn duty switch. */
     fun configure(context: Context, spaceUp: Boolean, turnDuty: Boolean, picture32by9: Boolean = false) {
         app = context.applicationContext
         if (this.turnDutyOn != turnDuty) Log.i(TAG, "lower persistence on turns: ${if (turnDuty) "on" else "off"}")
         this.spaceUp = spaceUp
         this.turnDutyOn = turnDuty
+        holdWatch = com.hayeco.flipspaces.core.spatial.GlassesHold.offeredOn(SpaceStore(context).model)
         if (spaceUp) {
             val nowMs = SystemClock.elapsedRealtime()
             // 1.4.3 (Mike, 10 November 2026: plugged in to 2D and the glasses' own anchor mode): a Space back after
@@ -628,7 +692,8 @@ object GlassesDisplayControl {
     // 0.5.65: also while a 2D / 3D change waits, and once per run of the app for the factory calibration.
     // 0.5.91: and for [STEREO_HOLD_MS] after the glasses took a 2D / 3D change ([stereoHoldUntilMs]).
     // Unreleased: and while the wallpaper wants the lenses darkened.
-    private fun wanted(): Boolean = ((spaceUp && (turnDutyOn || want72 || want60 || !calibrationRead || hoverTestWanted || pictureWide || wallpaperDimWant)) || stereoWant != null || steadyWant != null || commands.tryingSinceMs != null ||
+    // Unreleased: and on the Aura while a Space is up, so its own hold is seen ([com.hayeco.flipspaces.core.spatial.GlassesHold]).
+    private fun wanted(): Boolean = ((spaceUp && (turnDutyOn || want72 || want60 || !calibrationRead || hoverTestWanted || pictureWide || wallpaperDimWant || holdWatch)) || stereoWant != null || steadyWant != null || commands.tryingSinceMs != null ||
         SystemClock.elapsedRealtime() < stereoHoldUntilMs) && !GlassesWarp.linkWanted
 
     /**
@@ -700,8 +765,14 @@ object GlassesDisplayControl {
                             // Not just after a new link's own read: the first seconds are when the glasses have most to do.
                             if (auraLink && now - linkOpenedMs > SETTINGS_FRESH_MS) commands.readSettings()
                         }
+                        // Unreleased (GlassesHold): before keepFollow, so a press of the glasses' button is taken as the
+                        // user's before any follow goes out. anchortest4 ran it after, and every press was sent back to follow
+                        // within 50 ms and then counted as Pocket XR's own follow settling (Mike's Aura, 19 Dec 2026).
+                        holdBeat(now)
                         // 1.4.2: no follow while Steady mode is held: a follow takes the Aura out of Ultrawide.
-                        if (spaceUp && auraLink && !hoverTestWanted && steadyWant == null && !steadyHeld) commands.keepFollow(now)
+                        // Unreleased (GlassesHold): hover from the user's own button is left alone, except to let a 2D / 3D
+                        // change through (hover refuses one).
+                        if (spaceUp && auraLink && !hoverTestWanted && steadyWant == null && !steadyHeld && (!userHover || stereoWant != null)) commands.keepFollow(now)
                         // Spatial Anchor hurts head tracking, so it goes off once per link. Only the Aura reads it.
                         // 1.4.0: not while Steady mode holds in 6DoF: there the glasses' Spatial Anchor is what holds the
                         // canvas, and a re-plug (Ultrawide, the screen size) opens a new link. So it waits for the Ultrawide
@@ -939,6 +1010,10 @@ object GlassesDisplayControl {
             synchronized(lock) { commands.hover.stop() }
             hoverTestApplied = false
             anchorChecked = false
+            glassesHolding = false
+            userHover = false
+            lastSpaceMode = null
+            holdLine = null
             dimApplied = false
         }
         runCatching { l.close() }
