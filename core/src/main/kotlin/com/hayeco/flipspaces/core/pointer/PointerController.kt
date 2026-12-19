@@ -120,6 +120,15 @@ class PointerController(
     var dexHand: HandSide? = null
         private set
 
+    /**
+     * Unreleased: Spatial Mouse's last aim and when it came ([PadDex.aimMove]). With an app full screen the Space is not
+     * drawn and this cursor has the pointer, so the phone's turn between aims moves it; the aim alone did nothing before.
+     * [lastAim] is the aim the cursor was last moved from: a turn inside [PadDex.AIM_STILL_DEG] keeps it, so a slow turn
+     * still adds up.
+     */
+    private var lastAim: PadSignal.Aim? = null
+    private var lastAimMs = 0L
+
     /** Handles one signal against the windows currently on the glasses. */
     fun handle(signal: PointerSignal, nowMs: Long, windows: List<WindowFrame>): List<PointerAction> {
         val out = mutableListOf<PointerAction>()
@@ -154,10 +163,27 @@ class PointerController(
             PointerSignal.Cancel -> cancel(out)
             // 0.5.88: holding every window is the Space's; DeX windows are not moved together.
             is PointerSignal.AllWindows, PointerSignal.ToggleAllWindows -> Unit
+            is PadSignal.Aim -> aim(signal, nowMs, windows, out)
             // 0.5.17: the phone trackpad's signals, as DeX cursor moves and scrolls.
             is PadSignal -> PadDex.convert(signal).forEach { out += handle(it, nowMs, windows) }
         }
         return out
+    }
+
+    /** Unreleased: Spatial Mouse's aim as a move by the turn since [lastAim]; the first aim, or one after a gap, is only the reference. */
+    private fun aim(s: PadSignal.Aim, nowMs: Long, windows: List<WindowFrame>, out: MutableList<PointerAction>) {
+        if (!s.yawDeg.isFinite() || !s.pitchDeg.isFinite()) return
+        val last = lastAim?.takeIf { nowMs - lastAimMs <= PadDex.AIM_GAP_MS }
+        lastAimMs = nowMs
+        if (last == null) {
+            lastAim = s
+            return
+        }
+        val move = PadDex.aimMove(last, s) ?: return
+        lastAim = s
+        // 1.1.10 (issue 35), as in the Space: a one finger scroll holds the cursor on what it scrolls; after, the phone
+        // moves it on from there.
+        if (state !is Scrolling) out += handle(move, nowMs, windows)
     }
 
     /** Called on a timer while pressed, so a press that is held still turns into a drag. */

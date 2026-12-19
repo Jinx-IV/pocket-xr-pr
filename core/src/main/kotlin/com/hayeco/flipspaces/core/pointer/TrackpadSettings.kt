@@ -1,5 +1,8 @@
 package com.hayeco.flipspaces.core.pointer
 
+import com.hayeco.flipspaces.core.spatial.wrapDegrees
+import kotlin.math.abs
+
 /**
  * 0.5.17: the trackpad's haptic table. On the phone every impulse is a one shot of [ms] at the
  * default amplitude: short, light buzzes that confirm a touch without getting in the way. No haptic
@@ -164,10 +167,30 @@ data class TrackpadSettings(
  * DeX windows with pixel moves). The cursor turn becomes [PX_PER_DEG] glasses pixels a degree
  * (Pocket XR's old 0.04 degrees a pixel), a scroll's pad travel [SCROLL_PX] pixels a pad unit
  * (1.5 window heights a unit on a 540 px window), y down on the display.
+ *
+ * Unreleased: Spatial Mouse's aim is the phone's absolute direction, so [convert] has no move for it alone;
+ * [PointerController] keeps the last aim and moves the cursor by the turn since ([aimMove]).
  */
 object PadDex {
     const val PX_PER_DEG = 25f
     const val SCROLL_PX = 810f
+
+    /**
+     * Unreleased: aims further apart than this (the trackpad paused, or left Spatial Mouse) start afresh, so the turn
+     * made meanwhile does not jump the cursor. The sensor sends one about every 20 ms (SENSOR_DELAY_GAME).
+     */
+    const val AIM_GAP_MS = 250L
+
+    /** Unreleased: a turn under this, both ways, is a phone at rest (the sensor's noise): no move, so the idle ring can hide. */
+    const val AIM_STILL_DEG = 0.1f
+
+    /** Unreleased: the cursor move for the phone's turn [from] one aim [to] the next, or null inside [AIM_STILL_DEG]. */
+    fun aimMove(from: PadSignal.Aim, to: PadSignal.Aim): PointerSignal.MoveBy? {
+        val yaw = wrapDegrees(to.yawDeg - from.yawDeg)
+        val pitch = to.pitchDeg - from.pitchDeg
+        if (abs(yaw) < AIM_STILL_DEG && abs(pitch) < AIM_STILL_DEG) return null
+        return PointerSignal.MoveBy(yaw * PX_PER_DEG, -pitch * PX_PER_DEG)
+    }
 
     fun convert(s: PadSignal): List<PointerSignal> = when (s) {
         is PadSignal.Move -> listOf(PointerSignal.MoveBy(s.yawDeg * PX_PER_DEG, -s.pitchDeg * PX_PER_DEG))
