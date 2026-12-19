@@ -50,6 +50,8 @@ with builds and checks, not yet on glasses.
 - **The PC helper copes better with odd requests.** The Windows and Linux PC helper 1.5 refuses oversized requests,
   limits how many connections it serves at once, and shows one pairing question at a time.
 
+Found and reported by Jinx-IV ([advisory GHSA-w452-ww88-84gc](https://github.com/pocket-xr/pocket-xr/security/advisories/GHSA-w452-ww88-84gc)).
+
 Tried with builds and checks only, not yet with glasses, a PC screen or the PC helper.
 
 ## 1.6.98: YouTube in Wide view, VITURE 3D switching and XREAL replugs
