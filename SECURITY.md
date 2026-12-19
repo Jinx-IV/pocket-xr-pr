@@ -23,3 +23,8 @@ You'll get a reply within a week. Once a fix is released, you'll be credited if 
 ## Supported versions
 
 Only the latest release gets security fixes.
+
+## Thanks
+
+- Jinx-IV found and reported the PC screens and PC helper issues fixed in Pocket XR 1.6.99, PC helper 1.5 and Pocket XR
+  for Steam Deck 0.7.28, and sent tested patches ([GHSA-w452-ww88-84gc](https://github.com/pocket-xr/pocket-xr/security/advisories/GHSA-w452-ww88-84gc)).
