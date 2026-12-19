@@ -2,13 +2,16 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
-## 1.7.1: The XREAL Aura's anchor button
+## 1.7.1: The anchor button on XREAL Aura and One glasses
 
 - **The Aura's anchor button holds your windows still.** Pressing the anchor button on the XREAL Aura made the Space's
   windows slide the wrong way when you turned your head, because the glasses and Pocket XR both corrected each turn.
   Pocket XR now notices the press while a Space is open and lets the glasses hold the windows you were looking at.
   Press the button again to get windows all around you back. Recenter also recenters the glasses while they hold.
   Tried on an XREAL Aura with a Galaxy Z Flip 7.
+- **The same for the XREAL One series.** On the One, One Pro, One Pro+ and 1S, Pocket XR now watches for the glasses'
+  own Anchor button in the same way and stops turning the windows a second time while it's on. This hasn't been tried
+  on One series glasses yet. If your One's Anchor mode still moves the windows the wrong way, please tap Send logs.
 
 ## 1.7.0: Head tracking for XBX A01+ glasses, smoother scrolling
 
