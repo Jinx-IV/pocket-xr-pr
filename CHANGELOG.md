@@ -2,6 +2,13 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.7.2: Spatial Mouse over full screen apps
+
+- **Spatial Mouse now moves the cursor over a full screen app.** With an app full screen on the glasses, such as YouTube
+  after the Full screen button or a protected app like Netflix, aiming the phone in Spatial Mouse did nothing. Now
+  turning the phone moves the cursor, and it stays still while the phone rests. Contributed by Loosetooth, and tried
+  on a VITURE Luma Pro with an Honor Magic V2.
+
 ## 1.7.1: The anchor button on XREAL Aura and One glasses
 
 - **The Aura's anchor button holds your windows still.** Pressing the anchor button on the XREAL Aura made the Space's
