@@ -2,6 +2,27 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.7.0: Head tracking for XBX A01+ glasses, smoother scrolling
+
+- **Head tracking on XBX A01 and A01+ glasses.** These glasses only send head tracking after a start-up handshake and a
+  steady heartbeat, which Pocket XR now sends. Contributed by gvuser, and tried on an XBX A01+ with an XREAL Beam Pro.
+  The A01 hasn't been tried yet. While head tracking runs, the glasses' own buttons do nothing.
+- **Scrolling and taps no longer stall.** Scrolling a window could stop for a moment now and then and catch up all at
+  once, because Wide view's size check held up every touch while it ran. Contributed by gvuser, and tried on an XBX
+  A01+ with an XREAL Beam Pro.
+- **Recenter puts the Spatial Mouse dot in the middle.** Pressing Recenter while looking down left the dot at the
+  bottom of the view. Contributed by gvuser, and tried on an XBX A01+ with an XREAL Beam Pro.
+- **The USB prompt for XREAL Air glasses can be seen again.** After plugging in the glasses, the trackpad or XREAL's
+  own app could cover Android's USB question, so head tracking stayed off. Pocket XR now asks 3 seconds after the
+  plug-in and asks again once the trackpad is back, up to three times. Contributed by gvuser, and tried on an XBX A01+
+  with an XREAL Beam Pro.
+- **Pocket XR no longer closes as it opens on some phones.** If Android refuses to open the trackpad, Pocket XR tries
+  once more another way, and if that's refused too it stays on the phone screen with a short message. Reported by a
+  Galaxy S23 Ultra user on Android 17. Not tried on that phone yet.
+
+The XBX, scrolling, Recenter and USB prompt changes were tried by gvuser with their own builds. The rest was tried
+with builds and checks, not yet on glasses.
+
 ## 1.6.99: Steadier PC screens and PC helper
 
 - **PC screens check the PC more carefully.** A paired PC is now accepted only with its own saved certificate.
