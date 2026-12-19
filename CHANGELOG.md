@@ -2,6 +2,13 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.7.3: What's new after each update
+
+- **A What's new screen after you update.** The first time you open Pocket XR after an update, a screen shows what
+  changed since the version you had, with how each change was tried. It shows once, never on a new install, and you
+  can open it again any time from Settings or the Menu, under the tour. This first one covers 1.7.0 to 1.7.2, led by the
+  anchor button on XREAL Aura and One glasses. Asked for by Mike. Tried with builds and screenshots, not yet on a phone.
+
 ## 1.7.2: Spatial Mouse over full screen apps
 
 - **Spatial Mouse now moves the cursor over a full screen app.** With an app full screen on the glasses, such as YouTube
