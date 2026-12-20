@@ -12,6 +12,7 @@ import com.hayeco.flipspaces.core.spatial.FollowMode
  * settings survive updates.
  */
 class TrackpadPrefs(context: Context) {
+    private val appContext: Context = context.applicationContext
     private val prefs = context.applicationContext.getSharedPreferences("trackpad", Context.MODE_PRIVATE)
 
     /**
@@ -62,7 +63,14 @@ class TrackpadPrefs(context: Context) {
         }
 
     var follow: FollowMode
-        get() = FollowMode.entries.firstOrNull { it.name == prefs.getString(KEY_FOLLOW, null) && it.available } ?: FollowMode.BODY_ANCHOR
+        // Unreleased (6DoF): the choice is kept even while no 6DoF source is live (the glasses not yet plugged in when
+        // Pocket XR starts); until one is, Space locked draws as Body Anchor ([FollowMode.inUse]).
+        // Unreleased (Mike, 20 Dec 2026: Luma Ultra 6DoF on by default): with no choice saved, a Luma Ultra starts in
+        // Space locked ([com.hayeco.flipspaces.core.spatial.FollowDefault]); every other glasses in Body Anchor.
+        get() = com.hayeco.flipspaces.core.spatial.FollowDefault.of(
+            prefs.getString(KEY_FOLLOW, null),
+            runCatching { com.hayeco.flipspaces.spatial.SpaceStore(appContext).vitureProduct }.getOrNull(),
+        )
         set(value) {
             prefs.edit().putString(KEY_FOLLOW, value.name).apply()
         }

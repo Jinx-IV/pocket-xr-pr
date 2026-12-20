@@ -14,9 +14,16 @@ object RecentreContent {
     /** Wider than this, the windows go round the head (Circle): the focused window comes in front instead. */
     const val SPREAD_MAX_DEG = 200f
 
-    /** The yaw to bring in front: the middle of [panels]' spread, or [focusedId]'s window when they go round; 0 with none. */
-    fun yaw(panels: List<SpacePanel>, focusedId: Int?): Float {
+    /**
+     * The yaw to bring in front: the middle of [panels]' spread, or [focusedId]'s window when they go round; 0 with none.
+     *
+     * Unreleased (a Luma Ultra tester, 20 Dec 2026: "the immersive window remains offset to the right" after Recenter):
+     * while Immersive is on, [immersiveId]'s window (the movie screen) comes in front instead of the middle of every
+     * window, the faded ones included. Leaving Immersive still puts each window back where it was.
+     */
+    fun yaw(panels: List<SpacePanel>, focusedId: Int?, immersiveId: Int? = null): Float {
         if (panels.isEmpty()) return 0f
+        immersiveId?.let { id -> panels.firstOrNull { it.id == id }?.let { return it.yawDeg } }
         val sx = panels.sumOf { cos(it.yawDeg * DEG).toDouble() }
         val sz = panels.sumOf { sin(it.yawDeg * DEG).toDouble() }
         val mean = if (sx * sx + sz * sz < 1e-6) panels.first().yawDeg else (atan2(sz, sx) / DEG).toFloat()
