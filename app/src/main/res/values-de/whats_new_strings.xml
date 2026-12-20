@@ -41,4 +41,13 @@
     <string name="whats_new_steady_video_title">Ruhigere Fenster während ein Video läuft</string>
     <string name="whats_new_steady_video_body">Kommt das Handy bei einem Video mit 60 fps nicht mit, laufen die Fenster jetzt eine Weile mit 30 fps, statt dass der ganze Raum langsamer wird und wackelt.</string>
     <string name="whats_new_steady_video_tried">Gemeldet mit einem Galaxy S20 und einer VITURE Luma XR. Auf diesem Handy noch nicht getestet.</string>
+    <string name="whats_new_mirror_phones_title">Spaces auf Handys, die nur spiegeln</string>
+    <string name="whats_new_mirror_phones_body">Auf Handys, die ihren Bildschirm nur auf die Brille spiegeln, zeichnet Pocket XR den Raum jetzt auf der Brille, und das Handy wird zum Trackpad.</string>
+    <string name="whats_new_mirror_phones_tried">Hat auf einem OnePlus 13 mit XREAL Air 2 Pro in einer Testversion funktioniert.</string>
+    <string name="whats_new_luma_ultra_6dof_title">Kopf-Tracking und 6DoF auf der VITURE Luma Ultra</string>
+    <string name="whats_new_luma_ultra_6dof_body">Mit installierter Glasses Bridge bekommt die Luma Ultra Kopf-Tracking und startet in Raum fixiert, sodass Fenster an ihrem Platz bleiben, wenn du dich bewegst.</string>
+    <string name="whats_new_luma_ultra_6dof_tried">Hat bei einem Luma-Ultra-Tester in einer Testversion funktioniert. In der Release-Version noch nicht getestet.</string>
+    <string name="whats_new_immersive_recenter_title">Zentrieren findet das Immersiv-Fenster</string>
+    <string name="whats_new_immersive_recenter_body">Ist Immersiv an, dreht Zentrieren jetzt zum Filmfenster statt zur Mitte aller Fenster.</string>
+    <string name="whats_new_immersive_recenter_tried">Gemeldet mit einer VITURE Luma Ultra. Mit Brille noch nicht getestet.</string>
 </resources>

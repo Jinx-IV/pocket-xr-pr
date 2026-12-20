@@ -96,6 +96,9 @@ internal class NoteWords(val title: String, val body: String, val tried: String)
 @Composable
 internal fun words(topic: WhatsNew.Topic): NoteWords {
     val (t, b, r) = when (topic) {
+        WhatsNew.Topic.MIRROR_PHONES -> Triple(R.string.whats_new_mirror_phones_title, R.string.whats_new_mirror_phones_body, R.string.whats_new_mirror_phones_tried)
+        WhatsNew.Topic.LUMA_ULTRA_6DOF -> Triple(R.string.whats_new_luma_ultra_6dof_title, R.string.whats_new_luma_ultra_6dof_body, R.string.whats_new_luma_ultra_6dof_tried)
+        WhatsNew.Topic.IMMERSIVE_RECENTER -> Triple(R.string.whats_new_immersive_recenter_title, R.string.whats_new_immersive_recenter_body, R.string.whats_new_immersive_recenter_tried)
         WhatsNew.Topic.STEADY_VIDEO -> Triple(R.string.whats_new_steady_video_title, R.string.whats_new_steady_video_body, R.string.whats_new_steady_video_tried)
         WhatsNew.Topic.SPATIAL_MOUSE_FULL_SCREEN -> Triple(R.string.whats_new_spatial_mouse_full_screen_title, R.string.whats_new_spatial_mouse_full_screen_body, R.string.whats_new_spatial_mouse_full_screen_tried)
         WhatsNew.Topic.AURA_ANCHOR_BUTTON -> Triple(R.string.whats_new_aura_anchor_button_title, R.string.whats_new_aura_anchor_button_body, R.string.whats_new_aura_anchor_button_tried)

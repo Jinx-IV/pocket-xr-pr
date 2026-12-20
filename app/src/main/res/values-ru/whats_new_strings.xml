@@ -41,4 +41,13 @@
     <string name="whats_new_steady_video_title">Окна стабильнее во время видео</string>
     <string name="whats_new_steady_video_body">Если телефон не справляется с видео 60 к/с, окна на время переходят на 30 к/с, а не всё пространство замедляется и дрожит.</string>
     <string name="whats_new_steady_video_tried">Сообщено на Galaxy S20 с очками VITURE Luma XR. На этом телефоне ещё не проверено.</string>
+    <string name="whats_new_mirror_phones_title">Space на телефонах, которые только дублируют экран</string>
+    <string name="whats_new_mirror_phones_body">На телефонах, которые только дублируют экран на очки, Pocket XR теперь рисует Space на очках, а телефон становится трекпадом.</string>
+    <string name="whats_new_mirror_phones_tried">Работало на OnePlus 13 с очками XREAL Air 2 Pro в тестовой сборке.</string>
+    <string name="whats_new_luma_ultra_6dof_title">Отслеживание головы и 6DoF на VITURE Luma Ultra</string>
+    <string name="whats_new_luma_ultra_6dof_body">С установленным Glasses Bridge у Luma Ultra есть отслеживание головы, и она запускается в режиме «Закреплено в пространстве», поэтому окна остаются на месте, когда вы двигаетесь.</string>
+    <string name="whats_new_luma_ultra_6dof_tried">Работало у тестировщика Luma Ultra в тестовой сборке. В этом выпуске ещё не проверено.</string>
+    <string name="whats_new_immersive_recenter_title">Центрирование находит окно с погружением</string>
+    <string name="whats_new_immersive_recenter_body">Когда включено погружение, центрирование теперь поворачивает к окну с фильмом, а не к середине всех окон.</string>
+    <string name="whats_new_immersive_recenter_tried">Сообщено с VITURE Luma Ultra. С очками ещё не проверено.</string>
 </resources>

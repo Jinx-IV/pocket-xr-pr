@@ -2,6 +2,20 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.7.5: Spaces on phones that only mirror, and the VITURE Luma Ultra
+
+- **A Space on phones that only mirror to the glasses.** Some phones, such as the OnePlus 13 on ColorOS 17, only ever
+  mirror their screen to the glasses and refuse to open anything there, so Open the Space failed with "Permission
+  Denial". Pocket XR now opens the Space on the phone and draws it on the glasses, with the phone as the trackpad. Pocket
+  mode replaces the screen lock while it runs, as the Space only shows while the phone's screen is on. Started by
+  jonasbark. Worked on a OnePlus 13 with XREAL Air 2 Pro glasses in the mirrortest3 test build (issue #441).
+- **Head tracking and 6DoF on the VITURE Luma Ultra.** The Luma Ultra got no head tracking before. With the Glasses
+  Bridge installed it now goes through the bridge and starts in Space locked, so windows stay put as you move. A mode
+  you already picked is kept. Asked for by a Luma Ultra tester, who used it in the 6DoF test builds. Not tried on this
+  release yet.
+- **Recenter finds the Immersive window.** With Immersive on, Recenter turned to the middle of every window and left the
+  movie off to the side. It now turns to the Immersive window. Reported with a Luma Ultra. Not tried on glasses yet.
+
 ## 1.7.4: Steadier windows while a video plays
 
 - **Windows step down instead of the Space shaking.** On some phones a video at 60 frames a second made the whole Space

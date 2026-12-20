@@ -41,4 +41,13 @@
     <string name="whats_new_steady_video_title">Fenêtres plus stables pendant une vidéo</string>
     <string name="whats_new_steady_video_body">Si le téléphone ne suit pas une vidéo à 60 i/s, les fenêtres passent à 30 i/s un moment, au lieu que tout l\'espace ralentisse et tremble.</string>
     <string name="whats_new_steady_video_tried">Signalé sur un Galaxy S20 avec des VITURE Luma XR. Pas encore essayé sur ce téléphone.</string>
+    <string name="whats_new_mirror_phones_title">Des Spaces sur les téléphones qui ne font que dupliquer</string>
+    <string name="whats_new_mirror_phones_body">Sur les téléphones qui ne font que dupliquer leur écran sur les lunettes, Pocket XR dessine désormais le Space sur les lunettes et le téléphone devient le trackpad.</string>
+    <string name="whats_new_mirror_phones_tried">A fonctionné sur un OnePlus 13 avec des XREAL Air 2 Pro dans une version de test.</string>
+    <string name="whats_new_luma_ultra_6dof_title">Suivi de la tête et 6DoF sur les VITURE Luma Ultra</string>
+    <string name="whats_new_luma_ultra_6dof_body">Avec Glasses Bridge installé, les Luma Ultra ont le suivi de la tête et démarrent en Space verrouillé, donc les fenêtres restent en place quand vous bougez.</string>
+    <string name="whats_new_luma_ultra_6dof_tried">A fonctionné pour un testeur de Luma Ultra dans une version de test. Pas encore essayé sur cette version.</string>
+    <string name="whats_new_immersive_recenter_title">Recentrer trouve la fenêtre immersive</string>
+    <string name="whats_new_immersive_recenter_body">Avec Immersif activé, Recentrer se tourne maintenant vers la fenêtre du film au lieu du milieu de toutes les fenêtres.</string>
+    <string name="whats_new_immersive_recenter_tried">Signalé avec des VITURE Luma Ultra. Pas encore essayé avec des lunettes.</string>
 </resources>
