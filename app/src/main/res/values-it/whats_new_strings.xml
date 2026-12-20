@@ -41,4 +41,13 @@
     <string name="whats_new_steady_video_title">Finestre più stabili durante un video</string>
     <string name="whats_new_steady_video_body">Se il telefono non regge un video a 60 fps, le finestre scendono a 30 fps per un po\', invece di rallentare e far tremare tutto lo spazio.</string>
     <string name="whats_new_steady_video_tried">Segnalato su un Galaxy S20 con occhiali VITURE Luma XR. Non ancora provato su quel telefono.</string>
+    <string name="whats_new_mirror_phones_title">Space sui telefoni che duplicano soltanto</string>
+    <string name="whats_new_mirror_phones_body">Sui telefoni che duplicano soltanto lo schermo sugli occhiali, Pocket XR ora disegna lo Space sugli occhiali e il telefono diventa il trackpad.</string>
+    <string name="whats_new_mirror_phones_tried">Ha funzionato su un OnePlus 13 con occhiali XREAL Air 2 Pro in una versione di prova.</string>
+    <string name="whats_new_luma_ultra_6dof_title">Tracciamento della testa e 6DoF sui VITURE Luma Ultra</string>
+    <string name="whats_new_luma_ultra_6dof_body">Con Glasses Bridge installato, i Luma Ultra hanno il tracciamento della testa e partono in Space bloccato, così le finestre restano ferme mentre ti muovi.</string>
+    <string name="whats_new_luma_ultra_6dof_tried">Ha funzionato per un tester di Luma Ultra in una versione di prova. Non ancora provato su questa versione.</string>
+    <string name="whats_new_immersive_recenter_title">Ricentra trova la finestra immersiva</string>
+    <string name="whats_new_immersive_recenter_body">Con Immersivo attivo, Ricentra ora si gira verso la finestra del film invece che verso il centro di tutte le finestre.</string>
+    <string name="whats_new_immersive_recenter_tried">Segnalato con dei VITURE Luma Ultra. Non ancora provato con gli occhiali.</string>
 </resources>

@@ -41,4 +41,13 @@
     <string name="whats_new_steady_video_title">動画再生中のウィンドウがより安定</string>
     <string name="whats_new_steady_video_body">スマートフォンが 60 fps の動画に追いつけないとき、スペース全体が遅くなって揺れる代わりに、ウィンドウがしばらく 30 fps になります。</string>
     <string name="whats_new_steady_video_tried">Galaxy S20 と VITURE Luma XR で報告されました。その機種ではまだ試していません。</string>
+    <string name="whats_new_mirror_phones_title">ミラーリングのみのスマホでもSpace</string>
+    <string name="whats_new_mirror_phones_body">画面をグラスにミラーリングするだけのスマホでも、Pocket XRはSpaceをグラスに描き、スマホはトラックパッドになります。</string>
+    <string name="whats_new_mirror_phones_tried">テスト版で、OnePlus 13とXREAL Air 2 Proで動作しました。</string>
+    <string name="whats_new_luma_ultra_6dof_title">VITURE Luma Ultraでヘッドトラッキングと6DoF</string>
+    <string name="whats_new_luma_ultra_6dof_body">Glasses Bridgeを入れると、Luma Ultraでヘッドトラッキングが使え、空間固定で始まるので、動いてもウィンドウがその場に残ります。</string>
+    <string name="whats_new_luma_ultra_6dof_tried">テスト版でLuma Ultraのテスターの環境で動作しました。このリリースではまだ試していません。</string>
+    <string name="whats_new_immersive_recenter_title">リセンターがイマーシブのウィンドウを向く</string>
+    <string name="whats_new_immersive_recenter_body">イマーシブがオンのとき、リセンターは全ウィンドウの中央ではなく映画のウィンドウの方を向くようになりました。</string>
+    <string name="whats_new_immersive_recenter_tried">VITURE Luma Ultraで報告されました。グラスではまだ試していません。</string>
 </resources>

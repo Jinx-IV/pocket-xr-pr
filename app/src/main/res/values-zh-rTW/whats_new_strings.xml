@@ -41,4 +41,13 @@
     <string name="whats_new_steady_video_title">播放影片時視窗更穩定</string>
     <string name="whats_new_steady_video_body">如果手機跟不上 60 fps 的影片，視窗會暫時降到 30 fps，而不是整個空間變慢並晃動。</string>
     <string name="whats_new_steady_video_tried">在 Galaxy S20 搭配 VITURE Luma XR 時回報。尚未在該手機上試過。</string>
+    <string name="whats_new_mirror_phones_title">只能鏡像的手機也能用 Space</string>
+    <string name="whats_new_mirror_phones_body">在只能把螢幕鏡像到眼鏡的手機上，Pocket XR 現在會把 Space 畫在眼鏡上，手機則變成觸控板。</string>
+    <string name="whats_new_mirror_phones_tried">在測試版中於 OnePlus 13 搭配 XREAL Air 2 Pro 眼鏡上運作正常。</string>
+    <string name="whats_new_luma_ultra_6dof_title">VITURE Luma Ultra 的頭部追蹤和 6DoF</string>
+    <string name="whats_new_luma_ultra_6dof_body">安裝 Glasses Bridge 後，Luma Ultra 可以頭部追蹤，並以空間鎖定啟動，你走動時視窗會留在原處。</string>
+    <string name="whats_new_luma_ultra_6dof_tried">在測試版中對一位 Luma Ultra 測試者有效。尚未在此版本上試過。</string>
+    <string name="whats_new_immersive_recenter_title">重新置中會找到沉浸視窗</string>
+    <string name="whats_new_immersive_recenter_body">開啟沉浸時，重新置中現在會轉向電影視窗，而不是所有視窗的中間。</string>
+    <string name="whats_new_immersive_recenter_tried">由 VITURE Luma Ultra 使用者回報。尚未在眼鏡上試過。</string>
 </resources>

@@ -41,4 +41,13 @@
     <string name="whats_new_steady_video_title">동영상 재생 중 더 안정적인 창</string>
     <string name="whats_new_steady_video_body">휴대폰이 60fps 동영상을 따라가지 못하면, 공간 전체가 느려지고 흔들리는 대신 창이 잠시 30fps로 낮아집니다.</string>
     <string name="whats_new_steady_video_tried">Galaxy S20과 VITURE Luma XR에서 보고되었습니다. 해당 휴대폰에서는 아직 시험하지 않았습니다.</string>
+    <string name="whats_new_mirror_phones_title">미러링만 되는 휴대폰에서도 Space</string>
+    <string name="whats_new_mirror_phones_body">화면을 안경에 미러링만 하는 휴대폰에서도 이제 Pocket XR이 안경에 Space를 그리고, 휴대폰은 트랙패드가 됩니다.</string>
+    <string name="whats_new_mirror_phones_tried">테스트 빌드에서 OnePlus 13과 XREAL Air 2 Pro로 작동했습니다.</string>
+    <string name="whats_new_luma_ultra_6dof_title">VITURE Luma Ultra의 헤드 트래킹과 6DoF</string>
+    <string name="whats_new_luma_ultra_6dof_body">Glasses Bridge를 설치하면 Luma Ultra에서 헤드 트래킹이 되고 공간 고정으로 시작해서, 움직여도 창이 제자리에 있습니다.</string>
+    <string name="whats_new_luma_ultra_6dof_tried">테스트 빌드에서 Luma Ultra 테스터에게 작동했습니다. 이 릴리스에서는 아직 시험하지 않았습니다.</string>
+    <string name="whats_new_immersive_recenter_title">리센터가 몰입 창을 찾습니다</string>
+    <string name="whats_new_immersive_recenter_body">몰입이 켜져 있으면 리센터가 이제 모든 창의 가운데 대신 영화 창 쪽으로 돌아갑니다.</string>
+    <string name="whats_new_immersive_recenter_tried">VITURE Luma Ultra에서 보고되었습니다. 안경으로는 아직 시험하지 않았습니다.</string>
 </resources>

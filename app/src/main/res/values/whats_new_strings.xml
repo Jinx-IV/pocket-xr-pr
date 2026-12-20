@@ -55,4 +55,13 @@
     <string name="whats_new_steady_video_title">Steadier windows while a video plays</string>
     <string name="whats_new_steady_video_body">If the phone can\'t keep up with a 60 fps video, windows now drop to 30 fps for a while, instead of the whole Space slowing down and shaking.</string>
     <string name="whats_new_steady_video_tried">Reported on a Galaxy S20 with VITURE Luma XR glasses. Not tried on that phone yet.</string>
+    <string name="whats_new_mirror_phones_title">Spaces on phones that only mirror</string>
+    <string name="whats_new_mirror_phones_body">On phones that only mirror their screen to the glasses, Pocket XR now draws the Space on the glasses and the phone becomes the trackpad.</string>
+    <string name="whats_new_mirror_phones_tried">Worked on a OnePlus 13 with XREAL Air 2 Pro glasses in a test build.</string>
+    <string name="whats_new_luma_ultra_6dof_title">Head tracking and 6DoF on the VITURE Luma Ultra</string>
+    <string name="whats_new_luma_ultra_6dof_body">With the Glasses Bridge installed, the Luma Ultra gets head tracking and starts in Space locked, so windows stay put as you move.</string>
+    <string name="whats_new_luma_ultra_6dof_tried">Worked for a Luma Ultra tester in a test build. Not tried on the release yet.</string>
+    <string name="whats_new_immersive_recenter_title">Recenter finds the Immersive window</string>
+    <string name="whats_new_immersive_recenter_body">With Immersive on, Recenter now turns to the movie window instead of the middle of all your windows.</string>
+    <string name="whats_new_immersive_recenter_tried">Reported with a VITURE Luma Ultra. Not tried on glasses yet.</string>
 </resources>

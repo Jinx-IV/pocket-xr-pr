@@ -41,4 +41,13 @@
     <string name="whats_new_steady_video_title">Janelas mais estáveis durante um vídeo</string>
     <string name="whats_new_steady_video_body">Se o celular não acompanhar um vídeo a 60 fps, as janelas caem para 30 fps por um tempo, em vez de todo o espaço ficar lento e tremer.</string>
     <string name="whats_new_steady_video_tried">Relatado em um Galaxy S20 com óculos VITURE Luma XR. Ainda não testado nesse celular.</string>
+    <string name="whats_new_mirror_phones_title">Spaces em celulares que só espelham</string>
+    <string name="whats_new_mirror_phones_body">Em celulares que só espelham a tela nos óculos, o Pocket XR agora desenha o Space nos óculos e o celular vira o trackpad.</string>
+    <string name="whats_new_mirror_phones_tried">Funcionou em um OnePlus 13 com óculos XREAL Air 2 Pro em uma versão de teste.</string>
+    <string name="whats_new_luma_ultra_6dof_title">Rastreamento de cabeça e 6DoF nos VITURE Luma Ultra</string>
+    <string name="whats_new_luma_ultra_6dof_body">Com o Glasses Bridge instalado, os Luma Ultra têm rastreamento de cabeça e começam em Space fixo, então as janelas ficam no lugar enquanto você se move.</string>
+    <string name="whats_new_luma_ultra_6dof_tried">Funcionou para um testador de Luma Ultra em uma versão de teste. Ainda não testado nesta versão.</string>
+    <string name="whats_new_immersive_recenter_title">Recentralizar encontra a janela imersiva</string>
+    <string name="whats_new_immersive_recenter_body">Com o Imersivo ligado, Recentralizar agora vira para a janela do filme em vez do meio de todas as janelas.</string>
+    <string name="whats_new_immersive_recenter_tried">Relatado com uns VITURE Luma Ultra. Ainda não testado com óculos.</string>
 </resources>
