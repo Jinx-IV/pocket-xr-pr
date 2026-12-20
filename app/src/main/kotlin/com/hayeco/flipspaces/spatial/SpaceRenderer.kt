@@ -979,28 +979,6 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
 
     private val spaceGpuGuard = com.hayeco.flipspaces.core.spatial.SpaceGpuGuard()
 
-    /** 1.7.4 (Crr66, S20 + Luma XR): windows held to 30 fps while the Space misses behind a busy GPU ([com.hayeco.flipspaces.core.spatial.PanelLoadGuard]). */
-    private val panelLoad = com.hayeco.flipspaces.core.spatial.PanelLoadGuard()
-
-    /** Each window's images taken at the last timing line, and when, for [panelLoad]'s app rate. */
-    private val offeredAtLine = HashMap<Int, Long>()
-    private var offeredLineNs = 0L
-
-    /** The most frames a second a visible window's app sent since the last call. Render thread, once per timing line. */
-    private fun fastestAppFps(): Double {
-        val now = System.nanoTime()
-        val seconds = if (offeredLineNs > 0L) (now - offeredLineNs) / 1e9 else 0.0
-        offeredLineNs = now
-        var fastest = 0.0
-        for ((id, p) in panels) {
-            val offered = p.src.mailbox.offered
-            val before = offeredAtLine.put(id, offered)
-            if (before != null && seconds > 0.5 && p.wasVisible) fastest = maxOf(fastest, (offered - before) / seconds)
-        }
-        offeredAtLine.keys.retainAll(panels.keys)
-        return fastest
-    }
-
     /** When a hand was last seen in the Space (uptime ms), for [spaceGpuGuard]. */
     @Volatile private var lastHandSeenMs = Long.MIN_VALUE / 2
     private var pacingLoggedNs = 0L
@@ -2689,8 +2667,6 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                     com.hayeco.flipspaces.core.spatial.SpaceGpuGuard.Act.RETURN -> SpaceSession.handsBackToGpu = true
                 }
             }
-            // 1.7.4 (Crr66): the windows' copies step down while the Space waits behind the GPU, whatever the heat.
-            panelLoad.line(late.budget.missShare, waitP90, fastestAppFps())?.let { Log.i(tag, it) }
         }
         compositionProbe.maybeRun(stereo == StereoMode.SIDE_BY_SIDE)
         SpaceSession.timingLine = t
@@ -5271,8 +5247,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         // 0.5.31: a focused window with Fit video on steps down with the heat too.
         // 0.5.56: and to the window's rate by use ([updatePanelRates]): 30 or 15 when it is not in use and not playing video.
         val thermalFps = ThermalGuard.panelFps(thermalStatus, focused = panel.id == focusedPanelId, video = appDensity.isVideo(panel.packageName))
-        // 1.7.4: and to 30 while the Space misses behind a busy GPU with a window's app at 60 ([panelLoad]).
-        val capFps = panelLoad.capFps(offHead.capFps(minOf(thermalFps, p.rate?.fps ?: ThermalGuard.FULL_FPS)))
+        val capFps = offHead.capFps(minOf(thermalFps, p.rate?.fps ?: ThermalGuard.FULL_FPS))
         // 0.5.17: copied only with a new image (PanelPrepare), counted for the perf line.
         var plan = com.hayeco.flipspaces.core.spatial.PanelPrepare.copy(s.mailbox.hasNew, visible, capFps, nowMs, s.lastCopyMs)
         if (!copyDue && plan == com.hayeco.flipspaces.core.spatial.PanelPrepare.Copy.COPIED) plan = com.hayeco.flipspaces.core.spatial.PanelPrepare.Copy.HELD_TO_CAP
