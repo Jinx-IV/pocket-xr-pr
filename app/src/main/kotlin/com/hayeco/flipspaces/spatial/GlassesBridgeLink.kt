@@ -363,7 +363,7 @@ class GlassesBridgeLink private constructor(
         private const val BIND_MS = 3000L
 
         /** The Luma Ultra's product ids (VITURE's SDK page): started in 6DoF. */
-        private val LUMA_ULTRA = setOf(0x1101, 0x1104)
+        private val LUMA_ULTRA = com.hayeco.flipspaces.core.spatial.FollowDefault.LUMA_ULTRA
 
         /** Unreleased: the 6DoF source's name in [HeadPositionFeed], the logs and the Glasses report. */
         const val SOURCE = "VITURE Luma Ultra (Glasses Bridge)"
