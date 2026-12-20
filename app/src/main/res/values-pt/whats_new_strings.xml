@@ -39,6 +39,6 @@
     <string name="whats_new_opens_on_more_phones_body">Se o Android se recusar a abrir o trackpad, o Pocket XR tenta outro caminho em vez de fechar ao abrir.</string>
     <string name="whats_new_opens_on_more_phones_tried">Relatado em um Galaxy S23 Ultra. Ainda não testado nesse celular.</string>
     <string name="whats_new_steady_video_title">Janelas mais estáveis durante um vídeo</string>
-    <string name="whats_new_steady_video_body">Se o telemóvel não acompanhar um vídeo a 60 fps, as janelas passam a 30 fps durante algum tempo, em vez de todo o espaço abrandar e tremer.</string>
-    <string name="whats_new_steady_video_tried">Reportado num Galaxy S20 com óculos VITURE Luma XR. Ainda não experimentado nesse telemóvel.</string>
+    <string name="whats_new_steady_video_body">Se o celular não acompanhar um vídeo a 60 fps, as janelas caem para 30 fps por um tempo, em vez de todo o espaço ficar lento e tremer.</string>
+    <string name="whats_new_steady_video_tried">Relatado em um Galaxy S20 com óculos VITURE Luma XR. Ainda não testado nesse celular.</string>
 </resources>
