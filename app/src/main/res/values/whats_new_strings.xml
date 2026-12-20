@@ -52,4 +52,7 @@
     <string name="whats_new_opens_on_more_phones_title">Pocket XR opens on more phones</string>
     <string name="whats_new_opens_on_more_phones_body">If Android refuses to open the trackpad, Pocket XR tries another way instead of closing as it opens.</string>
     <string name="whats_new_opens_on_more_phones_tried">Reported on a Galaxy S23 Ultra. Not tried on that phone yet.</string>
+    <string name="whats_new_steady_video_title">Steadier windows while a video plays</string>
+    <string name="whats_new_steady_video_body">If the phone can\'t keep up with a 60 fps video, windows now drop to 30 fps for a while, instead of the whole Space slowing down and shaking.</string>
+    <string name="whats_new_steady_video_tried">Reported on a Galaxy S20 with VITURE Luma XR glasses. Not tried on that phone yet.</string>
 </resources>

@@ -38,4 +38,7 @@
     <string name="whats_new_opens_on_more_phones_title">Pocket XR открывается на большем числе телефонов</string>
     <string name="whats_new_opens_on_more_phones_body">Если Android отказывается открыть трекпад, Pocket XR пробует другой способ, а не закрывается при открытии.</string>
     <string name="whats_new_opens_on_more_phones_tried">Сообщено на Galaxy S23 Ultra. На этом телефоне ещё не проверено.</string>
+    <string name="whats_new_steady_video_title">Окна стабильнее во время видео</string>
+    <string name="whats_new_steady_video_body">Если телефон не справляется с видео 60 к/с, окна на время переходят на 30 к/с, а не всё пространство замедляется и дрожит.</string>
+    <string name="whats_new_steady_video_tried">Сообщено на Galaxy S20 с очками VITURE Luma XR. На этом телефоне ещё не проверено.</string>
 </resources>

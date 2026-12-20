@@ -38,4 +38,7 @@
     <string name="whats_new_opens_on_more_phones_title">Pocket XR si apre su più telefoni</string>
     <string name="whats_new_opens_on_more_phones_body">Se Android rifiuta di aprire il trackpad, Pocket XR prova in un altro modo invece di chiudersi all\'apertura.</string>
     <string name="whats_new_opens_on_more_phones_tried">Segnalato su un Galaxy S23 Ultra. Non ancora provato su quel telefono.</string>
+    <string name="whats_new_steady_video_title">Finestre più stabili durante un video</string>
+    <string name="whats_new_steady_video_body">Se il telefono non regge un video a 60 fps, le finestre scendono a 30 fps per un po\', invece di rallentare e far tremare tutto lo spazio.</string>
+    <string name="whats_new_steady_video_tried">Segnalato su un Galaxy S20 con occhiali VITURE Luma XR. Non ancora provato su quel telefono.</string>
 </resources>
