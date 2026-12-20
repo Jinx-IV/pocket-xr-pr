@@ -38,4 +38,7 @@
     <string name="whats_new_opens_on_more_phones_title">Pocket XR 能在更多手機上開啟</string>
     <string name="whats_new_opens_on_more_phones_body">如果 Android 拒絕開啟觸控板，Pocket XR 會改用另一種方式，而不是一開啟就關閉。</string>
     <string name="whats_new_opens_on_more_phones_tried">在 Galaxy S23 Ultra 上回報。尚未在該手機上試過。</string>
+    <string name="whats_new_steady_video_title">播放影片時視窗更穩定</string>
+    <string name="whats_new_steady_video_body">如果手機跟不上 60 fps 的影片，視窗會暫時降到 30 fps，而不是整個空間變慢並晃動。</string>
+    <string name="whats_new_steady_video_tried">在 Galaxy S20 搭配 VITURE Luma XR 時回報。尚未在該手機上試過。</string>
 </resources>

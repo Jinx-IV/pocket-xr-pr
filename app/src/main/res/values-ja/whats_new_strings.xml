@@ -38,4 +38,7 @@
     <string name="whats_new_opens_on_more_phones_title">より多くのスマホで Pocket XR が開くように</string>
     <string name="whats_new_opens_on_more_phones_body">Android がトラックパッドを開くのを拒否した場合、Pocket XR は開くと同時に閉じるのではなく、別の方法を試します。</string>
     <string name="whats_new_opens_on_more_phones_tried">Galaxy S23 Ultra で報告されました。その機種ではまだ試していません。</string>
+    <string name="whats_new_steady_video_title">動画再生中のウィンドウがより安定</string>
+    <string name="whats_new_steady_video_body">スマートフォンが 60 fps の動画に追いつけないとき、スペース全体が遅くなって揺れる代わりに、ウィンドウがしばらく 30 fps になります。</string>
+    <string name="whats_new_steady_video_tried">Galaxy S20 と VITURE Luma XR で報告されました。その機種ではまだ試していません。</string>
 </resources>

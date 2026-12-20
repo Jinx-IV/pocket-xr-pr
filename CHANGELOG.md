@@ -2,6 +2,14 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.7.4: Steadier windows while a video plays
+
+- **Windows step down instead of the Space shaking.** On some phones a video at 60 frames a second made the whole Space
+  slow down bit by bit and shake as you turned your head, while a paused video stayed smooth. The phone's graphics
+  chip couldn't keep up. When the Space falls behind like this, every window now drops to 30 frames a second for a
+  while, then goes back once the Space is smooth again. A 60 fps video shows at 30 while that lasts. Reported on a
+  Galaxy S20 with VITURE Luma XR glasses. Not tried on that phone or on glasses yet.
+
 ## 1.7.3: What's new after each update
 
 - **A What's new screen after you update.** The first time you open Pocket XR after an update, a screen shows what
