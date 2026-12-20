@@ -4791,8 +4791,10 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         HeadTracker.recentre()
         follow.recentre()
         // 0.5.40 (Mike, vc60: Recentre "pushes everything to the right"): the windows' middle in front, not the room's 0.
-        manualYaw = com.hayeco.flipspaces.core.spatial.RecentreContent.yaw(layout.panels, focusedPanelId)
-        Log.i(PANEL_TAG, "recentre: the head's heading is straight ahead, the view turned %.1f deg to the windows' middle".format(java.util.Locale.ROOT, manualYaw))
+        // Unreleased: in Immersive the movie screen comes in front, not the middle of every window.
+        val immersiveId = immersive.heroId.takeIf { immersive.active }
+        manualYaw = com.hayeco.flipspaces.core.spatial.RecentreContent.yaw(layout.panels, focusedPanelId, immersiveId)
+        Log.i(PANEL_TAG, "recentre: the head's heading is straight ahead, the view turned %.1f deg to ${if (immersiveId != null) "the Immersive window" else "the windows' middle"}".format(java.util.Locale.ROOT, manualYaw))
         pointer.centre()
         // With Glasses warp on, the glasses recenter too (nothing with it off).
         GlassesWarp.recentrePressed()
