@@ -5,4 +5,6 @@
     <string name="presented_phone_body">このスマートフォンはグラスに画面をミラーリングすることしかできないため、Pocket XR がスマートフォンから Space をグラスに描画します。スマートフォンで Pocket XR を開いたままにしてください。トラックパッドで Space を操作できます。</string>
     <string name="presented_open_trackpad">トラックパッドを開く</string>
     <string name="presented_close_space">Space を閉じる</string>
+    <string name="space_full_screen_presented">このスマートフォンでは グラスにアプリを全画面で開けません。 代わりにウィンドウを視界いっぱいに表示します。 戻るには「没入」を押してください。</string>
+    <string name="space_protected_presented">%1$s は黒く表示されます。 動画が保護されているようです。 このスマートフォンでは 保護された動画をグラスに表示できません。 タップで閉じます。</string>
 </resources>

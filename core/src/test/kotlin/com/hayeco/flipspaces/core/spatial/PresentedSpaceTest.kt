@@ -1,7 +1,9 @@
 package com.hayeco.flipspaces.core.spatial
 
+import com.hayeco.flipspaces.core.ShizukuStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -36,6 +38,22 @@ class PresentedSpaceTest {
         assertEquals(7, PresentedSpace.taskDisplay(openedOn = 7, presentedOn = PresentedSpace.NONE))
         assertFalse(SpaceUnplug.holdOnOpen(PresentedSpace.taskDisplay(7, 7)))
         assertTrue(SpaceUnplug.closeOnRemoved(7, 7))
+    }
+
+    @Test
+    fun noAppIsSentToGlassesThatOnlyTakeAPresentation() {
+        assertEquals(PresentedSpace.FullScreen.FILL_VIEW, PresentedSpace.fullScreen(presented = true, asked = true))
+        assertEquals(PresentedSpace.FullScreen.KEEP_WINDOW, PresentedSpace.fullScreen(presented = true, asked = false))
+        assertEquals(PresentedSpace.FullScreen.ON_GLASSES, PresentedSpace.fullScreen(presented = false, asked = true))
+        assertEquals(PresentedSpace.FullScreen.ON_GLASSES, PresentedSpace.fullScreen(presented = false, asked = false))
+    }
+
+    @Test
+    fun openTheSpaceSaysWhatIsMissingWhereTheFlatHomeIsRefusedToo() {
+        val banner = FlatBanner.of(ShizukuStatus.NOT_RUNNING, helper = true)
+        assertEquals(banner?.reason, PresentedSpace.insteadOfFlatHome(presents = true, banner = banner))
+        assertNull(PresentedSpace.insteadOfFlatHome(presents = false, banner = banner))
+        assertNull(PresentedSpace.insteadOfFlatHome(presents = true, banner = null))
     }
 
     @Test

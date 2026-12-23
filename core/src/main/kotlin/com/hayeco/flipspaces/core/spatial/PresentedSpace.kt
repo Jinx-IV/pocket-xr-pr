@@ -32,6 +32,37 @@ object PresentedSpace {
      */
     fun taskDisplay(openedOn: Int, presentedOn: Int): Int = if (presentedOn >= 0) NONE else openedOn
 
+    /** What an app that would leave its window for the glasses' own display does instead ([fullScreen]). */
+    enum class FullScreen {
+        /** It opens on the glasses' own display. */
+        ON_GLASSES,
+
+        /** Its window stays and fills the view (Immersive). */
+        FILL_VIEW,
+
+        /** It stays, or opens, in a window. */
+        KEEP_WINDOW,
+    }
+
+    /**
+     * Unreleased (a vivo V2562 with XREAL One Pro+, 1.8.0 logs, 23 Dec 2026: Full screen closed YouTube's window and
+     * nothing took its place). In Presentation mode Android opens no app on the glasses' display, not even from the
+     * shell, so an app sent there is lost. Its own Full screen button ([asked]) fills the view with the window instead;
+     * an app that goes there only because it protects its video keeps its window.
+     */
+    fun fullScreen(presented: Boolean, asked: Boolean): FullScreen = when {
+        !presented -> FullScreen.ON_GLASSES
+        asked -> FullScreen.FILL_VIEW
+        else -> FullScreen.KEEP_WINDOW
+    }
+
+    /**
+     * What Open the Space answers while [banner] says why only the flat home can open. On a display the Space would be
+     * presented on ([presents]) Android refuses the flat home as well, so the banner's reason is the answer, not Android's
+     * "Permission Denial" (the same vivo, before its helper was running). Null: open the flat home as usual.
+     */
+    fun insteadOfFlatHome(presents: Boolean, banner: FlatBanner?): String? = if (presents) banner?.reason else null
+
     /**
      * The shell command that starts the Space on the phone's screen ([SpaceUnplug.PHONE_DISPLAY]), presented on [displayId]: the
      * plug-in check's background start through Shizuku. [extra] is the activity's int extra for the glasses display.

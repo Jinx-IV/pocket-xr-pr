@@ -5,4 +5,6 @@
     <string name="presented_phone_body">Этот телефон может только дублировать свой экран на очки, поэтому Pocket XR рисует там Space с телефона. Не закрывайте Pocket XR на телефоне: трекпад управляет Space.</string>
     <string name="presented_open_trackpad">Открыть трекпад</string>
     <string name="presented_close_space">Закрыть Space</string>
+    <string name="space_full_screen_presented">Этот телефон не может открывать приложения на весь экран в очках, поэтому окно заполняет обзор. Чтобы вернуться, нажмите «Погружение».</string>
+    <string name="space_protected_presented">%1$s показывает здесь только чёрное, вероятно, потому что видео защищено. Этот телефон не может показывать защищённое видео в очках. Нажмите, чтобы скрыть это сообщение.</string>
 </resources>

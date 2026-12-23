@@ -5,4 +5,6 @@
     <string name="presented_phone_body">這支手機只能將螢幕鏡像到眼鏡，因此 Pocket XR 會從手機把 Space 繪製到眼鏡上。請在手機上保持 Pocket XR 開啟：用觸控板操控 Space。</string>
     <string name="presented_open_trackpad">開啟觸控板</string>
     <string name="presented_close_space">關閉 Space</string>
+    <string name="space_full_screen_presented">這支手機無法在眼鏡上全螢幕開啟應用程式， 因此改為讓視窗填滿視野。 按「沉浸」即可返回。</string>
+    <string name="space_protected_presented">%1$s 在這裡只顯示黑畫面， 可能是因為影片受保護。 這支手機無法在眼鏡上顯示受保護的影片。 點一下即可隱藏此提示。</string>
 </resources>

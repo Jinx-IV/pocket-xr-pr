@@ -5,4 +5,6 @@
     <string name="presented_phone_body">Dieses Handy spiegelt seinen Bildschirm nur auf die Brille, deshalb zeichnet Pocket XR den Space vom Handy aus dorthin. Lass Pocket XR auf dem Handy offen: Mit dem Trackpad steuerst du den Space.</string>
     <string name="presented_open_trackpad">Trackpad öffnen</string>
     <string name="presented_close_space">Space schließen</string>
+    <string name="space_full_screen_presented">Dieses Telefon kann Apps nicht im Vollbild auf der Brille öffnen. Stattdessen füllt das Fenster deine Sicht. Mit Immersiv geht es zurück.</string>
+    <string name="space_protected_presented">%1$s zeigt hier nur Schwarz, wahrscheinlich weil das Video geschützt ist. Dieses Telefon kann geschützte Videos nicht auf der Brille zeigen. Zum Ausblenden tippen.</string>
 </resources>

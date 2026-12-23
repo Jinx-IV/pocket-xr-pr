@@ -1556,18 +1556,26 @@ open class TrackpadActivity : Activity(), PadHost {
         }
         val failure = SpaceRouting.openOnGlasses(this, glasses.display, "the trackpad's Open the Space")
         Log.i(TAG, "Open the Space from the trackpad, display ${glasses.display.id}: ${failure ?: "asked"}")
-        failure?.let { if (it.length > LONG_TOAST_CHARS) longMessage(it) else toast(it) }
+        if (failure == null) return
+        // Unreleased (a vivo V2562, 23 Dec 2026): what the Space still needs comes with the button that does it.
+        val banner = com.hayeco.flipspaces.SpacesState.banner.value
+        val fix = banner?.fix?.takeIf { failure == banner.reason }
+        if (fix != null || failure.length > LONG_TOAST_CHARS) longMessage(failure, fix) else toast(failure)
     }
 
     /**
      * Unreleased (a tester on 1.6.92: the mirror-only message was cut off after two lines): Android 12 and later cut a
-     * toast to two lines, so a longer answer is shown in a dialog instead.
+     * toast to two lines, so a longer answer is shown in a dialog instead. With a [fix], its button does it.
      */
-    private fun longMessage(text: String) {
-        android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setMessage(text)
-            .setPositiveButton(android.R.string.ok, null)
-            .show()
+    private fun longMessage(text: String, fix: com.hayeco.flipspaces.core.spatial.FlatFix? = null) {
+        val dialog = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setMessage(text)
+        if (fix == null) {
+            dialog.setPositiveButton(android.R.string.ok, null)
+        } else {
+            dialog.setPositiveButton(fix.buttonLabel) { _, _ -> SpaceRouting.fix(this, fix) }
+            dialog.setNegativeButton(android.R.string.cancel, null)
+        }
+        dialog.show()
     }
 
     /** The wallpaper picker ([WallpaperActivity]); Back comes back here. */
