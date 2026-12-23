@@ -76,7 +76,7 @@ object WhatsNew {
         Release(
             "1.9.0",
             listOf(
-                Note(Topic.SPATIAL_KEYBOARD, Kind.NEW, Tried.NOT_YET),
+                Note(Topic.SPATIAL_KEYBOARD, Kind.NEW, Tried.ON_GLASSES),
                 Note(Topic.AI_3D, Kind.NEW, Tried.ON_GLASSES),
                 Note(Topic.IMMERSIVE_FLAT, Kind.NEW, Tried.ON_GLASSES),
                 Note(Topic.SETTINGS_LOOK, Kind.BETTER, Tried.ON_GLASSES),
