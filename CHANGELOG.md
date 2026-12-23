@@ -13,7 +13,7 @@ Each release lists what changed for people using Pocket XR. Versions follow [sem
   the phone hard, so the phone can get warm. It doesn't work on the XREAL Aura's puck. Built on MUYYUM's work in their
   fork of Pocket XR (Discussion #456). Tried on an XREAL Aura with a Galaxy Z Flip 7, before the AI button was added.
 - **Immersive can stay flat.** Turn on Flat screen in Immersive in the Menu and the big window opens flat every time.
-  Suggested by John Davis. Not tried on glasses yet.
+  Suggested by John Davis. Tried on an XREAL Aura with a Galaxy Z Flip 7.
 - **No glow round the Immersive window.** The coloured glow and the bright rim fade out as Immersive starts and come back
   when you leave. Asked for by Mike. Tried on an XREAL Aura with a Galaxy Z Flip 7.
 - **Moving wallpapers go easy on slower phones.** A wallpaper that is too heavy for the phone now becomes a still
