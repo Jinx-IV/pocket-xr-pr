@@ -62,6 +62,18 @@ nothing animates while it is idle. Drawn by the app's own code in tests (`Contro
 - [Launcher](design/panel-launcher.png) (plain squares stand in for the app icons)
 - [Trackpad and Menu](design/panel-trackpad-and-menu.png), [trackpad sideways](design/panel-trackpad-landscape.png)
 
+## The Settings screens (unreleased, 23 Dec 2026)
+
+Every Settings screen on the phone is built from one kit in the same glass (`ui/SettingsKit.kt`): a page with a back
+arrow, named groups of rows with an icon each, and one lit button per card for the main thing to do. The settings list is
+grouped by what you want to change, and what stops the Space from working comes first. The glasses drawn at the top
+(`ui/GlassesArt.kt`) are lit while they can be used. A long explanation goes under its row at the card's full width.
+Drawn by the app's own code in tests (`SettingsShotsTest`), not yet seen on a phone:
+
+- [The list](design/settings-list.png), [Spatial windows](design/settings-spatial-windows.png)
+- [Hands](design/settings-hands.png), [Head tracking](design/settings-head-tracking.png)
+- [Helper, PC screens and Wallpaper](design/settings-helper-pc-wallpaper.png)
+
 ## Builds, in order (each its own version, measured on the frame clock lines)
 
 1. **0.5.67: foundation, almost invisible.**

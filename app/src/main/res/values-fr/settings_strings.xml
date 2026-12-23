@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_space">Votre Space</string>
+    <string name="set_controls">Commandes</string>
+    <string name="set_help">Aide</string>
+    <string name="set_app">Application</string>
+    <string name="set_spatial_detail">Taille de l\'écran, texte, 3D, halo des fenêtres et pointeur de la main</string>
+    <string name="set_text_depth">Texte et profondeur</string>
+    <string name="set_window_glow">Halo des fenêtres</string>
+    <string name="set_eye_mm">Écart des yeux : %1$d mm</string>
+    <string name="set_stereo_help">Chaque œil reçoit sa propre image, les fenêtres sont donc à leur distance. Désactivé est le plus stable. Le bouton 3D / 2D du lanceur le change aussi.</string>
+    <string name="set_helper_needed">Le Space a besoin de l\'assistant pour ouvrir vos applis en fenêtres.</string>
+</resources>

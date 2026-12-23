@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_space">あなたの Space</string>
+    <string name="set_controls">操作</string>
+    <string name="set_help">ヘルプ</string>
+    <string name="set_app">アプリ</string>
+    <string name="set_spatial_detail">画面サイズ、文字、3D、ウィンドウの光、ハンドポインター</string>
+    <string name="set_text_depth">文字と奥行き</string>
+    <string name="set_window_glow">ウィンドウの光</string>
+    <string name="set_eye_mm">目の間隔: %1$d mm</string>
+    <string name="set_stereo_help">左右の目に別々の映像を送るので、ウィンドウがそれぞれの距離に見えます。オフが最も安定します。ランチャーの 3D / 2D ボタンでも切り替えられます。</string>
+    <string name="set_helper_needed">アプリをウィンドウで開くには、Space にヘルパーが必要です。</string>
+</resources>

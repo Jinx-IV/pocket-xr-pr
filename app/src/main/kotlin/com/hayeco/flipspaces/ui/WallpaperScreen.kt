@@ -11,28 +11,18 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,7 +38,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -57,9 +46,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.hayeco.flipspaces.R
 import com.hayeco.flipspaces.core.spatial.Wallpaper
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlin.math.roundToInt
 
 /**
  * 1.6.75 (Mike: wallpapers should be far easier to find, and the picker should feel obvious): a full screen of its own,
@@ -101,21 +90,11 @@ fun WallpaperScreen(
     fun choosePicture() = pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     // There is one picture of your own; whether it is a panorama decides which of its two tiles shows it.
     val pictureChosen = settings.scene == Wallpaper.Scene.PICTURE && picture != null
-    Scaffold(
-        topBar = {
-            Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 4.dp, end = 16.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) {
-                    Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.tour_back), modifier = Modifier.size(24.dp))
-                }
-                Text(stringResource(R.string.wallpaper_title), style = MaterialTheme.typography.titleLarge)
-            }
-        },
-        snackbarHost = { SnackbarHost(snackbar) },
-    ) { padding ->
+    PageFrame(stringResource(R.string.wallpaper_title), snackbar, onBack) { padding ->
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = padding,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -152,47 +131,33 @@ fun WallpaperScreen(
                 }
             }
             item(span = { GridItemSpan(2) }) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    AnimatedVisibility(settings.on) {
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(stringResource(R.string.wallpaper_brightness, settings.brightness), style = MaterialTheme.typography.bodyMedium)
-                            Slider(
-                                value = settings.brightness.toFloat(),
-                                onValueChange = { onChange(settings.copy(brightness = Wallpaper.brightness((it / 5f).roundToInt() * 5))) },
-                                // Smooth to drag (no tick marks); the value is rounded to 5 %.
-                                valueRange = Wallpaper.MIN_BRIGHTNESS.toFloat()..Wallpaper.MAX_BRIGHTNESS.toFloat(),
-                            )
-                            SwitchRow(stringResource(R.string.wallpaper_darken), stringResource(R.string.wallpaper_darken_help), settings.darkenLenses) {
-                                onChange(settings.copy(darkenLenses = it))
+                AnimatedVisibility(settings.on) {
+                    Group(null) {
+                        row {
+                            // Smooth to drag (no tick marks); the value is rounded to 5 %.
+                            SliderRow(null, stringResource(R.string.wallpaper_brightness, settings.brightness), null, settings.brightness.toFloat(), Wallpaper.MIN_BRIGHTNESS.toFloat()..Wallpaper.MAX_BRIGHTNESS.toFloat()) {
+                                onChange(settings.copy(brightness = Wallpaper.brightness((it / 5f).roundToInt() * 5)))
                             }
                         }
-                    }
-                    AnimatedVisibility(settings.scene.painted) {
-                        SwitchRow(stringResource(R.string.wallpaper_motion), stringResource(if (held && settings.motion) R.string.wallpaper_motion_held else R.string.wallpaper_motion_help), settings.motion) {
-                            onChange(settings.copy(motion = it))
+                        row { ToggleRow(null, stringResource(R.string.wallpaper_darken), stringResource(R.string.wallpaper_darken_help), settings.darkenLenses) { onChange(settings.copy(darkenLenses = it)) } }
+                        if (settings.scene.painted) row {
+                            ToggleRow(null, stringResource(R.string.wallpaper_motion), stringResource(if (held && settings.motion) R.string.wallpaper_motion_held else R.string.wallpaper_motion_help), settings.motion) {
+                                onChange(settings.copy(motion = it))
+                            }
                         }
-                    }
-                    AnimatedVisibility(pictureChosen) {
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            if (!panorama) {
-                                Text(stringResource(R.string.wallpaper_picture_width, settings.pictureDeg), style = MaterialTheme.typography.bodyMedium)
-                                Slider(
-                                    value = settings.pictureDeg.toFloat(),
-                                    onValueChange = { onChange(settings.copy(pictureDeg = Wallpaper.pictureDeg((it / 5f).roundToInt() * 5))) },
-                                    valueRange = Wallpaper.MIN_PICTURE_DEG.toFloat()..Wallpaper.MAX_PICTURE_DEG.toFloat(),
-                                )
+                        if (pictureChosen) {
+                            if (!panorama) row {
+                                SliderRow(null, stringResource(R.string.wallpaper_picture_width, settings.pictureDeg), null, settings.pictureDeg.toFloat(), Wallpaper.MIN_PICTURE_DEG.toFloat()..Wallpaper.MAX_PICTURE_DEG.toFloat()) {
+                                    onChange(settings.copy(pictureDeg = Wallpaper.pictureDeg((it / 5f).roundToInt() * 5)))
+                                }
                             }
                             // Crr66: a cinema panorama with its middle on the room's left wall: turned around you.
-                            Text(stringResource(R.string.wallpaper_turn, settings.turnDeg), style = MaterialTheme.typography.bodyMedium)
-                            Slider(
-                                value = settings.turnDeg.toFloat(),
-                                onValueChange = { onChange(settings.copy(turnDeg = Wallpaper.turnDeg((it / 5f).roundToInt() * 5))) },
-                                valueRange = Wallpaper.MIN_TURN_DEG.toFloat()..Wallpaper.MAX_TURN_DEG.toFloat(),
-                            )
-                            Text(stringResource(R.string.wallpaper_picture_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            OutlinedButton(onClick = ::choosePicture, shape = RoundedCornerShape(22.dp), modifier = Modifier.padding(top = 6.dp)) {
-                                Text(stringResource(R.string.wallpaper_change))
+                            row {
+                                SliderRow(null, stringResource(R.string.wallpaper_turn, settings.turnDeg), stringResource(R.string.wallpaper_picture_help), settings.turnDeg.toFloat(), Wallpaper.MIN_TURN_DEG.toFloat()..Wallpaper.MAX_TURN_DEG.toFloat()) {
+                                    onChange(settings.copy(turnDeg = Wallpaper.turnDeg((it / 5f).roundToInt() * 5)))
+                                }
                             }
+                            row { GlassButton(stringResource(R.string.wallpaper_change), Modifier.fillMaxWidth().padding(12.dp), onClick = ::choosePicture) }
                         }
                     }
                 }
@@ -278,25 +243,6 @@ private fun AddPhoto(panorama: Boolean) {
     }
 }
 
-/** A switch with its name and one line under it; the whole row toggles it. */
-@Composable
-private fun SwitchRow(name: String, help: String, on: Boolean, onChange: (Boolean) -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .selectable(selected = on, role = Role.Switch, onClick = { onChange(!on) })
-            .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(name, style = MaterialTheme.typography.bodyLarge)
-            Text(help, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        Switch(checked = on, onCheckedChange = null)
-    }
-}
-
 /**
  * A scene's preview: assets/wallpaper/previews/<scene>.jpg, drawn on a PC by the same shader the glasses run (ahead,
  * gently brightened for a phone's screen in daylight), read off the main thread once and kept while the app runs.
@@ -328,7 +274,7 @@ private fun preview(context: android.content.Context, scene: Wallpaper.Scene): B
     return bmp.also { PREVIEWS[scene] = it }
 }
 
-private fun sceneName(scene: Wallpaper.Scene): Int = when (scene) {
+internal fun sceneName(scene: Wallpaper.Scene): Int = when (scene) {
     Wallpaper.Scene.NONE -> R.string.wallpaper_none
     Wallpaper.Scene.NIGHT_SKY -> R.string.wallpaper_night_sky
     Wallpaper.Scene.DUSK -> R.string.wallpaper_dusk
