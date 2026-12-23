@@ -9,8 +9,9 @@ there was no smearing and it was much better, but the picture was sometimes seen
 chips made about 6 maps a second; the Space missed 1.4 % of its frames with the graphics chip, 1.8 % with the processor
 and 0.7 % with AI 3D off, over about two minutes each and not with the same heat or touches, so neither chip is shown to
 be better. Depth easing in at a new scene and the speed hint for tidying maps came after that (ai3dtest3): "working well so
-far", said while still trying it, with the video feeling low in frame rate. YouTube was playing 1080p at 30 fps and nearly
-every picture it sent was shown; whether AI 3D slows YouTube itself has not been checked.
+far", said while still trying it, with the video feeling low in frame rate. YouTube's decoder was
+set up for 30 fps, and it sent 31 to 39 pictures a second with AI 3D on the processor and 32 to 39 with it off, nearly all
+of them shown. A 60 fps video has not been measured.
 
 In ai3dtest3 the Space missed 0.3 to 0.8 % of its frames with the processor and 0.8 to 2.6 % with the graphics chip, and
 the model loaded in under half a second against 4 to 6. So the processor is the default. All of this is one phone, and the
