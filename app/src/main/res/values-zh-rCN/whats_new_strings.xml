@@ -70,7 +70,7 @@
     <string name="whats_new_new_look_tried">已在 XREAL Aura 和 Galaxy Z Flip 7 上试过</string>
     <string name="whats_new_spatial_keyboard_title">眼镜里的键盘</string>
     <string name="whats_new_spatial_keyboard_body">用光标、空间鼠标或双手打字，不必再用手机。拖动边角即可调整大小。在控制中心或菜单中开启后，点按输入框时它就会再次出现。</string>
-    <string name="whats_new_spatial_keyboard_tried">由 John Davis 建议。尚未在眼镜上测试。</string>
+    <string name="whats_new_spatial_keyboard_tried">由 John Davis 建议。已在 XREAL Aura 和 Galaxy Z Flip 7 上试过。</string>
     <string name="whats_new_ai_3d_title">为平面图片和视频带来 AI 3D（实验性）</string>
     <string name="whats_new_ai_3d_body">每次为一个窗口加上深度。眼镜处于 3D 时，按窗口上方的 AI 按钮。手机负担较重，可能会发热。</string>
     <string name="whats_new_ai_3d_tried">基于 MUYYUM 的成果。已在 XREAL Aura 和 Galaxy Z Flip 7 上试过。</string>
