@@ -10,9 +10,8 @@ Each release lists what changed for people using Pocket XR. Versions follow [sem
   strip to move it closer or further away, or press the two buttons beside the bar at any time. It remembers how far away
   you like it. It is off until you turn it on with the keyboard button in the Control Center or in the Menu. While that
   button is on, you can close the keyboard and it comes back when you tap a text field, and the phone's keyboard stays
-  away. It types Latin letters only for now. Suggested by John Davis. A first version was tried on an XREAL Aura with a
-  Galaxy Z Flip 7. Picking it up with a click, moving it closer and further, and its coming back are newer and not tried
-  on glasses yet.
+  away. It types Latin letters only for now. Suggested by John Davis. Tried on an XREAL Aura with a Galaxy
+  Z Flip 7.
 - **AI 3D (experimental).** Gives flat pictures and videos depth, one window at a time. Press the AI button above a
   window or turn it on in the Menu, with the glasses in 3D. It is off to start with and remembered for each app. It works
   the phone hard, so the phone can get warm. It doesn't work on the XREAL Aura's puck. Built on MUYYUM's work in their
