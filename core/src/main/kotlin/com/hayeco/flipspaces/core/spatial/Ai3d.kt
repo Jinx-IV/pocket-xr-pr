@@ -20,8 +20,9 @@ object Ai3d {
     /** The model's file, in the app's assets only in builds made with it (docs/AI-3D.md). */
     const val MODEL_FILE = "ai3d/dav2s_224x126_fp32.tflite"
 
-    /** The shift at full depth for each eye, as a share of the picture's width. The middle step is the fork's first default. */
-    private val STRENGTH = floatArrayOf(0.008f, 0.013f, 0.018f, 0.025f, 0.032f)
+    /** The shift at full depth for each eye, as a share of the picture's width. The first test build's
+     * middle step was 0.018: a smaller shift leaves less to make up behind a near edge, which is what smears. */
+    private val STRENGTH = floatArrayOf(0.005f, 0.009f, 0.013f, 0.018f, 0.025f)
     const val DEFAULT_STRENGTH = 2
     val strengthSteps: Int get() = STRENGTH.size
 
@@ -38,8 +39,8 @@ object Ai3d {
     const val FADE_MS = 180L
     const val CUT_FADE_MS = 60L
 
-    /** Two maps this different (mean difference, 0 to 1) are a scene cut. */
-    const val CUT = 0.18f
+    /** How far the depth on the window's surface eases to the newest map's: quicker, the whole picture is seen to slide. */
+    const val SCREEN_LEAN = 0.03f
 
     /** The shares of the Space's frames missed from which the maps come half, then a quarter, as often. */
     const val MISS_SOME = 1.0 / 60.0

@@ -17,9 +17,13 @@ class DepthMotion {
     private val totalY = FloatArray(BLOCKS)
     private var baseX = FloatArray(BLOCKS)
     private var baseY = FloatArray(BLOCKS)
+    private var olderX = FloatArray(BLOCKS)
+    private var olderY = FloatArray(BLOCKS)
     private val scratch = FloatArray(BLOCKS)
     private val shiftX = FloatArray(BLOCKS)
     private val shiftY = FloatArray(BLOCKS)
+    private val olderShiftX = FloatArray(BLOCKS)
+    private val olderShiftY = FloatArray(BLOCKS)
 
     /** The mean change of the picture between the last two samples, 0 to 1. */
     var change = 1f
@@ -32,9 +36,11 @@ class DepthMotion {
     fun reset() {
         have = false
         change = 1f
-        for (a in arrayOf(totalX, totalY, shiftX, shiftY)) a.fill(0f)
+        for (a in arrayOf(totalX, totalY, shiftX, shiftY, olderShiftX, olderShiftY)) a.fill(0f)
         baseX = FloatArray(BLOCKS)
         baseY = FloatArray(BLOCKS)
+        olderX = baseX
+        olderY = baseY
     }
 
     /** The moves so far, for a picture taken now; given back in [show] with the map made from it. */
@@ -42,6 +48,8 @@ class DepthMotion {
 
     /** The map made from the picture at [mark] is the one shown from now on. */
     fun show(mark: Pair<FloatArray, FloatArray>) {
+        olderX = baseX
+        olderY = baseY
         baseX = mark.first
         baseY = mark.second
         shifts()
@@ -123,6 +131,8 @@ class DepthMotion {
     private fun shifts() {
         smooth(totalX, baseX, shiftX)
         smooth(totalY, baseY, shiftY)
+        smooth(totalX, olderX, olderShiftX)
+        smooth(totalY, olderY, olderShiftY)
     }
 
     /** The moves since the shown map, each block's evened out with its neighbours': one bad match must not tear the depth. */
@@ -142,6 +152,19 @@ class DepthMotion {
         for (i in 0 until BLOCKS) {
             out[2 * i] = shiftX[i] / W
             out[2 * i + 1] = shiftY[i] / H
+        }
+    }
+
+    /**
+     * [field] for the shown map and, in the third and fourth channel, for the one it fades in from: that one was made from
+     * an earlier picture, so it has further to move. Moved by the new one's shifts, moving edges jumped at every map.
+     */
+    fun fields(out: FloatArray) {
+        for (i in 0 until BLOCKS) {
+            out[4 * i] = shiftX[i] / W
+            out[4 * i + 1] = shiftY[i] / H
+            out[4 * i + 2] = olderShiftX[i] / W
+            out[4 * i + 3] = olderShiftY[i] / H
         }
     }
 

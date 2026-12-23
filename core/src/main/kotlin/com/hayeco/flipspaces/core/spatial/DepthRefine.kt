@@ -181,7 +181,7 @@ class DepthRefine(private val w: Int, private val h: Int) {
     companion object {
         const val FLAT_RANGE = 0.02f
         private const val BINS = 512
-        private const val LEAN = 0.12f
+        private const val LEAN = 0.04f
         private const val MAX_RADIUS = 16
         private const val TEXT_FROM = 0.032f
         private const val TEXT_FULL = 0.095f

@@ -94,6 +94,52 @@ class Ai3dTest {
         assertTrue(m.change < DepthMotion.NO_CHANGE)
     }
 
+    @Test
+    fun theMapBeforeKeepsItsOwnMoves() {
+        val m = DepthMotion()
+        m.sample(picture(0))
+        val first = m.mark()
+        m.sample(picture(3))
+        val second = m.mark()
+        m.sample(picture(5))
+        m.show(first)
+        m.show(second)
+        val f = FloatArray(DepthMotion.BLOCKS * 4)
+        m.fields(f)
+        val middle = 4 * (4 * DepthMotion.COLS + 8)
+        assertEquals("since the new map", 2f / DepthMotion.W, f[middle], 0.5f / DepthMotion.W)
+        assertEquals("since the one before", 5f / DepthMotion.W, f[middle + 2], 0.5f / DepthMotion.W)
+    }
+
+    @Test
+    fun aWanderingGuessOfAStillSceneIsHeld() {
+        val rgb = IntArray(w * h) { if (inSquare(it)) 0xC0C0C0 else 0x404040 }
+        val steady = DepthSteady(w, h)
+        val first = steady.next(scene(1f, 0f), rgb).copyOf()
+        assertTrue(steady.cut)
+        // The model's own scale and offset change from one guess to the next: nothing in the scene did.
+        for (k in 1..20) {
+            val held = steady.next(scene(if (k % 2 == 0) 1.6f else 0.8f, if (k % 3 == 0) 2f else -1f), rgb)
+            assertFalse(steady.cut)
+            for (i in 0 until w * h step 97) assertEquals(first[i], held[i], 0.1f)
+        }
+    }
+
+    @Test
+    fun anotherSceneStartsOver() {
+        val steady = DepthSteady(w, h)
+        steady.next(scene(1f, 0f), IntArray(w * h) { 0x202020 })
+        val held = steady.next(FloatArray(w * h) { 9f }, IntArray(w * h) { 0xE0E0E0 })
+        assertTrue(steady.cut)
+        assertEquals(9f, held[0], 0f)
+        // A guess that is no number does not stay.
+        steady.next(FloatArray(w * h) { Float.NaN }, IntArray(w * h) { 0x202020 })
+        assertEquals(3f, steady.next(FloatArray(w * h) { 3f }, IntArray(w * h) { 0x202020 })[0], 0f)
+    }
+
+    /** A model's guess of the near square: [scale] and [offset] are its own, different each time. */
+    private fun scene(scale: Float, offset: Float) = FloatArray(w * h) { (if (inSquare(it)) 6f else 2f) * scale + offset }
+
     private fun inSquare(i: Int) = i % w in 80 until 144 && i / w in 40 until 86
 
     /** A random pattern, moved [by] pixels to the right. */

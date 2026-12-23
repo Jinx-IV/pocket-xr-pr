@@ -1,7 +1,11 @@
 # AI 3D (experimental)
 
 Shows the flat picture in the focused window with depth. Off by default, and only in builds that carry its depth model:
-an ordinary build has neither the model nor the setting. **Not tried on a phone or on glasses yet.**
+an ordinary build has neither the model nor the setting. Tried once, on 23 Dec 2026, on a Galaxy Z Flip 7 with
+the XREAL Aura (test build ai3dtest1): the model ran on the graphics chip (about 6 maps a second, 2.8 % of the Space's
+frames missed) and on the processor (0.8 % missed), but the picture kept adjusting and smeared, and was uncomfortable to
+watch. `DepthSteady`, the map before keeping its own motion, and a smaller shift came after that and **have not been tried
+on glasses**.
 
 The idea, the shader and most of the numbers are MUYYUM's, from their fork of Pocket XR
 ([Discussion 456](https://github.com/pocket-xr/pocket-xr/discussions/456), GPLv3 like Pocket XR).
@@ -16,8 +20,8 @@ The idea, the shader and most of the numbers are MUYYUM's, from their fork of Po
 ## How it works
 
 1. `WindowDepth` draws the window's picture small and reads it back without waiting for the GPU (a fence, polled).
-2. A thread of its own runs Depth-Anything-V2-Small at 224 x 126 (`Ai3dModel`, LiteRT) and cleans the map up
-   (`DepthRefine`). On the graphics chip it asks for low priority. If the chip refuses the model, the processor runs it.
+2. A thread of its own runs Depth-Anything-V2-Small at 224 x 126 (`Ai3dModel`, LiteRT) holds its guesses
+   steady from one to the next (`DepthSteady`) and cleans the map up (`DepthRefine`). On the graphics chip it asks for low priority. If the chip refuses the model, the processor runs it.
 3. `DepthMotion` follows the picture between maps, so an edge keeps its depth while it moves.
 4. The window's shader (`GlKit`, `WARP`) shifts the picture for each eye. It is a program of its own, made when first
    needed. The windows' ordinary shaders are the same as without AI 3D.
@@ -40,8 +44,7 @@ fork's with them. That has not been done.
 The `PocketXR/Ai3d` log line, every 5 s, says which chip runs the model, maps a second, the model's time and the share of
 frames the Space misses. Compare with AI 3D off, same video, same windows:
 
-- Does the model load on the graphics chip at all? It has not been shown to on an Exynos.
-- Frames missed on the graphics chip, and on the processor. A hand model on the graphics chip cost 15 to 20 % of the
-  Space's frames on phones (`HAND-TRACKING.md`), so expect this to be the hard part.
+- Is the depth steady now? The log line gives the cuts seen and how unlike each map is to the last.
+- Frames missed on the graphics chip, and on the processor.
 - Heat after 15 minutes, and battery used.
 - Edges, faces, subtitles, scene cuts and scrolling text on the glasses.

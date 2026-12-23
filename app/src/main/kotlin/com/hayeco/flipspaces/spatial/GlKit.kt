@@ -117,7 +117,7 @@ void main() {
      * ([uDepth], 8 bits, 1 near; [uDepthPrev] fades into it by [uWarp].w). A ray steps from near to far ([uWarp].x steps)
      * until it meets the map, then three halvings settle where. [uWarp].y is the shift at full depth in picture widths,
      * [uWarp].z the eye (left -1, right 1), [uConv] the depth that stays on the window, [uCrop] where the picture sits in
-     * the map, and [uMotion] how far the picture has moved since the map's own ([DepthMotion]). The shift runs out at the
+     * the map, and [uMotion] how far the picture has moved since each map's own ([DepthMotion]). The shift runs out at the
      * window's sides, so nothing outside the picture is ever asked for. After MUYYUM's fork (Discussion 456, GPLv3).
      *
      * These are programs of their own, made when AI 3D is first drawn: the windows' own shaders are untouched by it. The
@@ -130,16 +130,16 @@ uniform sampler2D uMotion;
 uniform vec4 uWarp;
 uniform vec4 uCrop;
 uniform float uConv;
-float depthAt(vec2 uv, vec2 moved) {
-    vec2 at = mix(uCrop.xy, uCrop.zw, uv) - moved;
-    float d = texture(uDepth, at).r;
-    return uWarp.w < 1.0 ? mix(texture(uDepthPrev, at).r, d, uWarp.w) : d;
+float depthAt(vec2 uv, vec4 moved) {
+    vec2 at = mix(uCrop.xy, uCrop.zw, uv);
+    float d = texture(uDepth, at - moved.xy).r;
+    return uWarp.w < 1.0 ? mix(texture(uDepthPrev, at - moved.zw).r, d, uWarp.w) : d;
 }
 float shiftAt(float z, float hold) {
     return clamp((z - uConv) * 1.65, -0.95, 0.90) * uWarp.y * hold;
 }
 vec2 warped(vec2 uv) {
-    vec2 moved = texture(uMotion, mix(uCrop.xy, uCrop.zw, uv)).rg;
+    vec4 moved = texture(uMotion, mix(uCrop.xy, uCrop.zw, uv));
     float hold = clamp(min(uv.x, 1.0 - uv.x) / clamp(uWarp.y * 0.85, 0.015, 0.045), 0.0, 1.0);
     int steps = int(uWarp.x + 0.5);
     float stride = 1.0 / float(steps - 1);

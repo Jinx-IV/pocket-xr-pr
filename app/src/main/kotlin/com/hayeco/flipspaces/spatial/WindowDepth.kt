@@ -7,6 +7,7 @@ import com.hayeco.flipspaces.Log
 import com.hayeco.flipspaces.core.spatial.Ai3d
 import com.hayeco.flipspaces.core.spatial.DepthMotion
 import com.hayeco.flipspaces.core.spatial.DepthRefine
+import com.hayeco.flipspaces.core.spatial.DepthSteady
 import com.hayeco.flipspaces.core.spatial.ThermalGuard
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -15,7 +16,7 @@ import java.util.concurrent.ArrayBlockingQueue
 
 /**
  * AI 3D's pipeline for one window ([Ai3d]): its picture is drawn small and read back without waiting for the GPU, a thread
- * of its own runs the depth model ([Ai3dModel]) and tidies the map ([DepthRefine]), and [update] puts the map and the motion
+ * of its own runs the depth model ([Ai3dModel]), holds its guesses steady ([DepthSteady]) and tidies the map ([DepthRefine]), and [update] puts the map and the motion
  * field ([DepthMotion]) in textures for the window's shader ([GlKit.footprintWarp]).
  *
  * After MUYYUM's fork of Pocket XR (Discussion 456, GPLv3). Everything but the thread is the GL thread's.
@@ -39,7 +40,7 @@ internal class WindowDepth(private val context: Context) {
     private val motionRead = Readback(DepthMotion.W, DepthMotion.H)
     private val motionBytes = ByteArray(DepthMotion.W * DepthMotion.H * 4)
     private val motion = DepthMotion()
-    private val field = FloatArray(DepthMotion.BLOCKS * 2)
+    private val field = FloatArray(DepthMotion.BLOCKS * 4)
     private val fieldBuffer = ByteBuffer.allocateDirect(field.size * 4).order(ByteOrder.nativeOrder()).asFloatBuffer()
     private val maps = IntArray(2)
     private var motionTex = 0
@@ -194,17 +195,17 @@ internal class WindowDepth(private val context: Context) {
     }
 
     private fun putMotion() {
-        motion.field(field)
+        motion.fields(field)
         fieldBuffer.clear()
         fieldBuffer.put(field).flip()
         GLES30.glActiveTexture(GLES30.GL_TEXTURE0)
         if (motionTex == 0) {
             motionTex = newTexture()
-            GLES30.glTexStorage2D(GLES30.GL_TEXTURE_2D, 1, GLES30.GL_RG16F, DepthMotion.COLS, DepthMotion.ROWS)
+            GLES30.glTexStorage2D(GLES30.GL_TEXTURE_2D, 1, GLES30.GL_RGBA16F, DepthMotion.COLS, DepthMotion.ROWS)
         } else {
             GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, motionTex)
         }
-        GLES30.glTexSubImage2D(GLES30.GL_TEXTURE_2D, 0, 0, 0, DepthMotion.COLS, DepthMotion.ROWS, GLES30.GL_RG, GLES30.GL_FLOAT, fieldBuffer)
+        GLES30.glTexSubImage2D(GLES30.GL_TEXTURE_2D, 0, 0, 0, DepthMotion.COLS, DepthMotion.ROWS, GLES30.GL_RGBA, GLES30.GL_FLOAT, fieldBuffer)
     }
 
     private fun note(worker: Worker, thermal: Int, missShare: Double, period: Long?, nowMs: Long) {
@@ -348,13 +349,27 @@ internal class WindowDepth(private val context: Context) {
 
         @Synchronized fun takeLine(seconds: Double): String {
             val n = made + flat
-            val s = if (n == 0) "$engine; no map" else "%s; %.1f maps a second, model %d ms (worst %d), refine %d ms, %d with no depth in them".format(Locale.ROOT, engine, n / seconds, modelMs / n, worstMs, refineMs / n, flat)
+            val s = if (n == 0) "$engine; no map" else "%s; %.1f maps a second, model %d ms (worst %d), refine %d ms, %d with no depth in them, %d cuts, each map %.1f %% unlike the last, the surface's depth moved %.1f %%".format(Locale.ROOT, engine, n / seconds, modelMs / n, worstMs, refineMs / n, flat, cuts, change * 100 / n, slid * 100)
             made = 0
             flat = 0
             modelMs = 0L
             refineMs = 0L
             worstMs = 0L
+            cuts = 0
+            change = 0f
+            slid = 0f
             return s
+        }
+
+        private var cuts = 0
+        private var change = 0f
+        private var slid = 0f
+
+        /** How much the depth moved from one map to the next, for the log line: what a watcher sees as the picture adjusting. */
+        @Synchronized private fun moves(cut: Boolean, difference: Float, slide: Float) {
+            if (cut) cuts++
+            change += difference
+            slid += kotlin.math.abs(slide)
         }
 
         @Synchronized private fun count(ok: Boolean, model: Long, refine: Long) {
@@ -380,6 +395,7 @@ internal class WindowDepth(private val context: Context) {
                     open(false)
                 }
                 var onGraphics = graphics && model.engine == "graphics chip"
+                val steady = DepthSteady(Ai3d.MODEL_W, Ai3d.MODEL_H)
                 val refine = DepthRefine(Ai3d.MODEL_W, Ai3d.MODEL_H)
                 val rgb = IntArray(Ai3d.MODEL_W * Ai3d.MODEL_H)
                 var last: ByteArray? = null
@@ -404,19 +420,22 @@ internal class WindowDepth(private val context: Context) {
                         }
                         val t1 = SystemClock.uptimeMillis()
                         if (r.panelId != lastPanel) {
-                            refine.reset()
+                            steady.reset()
                             last = null
                             lastPanel = r.panelId
                         }
-                        val map = refine.map(raw, rgb, r.crop)
+                        val held = steady.next(raw, rgb)
+                        if (steady.cut) refine.reset()
+                        val map = refine.map(held, rgb, r.crop)
                         count(map != null, t1 - t0, SystemClock.uptimeMillis() - t1)
                         if (map == null) continue
-                        val cut = last?.let { Ai3d.difference(map, it) > Ai3d.CUT } ?: true
-                        // The stretch starts over from the next map: this one was made with the scene before's.
-                        if (cut) refine.reset()
-                        last = map
+                        val before = last
+                        val cut = steady.cut || before == null
                         val now = Ai3d.screenDepth(map, Ai3d.MODEL_W, Ai3d.MODEL_H, r.crop)
-                        depth = if (cut) now else depth + (now - depth) * 0.15f
+                        val slide = if (cut) 0f else (now - depth) * Ai3d.SCREEN_LEAN
+                        depth = if (cut) now else depth + slide
+                        moves(cut, if (cut || before == null) 0f else Ai3d.difference(map, before), slide)
+                        last = map
                         if (!stopped) latest = Result(r.panelId, flipped(map), cut, depth, r.crop, r.mark)
                     } finally {
                         if (!stopped) busy = false
