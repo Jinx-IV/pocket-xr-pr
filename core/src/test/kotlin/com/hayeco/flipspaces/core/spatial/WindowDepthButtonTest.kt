@@ -103,7 +103,13 @@ class WindowDepthButtonTest {
         assertFalse(WindowControls.layout(own, depth = true, ai3d = true).places.any { it.control == ai })
         val l = WindowControls.layout(app, depth = true, ai3d = true)
         assertTrue(l.of(ai).u0 > l.of(WindowControls.Control.BACK).u1)
-        assertTrue(l.of(depth).u0 > l.of(ai).u1)
+        // Back, AI and 3D stand apart, a capsule each, with more than half a button of nothing between them.
+        val half = (l.of(ai).u1 - l.of(ai).u0) / 2f
+        val caps = WindowControls.capsules(app, l)
+        assertEquals(listOf(listOf(WindowControls.Control.BACK), listOf(ai), listOf(depth)), caps.take(3).map { it.controls })
+        assertTrue(caps[1].u0 - caps[0].u1 > half)
+        assertTrue(caps[2].u0 - caps[1].u1 > half)
+        assertTrue(caps[2].u1 < l.of(WindowControls.Control.MOVE).u0)
         assertTrue(l.of(depth).u1 < l.of(WindowControls.Control.MOVE).u0)
         for (p in without.places) if (p.control != depth) assertEquals(p, l.of(p.control))
         // In 2D too, at the same place: a second press after the switch to 3D is not one on the 3D button.

@@ -47,7 +47,7 @@ object SideBySide {
         SbsFormat.FULL -> UiText.get("spatial_sbs_full_notice", "Full side by side: each half keeps its shape")
     }
 
-    val ON_NOTICE: String get() = UiText.get("spatial_sbs_on_notice", "Side by side 3D: each eye sees its half")
+    val ON_NOTICE: String get() = UiText.get("spatial_sbs_on_notice", "Side by side 3D: only for videos split into two halves")
     val MONO_NOTICE: String get() = UiText.get("spatial_sbs_mono_notice", "Side by side 3D: switch the glasses to 3D to see depth")
     val SWITCHING_NOTICE: String get() = UiText.get("spatial_sbs_switching_notice", "Side by side 3D: switching the glasses to 3D")
     val OFF_NOTICE: String get() = UiText.get("spatial_sbs_off_notice", "Side by side 3D off")

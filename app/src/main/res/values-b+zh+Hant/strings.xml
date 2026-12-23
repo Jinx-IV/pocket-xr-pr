@@ -1192,7 +1192,7 @@
     <string name="spatial_flat_no_permission_reason">Shizuku 正在執行，但尚未允許 Pocket XR。請在手機上的 Shizuku 提示中允許。</string>
     <string name="spatial_flat_not_installed">平面模式：尚未安裝 Shizuku</string>
     <string name="spatial_flat_not_installed_reason">應用程式面板需要從 Google Play 安裝 Shizuku，並透過無線偵錯啟動。</string>
-    <string name="spatial_sbs_on_notice">左右並排 3D：每隻眼睛各看一半</string>
+    <string name="spatial_sbs_on_notice">左右並排 3D：僅適用於分成左右兩半的影片</string>
     <string name="spatial_sbs_mono_notice">左右並排 3D：請將眼鏡切換為 3D 才能看到深度</string>
     <string name="spatial_sbs_switching_notice">左右並排 3D：正在將眼鏡切換為 3D</string>
     <string name="spatial_sbs_off_notice">左右並排 3D 已關閉</string>

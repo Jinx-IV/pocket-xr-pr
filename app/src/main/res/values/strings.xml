@@ -1549,7 +1549,7 @@
     <string name="spatial_flat_no_permission_reason">Shizuku is running but has not allowed Pocket XR yet. Allow it in the Shizuku prompt on the phone.</string>
     <string name="spatial_flat_not_installed">Flat mode: Shizuku is not installed</string>
     <string name="spatial_flat_not_installed_reason">App panels need Shizuku from Google Play, started with Wireless debugging.</string>
-    <string name="spatial_sbs_on_notice">Side by side 3D: each eye sees its half</string>
+    <string name="spatial_sbs_on_notice">Side by side 3D: only for videos split into two halves</string>
     <string name="spatial_sbs_mono_notice">Side by side 3D: switch the glasses to 3D to see depth</string>
     <string name="spatial_sbs_switching_notice">Side by side 3D: switching the glasses to 3D</string>
     <string name="spatial_sbs_off_notice">Side by side 3D off</string>

@@ -1212,7 +1212,7 @@
     <string name="spatial_flat_no_permission_reason">Shizuku está en marcha, pero aún no ha permitido Pocket XR. Permítelo en el aviso de Shizuku en el teléfono.</string>
     <string name="spatial_flat_not_installed">Modo plano: Shizuku no está instalado</string>
     <string name="spatial_flat_not_installed_reason">Los paneles de apps necesitan Shizuku de Google Play, iniciado con Depuración inalámbrica.</string>
-    <string name="spatial_sbs_on_notice">3D lado a lado: cada ojo ve su mitad</string>
+    <string name="spatial_sbs_on_notice">3D lado a lado: solo para videos divididos en dos mitades</string>
     <string name="spatial_sbs_mono_notice">3D lado a lado: cambia las gafas a 3D para ver la profundidad</string>
     <string name="spatial_sbs_switching_notice">3D lado a lado: cambiando las gafas a 3D</string>
     <string name="spatial_sbs_off_notice">3D lado a lado desactivado</string>

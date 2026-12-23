@@ -25,7 +25,8 @@ The idea, the shader and most of the numbers are MUYYUM's, from their fork of Po
 - On a phone running the Space, with the Space in side by side 3D (the 3D setting on, and the glasses in their own 3D
   mode). It does not switch the glasses itself.
 - On from the AI button above a window or the Menu's This window, for that app and remembered (it asks the glasses for 3D
-  too), or for every window from Spatial windows' settings on the phone.
+  too), or for every window from Spatial windows' settings on the phone. The 3D button further right, a split frame, is
+  Side by side 3D: only for videos made of two halves.
 - One window at a time: the focused one, or the last one with depth while the focused one has none. Not a window already
   showing Side by side 3D (turning AI 3D on turns that off for the app), nor a PC screen's stream.
 - Not on the XREAL Aura's puck: Android XR draws the windows there, not Pocket XR.
