@@ -962,6 +962,7 @@
     <string name="home_logs_not_attached">Could not attach the logs: %1$s</string>
     <!-- %1$s: the zip's file name -->
     <string name="home_logs_no_email_app">No email app found. The logs are saved as %1$s.</string>
+    <string name="home_logs_which_email_app">Email the logs with</string>
 
     <!-- SettingsBackup: reasons shown when saving or restoring the settings file fails -->
     <string name="home_backup_cannot_open">the file could not be opened</string>

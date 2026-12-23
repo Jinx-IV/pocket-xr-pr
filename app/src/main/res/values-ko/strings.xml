@@ -741,6 +741,7 @@
     <string name="home_logs_not_zipped">로그를 모을 수 없어요: %1$s</string>
     <string name="home_logs_not_attached">로그를 첨부할 수 없어요: %1$s</string>
     <string name="home_logs_no_email_app">이메일 앱이 없어요. 로그는 %1$s(으)로 저장됐어요.</string>
+    <string name="home_logs_which_email_app">로그를 보낼 이메일 앱</string>
     <string name="home_backup_cannot_open">파일을 열 수 없어요</string>
     <string name="home_backup_not_settings_file">Pocket XR 설정 파일이 아니에요.</string>
     <string name="home_backup_newer_file">최신 Pocket XR에서 만든 파일이에요. 먼저 Pocket XR을 업데이트하세요.</string>

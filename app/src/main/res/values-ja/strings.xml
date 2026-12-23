@@ -741,6 +741,7 @@
     <string name="home_logs_not_zipped">ログをまとめられませんでした: %1$s</string>
     <string name="home_logs_not_attached">ログを添付できませんでした: %1$s</string>
     <string name="home_logs_no_email_app">メールアプリが見つかりません。ログは %1$s として保存されています。</string>
+    <string name="home_logs_which_email_app">ログの送信に使うメールアプリ</string>
     <string name="home_backup_cannot_open">ファイルを開けませんでした</string>
     <string name="home_backup_not_settings_file">これは Pocket XR の設定ファイルではありません。</string>
     <string name="home_backup_newer_file">このファイルは新しいバージョンの Pocket XR で作成されています。先に Pocket XR を更新してください。</string>

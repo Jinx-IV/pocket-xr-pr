@@ -761,6 +761,7 @@
     <string name="home_logs_not_zipped">Impossible de rassembler les journaux : %1$s</string>
     <string name="home_logs_not_attached">Impossible de joindre les journaux : %1$s</string>
     <string name="home_logs_no_email_app">Aucune app de messagerie trouvée. Les journaux sont enregistrés sous %1$s.</string>
+    <string name="home_logs_which_email_app">Envoyer les journaux par e-mail avec</string>
     <string name="home_backup_cannot_open">le fichier n\'a pas pu être ouvert</string>
     <string name="home_backup_not_settings_file">Ce n\'est pas un fichier de réglages Pocket XR.</string>
     <string name="home_backup_newer_file">Ce fichier provient d\'une version plus récente de Pocket XR. Mettez d\'abord Pocket XR à jour.</string>

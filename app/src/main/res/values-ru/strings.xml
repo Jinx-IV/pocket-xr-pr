@@ -771,6 +771,7 @@
     <string name="home_logs_not_zipped">Не удалось собрать журналы: %1$s</string>
     <string name="home_logs_not_attached">Не удалось прикрепить журналы: %1$s</string>
     <string name="home_logs_no_email_app">Почтовое приложение не найдено. Журналы сохранены как %1$s.</string>
+    <string name="home_logs_which_email_app">Отправить журналы по почте через</string>
     <string name="home_backup_cannot_open">не удалось открыть файл</string>
     <string name="home_backup_not_settings_file">Это не файл настроек Pocket XR.</string>
     <string name="home_backup_newer_file">Этот файл от более новой версии Pocket XR. Сначала обновите Pocket XR.</string>

@@ -761,6 +761,7 @@
     <string name="home_logs_not_zipped">No se pudieron reunir los registros: %1$s</string>
     <string name="home_logs_not_attached">No se pudieron adjuntar los registros: %1$s</string>
     <string name="home_logs_no_email_app">No se encontró ninguna app de correo. Los registros se guardaron como %1$s.</string>
+    <string name="home_logs_which_email_app">Enviar los registros por correo con</string>
     <string name="home_backup_cannot_open">no se pudo abrir el archivo</string>
     <string name="home_backup_not_settings_file">Este no es un archivo de ajustes de Pocket XR.</string>
     <string name="home_backup_newer_file">Este archivo es de un Pocket XR más reciente. Primero actualiza Pocket XR.</string>

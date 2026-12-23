@@ -741,6 +741,7 @@
     <string name="home_logs_not_zipped">無法彙整記錄：%1$s</string>
     <string name="home_logs_not_attached">無法附加記錄：%1$s</string>
     <string name="home_logs_no_email_app">找不到電子郵件應用程式。記錄已儲存為 %1$s。</string>
+    <string name="home_logs_which_email_app">選擇用來傳送記錄的電子郵件應用程式</string>
     <string name="home_backup_cannot_open">無法開啟檔案</string>
     <string name="home_backup_not_settings_file">這不是 Pocket XR 設定檔。</string>
     <string name="home_backup_newer_file">這個檔案來自較新版本的 Pocket XR。請先更新 Pocket XR。</string>
