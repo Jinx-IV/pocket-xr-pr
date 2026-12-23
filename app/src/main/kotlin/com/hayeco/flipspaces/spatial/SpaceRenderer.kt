@@ -889,6 +889,10 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         pointer.pressFilter = { ray -> controls.isOpen || launcher.isOpen || keyboardTakes(ray) || (launcher.homeHittable && launcher.homeTile().hit(ray) != null) }
         // Unreleased (Mike, 13 Dec 2026): a window held from the trackpad is let go while the launcher is open.
         pointer.launcherOpen = { controls.isOpen || launcher.isOpen }
+        // Unreleased (Mike, 23 Dec 2026): the trackpad picks the spatial keyboard up with a click, as it does a window.
+        pointer.carryHandle = { ray -> keyboardShown && keyboard.handle(ray) }
+        pointer.onCard = ::keyboardTakes
+        pointer.cardThere = { keyboardShown && keyboard.holds(launcherSource(null)) }
         SpaceSession.follow = com.hayeco.flipspaces.TrackpadPrefs(context).follow
     }
 
@@ -2976,6 +2980,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             SpaceAction.ToggleLauncher -> toggleLauncher()
             is SpaceAction.Claimed -> launcherPress(a.ray, a.hand)
             is SpaceAction.Launcher -> launcherInput(a)
+            is SpaceAction.Card -> keyboardCard(a.input)
             is SpaceAction.Hover -> panels[a.panelId]?.let { inject(it, a) }
             is SpaceAction.Wheel -> panels[a.panelId]?.let { inject(it, a) }
             is SpaceAction.Zoom -> panels[a.panelId]?.let { inject(it, a) }
@@ -3062,7 +3067,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         clock = launcherGl.clock(),
         date = launcherGl.date(),
         batteryPct = launcherGl.phoneStatus().batteryPct,
-        keyboard = keyboard.isOpen,
+        keyboard = keyboardOn,
     )
 
     /** 0.5.46: whether notification access is on, read at most every 2 s (the card asks every frame). */
@@ -3145,10 +3150,11 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             com.hayeco.flipspaces.core.spatial.ControlCenterAction.Recentre -> recentre()
             // 0.5.99: start or stop recording the Space ([SpaceRecorder]).
             com.hayeco.flipspaces.core.spatial.ControlCenterAction.ToggleRecord -> SpaceSession.recordWanted = !SpaceSession.recordWanted
-            com.hayeco.flipspaces.core.spatial.ControlCenterAction.ToggleKeyboard -> if (keyboard.isOpen) closeKeyboard("the Control Center") else {
-                // Asked for here, it is the keyboard from now on, until its phone button or the Menu says otherwise.
-                store.spatialKeyboard = true
-                openKeyboard("the Control Center")
+            com.hayeco.flipspaces.core.spatial.ControlCenterAction.ToggleKeyboard -> {
+                // Unreleased (Mike, 23 Dec 2026: "toggle the keyboard button in control panel so that even when they exit out
+                // of it, if its toggled enabled, then it will come back"): the button is the setting, not whether it shows.
+                keyboardSwitched(!keyboardOn)
+                if (keyboardOn) openKeyboard("the Control Center") else closeKeyboard("the Control Center")
             }
             com.hayeco.flipspaces.core.spatial.ControlCenterAction.ToggleSpatialMouse -> SpaceSession.padRequests.add(SpaceSession.PadRequest.ToggleSpatialMouse)
             com.hayeco.flipspaces.core.spatial.ControlCenterAction.ToggleHands -> SpaceSession.padRequests.add(SpaceSession.PadRequest.ToggleHands)
@@ -3413,7 +3419,10 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
      */
     private fun focus(id: Int, takeKeys: Boolean = true) {
         val p = panels[id] ?: return
-        if (focusedPanelId != id) Log.i(PANEL_TAG, "panel $id ${p.panel.label} has focus")
+        if (focusedPanelId != id) {
+            Log.i(PANEL_TAG, "panel $id ${p.panel.label} has focus")
+            watchForField(p, "its window came to the front")
+        }
         focusedPanelId = id
         // Unreleased (John Davis): kept for the next Space in this run (a 2D / 3D re-plug starts one).
         SpaceSession.focusKept = com.hayeco.flipspaces.core.spatial.FocusedWindow.keep(p.panel)
@@ -4612,7 +4621,11 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
      * on the Apps button, which opens it.
      */
     private fun launcherPress(ray: com.hayeco.flipspaces.core.spatial.Ray, hand: HandSide? = null) {
-        if (keyboardTakes(ray)) return keyboardActions(keyboard.down(launcherSource(hand), ray, SystemClock.uptimeMillis()))
+        if (keyboardTakes(ray)) {
+            keyboardActions(keyboard.down(launcherSource(hand), ray, SystemClock.uptimeMillis()))
+            if (keyboard.pressed(com.hayeco.flipspaces.core.spatial.KeyboardItem.Move)) Log.i(tag, "spatial keyboard's bar taken by ${hand ?: "the trackpad"} at ${keyboardAt()}")
+            return
+        }
         if (controls.isOpen) return controlPress(ray)
         if (xr.isOpen) {
             xr.down(ray, launcherSource(hand), SystemClock.uptimeMillis())
@@ -4634,7 +4647,11 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         if (keyboard.holds(source)) {
             when (val i = a.input) {
                 is com.hayeco.flipspaces.core.spatial.LauncherInput.Move -> keyboardActions(keyboard.move(source, i.ray))
-                is com.hayeco.flipspaces.core.spatial.LauncherInput.Release -> keyboardActions(keyboard.up(source, i.cancel))
+                is com.hayeco.flipspaces.core.spatial.LauncherInput.Release -> {
+                    val moving = keyboard.pressed(com.hayeco.flipspaces.core.spatial.KeyboardItem.Move)
+                    keyboardActions(keyboard.up(source, i.cancel))
+                    if (moving) Log.i(tag, "spatial keyboard's bar let go at ${keyboardAt()}")
+                }
                 else -> Unit
             }
             return
@@ -4674,7 +4691,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             }
             // 0.5.82: the search card pressed: the phone's trackpad opens its text field and keyboard ([SpaceSession.keyboardWanted]).
             com.hayeco.flipspaces.core.spatial.XrLauncherAction.WantsKeyboard -> {
-                if (store.spatialKeyboard) openKeyboard("the launcher's search") else SpaceSession.keyboardWanted.incrementAndGet()
+                if (keyboardOn) openKeyboard("the launcher's search") else SpaceSession.keyboardWanted.incrementAndGet()
                 logLauncher("search pressed: asking for a keyboard")
             }
             com.hayeco.flipspaces.core.spatial.XrLauncherAction.PinLimit -> {
@@ -4767,6 +4784,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             return
         }
         inject(p, t)
+        if (t.phase == TouchPhase.UP) watchForField(p, "a tap")
     }
 
     /**
@@ -4924,7 +4942,10 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                 SpaceCommand.TrackpadTouched -> keepFocus()
                 is SpaceCommand.Remove -> removePanel(c.panelId)
                 SpaceCommand.ToggleKeyboard -> if (keyboardShown) closeKeyboard("the trackpad's button") else openKeyboard("the trackpad's button")
-                is SpaceCommand.ShowKeyboard -> if (c.open) openKeyboard("the Menu") else closeKeyboard("the Menu")
+                is SpaceCommand.ShowKeyboard -> {
+                    keyboardSwitched(c.open)
+                    if (c.open) openKeyboard("the Menu") else closeKeyboard("the Menu")
+                }
                 SpaceCommand.Recentre -> recentre()
                 SpaceCommand.ClearLayout -> layout.panels.map { it.id }.forEach(::removePanel)
                 is SpaceCommand.PadTouches -> padTouches(c.events)
@@ -6206,6 +6227,8 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         if (search) keyboardAfterLauncher = keyboard.isOpen
         keyboard.arrangement = store.spatialKeyboardArrangement
         keyboard.widthDeg = store.spatialKeyboardWidthDeg
+        keyboard.nearness = store.spatialKeyboardNearness
+        fieldWatch = null
         // Somewhere to type: the front window, when none has been pressed yet.
         if (!search && focusedPanelId == null) layout.panels.lastOrNull()?.let { focus(it.id) }
         keyboard.open(keyboardDock(search), SystemClock.uptimeMillis(), search)
@@ -6235,9 +6258,94 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         } else {
             null
         }
-        if (search) return KeyboardDock.overLauncher(xr.placement, keyboard.heightDeg, fixed)
+        if (search) return KeyboardDock.overLauncher(xr.placement, keyboard.heightDeg, fixed, keyboard.nearness)
         val (yaw, pitch) = gaze()
-        return KeyboardDock.place(keyboardWindow(), yaw, pitch, keyboard.widthDeg, keyboard.heightDeg, fixed)
+        return KeyboardDock.place(keyboardWindow(), yaw, pitch, keyboard.widthDeg, keyboard.heightDeg, fixed, keyboard.nearness)
+    }
+
+    /** The Control Center's button and the Menu's switch: the keyboard in the glasses is the one in use, shown or not. */
+    private var keyboardOn = store.spatialKeyboard
+
+    private fun keyboardSwitched(on: Boolean) {
+        keyboardOn = on
+        store.spatialKeyboard = on
+        fieldWatch = null
+        Log.i(tag, "spatial keyboard ${if (on) "on: it comes back at the next text field" else "off: text fields use the phone's"}")
+    }
+
+    private fun keyboardAt(): String = keyboard.place.let { "yaw %.1f, pitch %.1f, %.2f m".format(java.util.Locale.ROOT, it.yawDeg, it.pitchDeg, it.distanceM) }
+
+    /** The trackpad pushes, pulls or sizes it: carried, or with the cursor on it. Kept and logged once it stops ([stepKeyboard]). */
+    private var keyboardSettleAtMs = 0L
+
+    private fun keyboardCard(input: com.hayeco.flipspaces.core.spatial.CardInput) {
+        when (input) {
+            is com.hayeco.flipspaces.core.spatial.CardInput.Push -> keyboard.push(input.dy)
+            is com.hayeco.flipspaces.core.spatial.CardInput.Scale -> keyboard.scale(input.ratio)
+            is com.hayeco.flipspaces.core.spatial.CardInput.Step -> keyboard.step(input.further, input.step)
+        }
+        keyboardSettleAtMs = SystemClock.uptimeMillis() + KEYBOARD_SETTLE_MS
+    }
+
+    /**
+     * Unreleased (Mike, 23 Dec 2026: "it will come back next time the user goes into an input field"): after a tap in a window
+     * or a window coming to the front, Android is asked a few times whether an app there wants a keyboard
+     * ([com.hayeco.flipspaces.core.spatial.TextFieldProbe]).
+     */
+    private class FieldWatch(val panelId: Int, val displayId: Int, val askFromMs: Long, val sinceMs: Long, val why: String) {
+        var asked = 0
+        var waiting = false
+    }
+
+    private var fieldWatch: FieldWatch? = null
+
+    /** False once this Android's answer could not be read: text fields then bring up the phone's keyboard, as before. */
+    private var fieldsReadable = true
+
+    private fun watchForField(p: PanelGl, why: String) {
+        if (!keyboardOn || !fieldsReadable || keyboard.isOpen || launcher.isOpen) return
+        // A PC's picture has no text fields Android knows of.
+        if (com.hayeco.flipspaces.pcscreen.PcScreenSlots.slotOf(p.panel.activityName) >= 0) return
+        val display = p.displayId ?: return
+        // An app may ask before the finger's lift is through; and a second tap keeps looking for the first one's answer.
+        val since = SystemClock.uptimeMillis() - FIELD_BEFORE_MS
+        val before = fieldWatch?.takeIf { it.displayId == display }
+        fieldWatch = FieldWatch(p.panel.id, display, before?.askFromMs ?: since, SystemClock.uptimeMillis(), why)
+    }
+
+    private fun stepFieldWatch(nowMs: Long) {
+        val w = fieldWatch ?: return
+        if (keyboard.isOpen || launcher.isOpen || controls.isOpen || panels[w.panelId]?.displayId != w.displayId) {
+            fieldWatch = null
+            return
+        }
+        if (w.waiting) return
+        if (w.asked == FIELD_CHECKS_MS.size) {
+            fieldWatch = null
+            return
+        }
+        if (nowMs - w.sinceMs < FIELD_CHECKS_MS[w.asked]) return
+        w.asked++
+        w.waiting = true
+        PanelHost.textField(w.displayId, w.askFromMs) { reply ->
+            onGl {
+                w.waiting = false
+                if (fieldWatch !== w) return@onGl
+                when (com.hayeco.flipspaces.core.spatial.TextFieldProbe.Answer.of(reply)) {
+                    com.hayeco.flipspaces.core.spatial.TextFieldProbe.Answer.WANTED -> {
+                        fieldWatch = null
+                        if (focusedPanelId == w.panelId) openKeyboard("a text field in ${panels[w.panelId]?.panel?.label}, ${w.why}")
+                    }
+                    com.hayeco.flipspaces.core.spatial.TextFieldProbe.Answer.NOT_WANTED -> Unit
+                    null -> Log.w(tag, "text field check: $reply")
+                    com.hayeco.flipspaces.core.spatial.TextFieldProbe.Answer.UNREADABLE -> {
+                        fieldWatch = null
+                        fieldsReadable = false
+                        Log.w(tag, "this Android doesn't say when a text field wants a keyboard: they bring up the phone's keyboard while the spatial one is closed")
+                    }
+                }
+            }
+        }
     }
 
     /** Each frame: the pointers over it, its held keys, and its place by the window typed into. */
@@ -6248,6 +6356,11 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             if (back) openKeyboard("back after the launcher's search")
         }
         phoneKeyboardPolicy()
+        stepFieldWatch(nowMs)
+        if (keyboardSettleAtMs != 0L && nowMs >= keyboardSettleAtMs) {
+            keyboardSettleAtMs = 0L
+            keyboardActions(keyboard.settle())
+        }
         if (!keyboardShown) return
         keyboard.typeable = if (keyboardWindow()?.let { com.hayeco.flipspaces.pcscreen.PcScreenSlots.slotOf(it.activityName) >= 0 } == true) NO_ACCENTS else keyboardKeys::canType
         val rays = ArrayList<Pair<Int, com.hayeco.flipspaces.core.spatial.Ray>>(2)
@@ -6259,11 +6372,11 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         keyboardActions(keyboard.frame(nowMs, dock))
     }
 
-    /** The displays whose text fields bring up no phone keyboard now, while this one is up for them. */
+    /** The displays whose text fields bring up no phone keyboard now: this one is up for them, or comes when they are tapped. */
     private val quietDisplays = HashSet<Int>()
 
     private fun phoneKeyboardPolicy() {
-        val quiet = keyboard.isOpen && !keyboard.forLauncher
+        val quiet = (keyboard.isOpen && !keyboard.forLauncher) || (keyboardOn && fieldsReadable)
         if (!quiet && quietDisplays.isEmpty()) return
         val open = panels.values.mapNotNull { it.displayId }.toSet()
         quietDisplays.retainAll(open)
@@ -6287,7 +6400,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             is KeyboardAction.Press -> if (keyboard.forLauncher) keyboardSearch(a.key) else keyboardSend(keyboardKeys.press(a.key, a.mods))
             KeyboardAction.WinAlone -> if (!keyboard.forLauncher) keyboardSend(com.hayeco.flipspaces.ShortcutKeys.alone(com.hayeco.flipspaces.ShortcutKeys.Mod.WIN))
             KeyboardAction.UsePhone -> {
-                store.spatialKeyboard = false
+                keyboardSwitched(false)
                 closeKeyboard("its phone button")
                 SpaceSession.keyboardWanted.incrementAndGet()
                 spaceNotice = str(R.string.space_kb_phone)
@@ -6299,6 +6412,10 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             is KeyboardAction.Resized -> {
                 store.spatialKeyboardWidthDeg = a.widthDeg
                 Log.i(tag, "spatial keyboard %.0f deg wide".format(java.util.Locale.ROOT, a.widthDeg))
+            }
+            is KeyboardAction.Distanced -> {
+                store.spatialKeyboardNearness = a.nearness
+                Log.i(tag, "spatial keyboard put %.2f m away, %.2f of its own distance".format(java.util.Locale.ROOT, a.distanceM, a.nearness))
             }
         }
     }
@@ -7307,6 +7424,13 @@ internal class DirectAimSmoother {
         return com.hayeco.flipspaces.core.spatial.Vec3(xyz[0], xyz[1], xyz[2]).normalized()
     }
 }
+
+/** Unreleased: after the trackpad's last push of the spatial keyboard, its distance is kept. */
+private const val KEYBOARD_SETTLE_MS = 400L
+
+/** Unreleased: how long after a tap Android is asked whether an app wants a keyboard: apps answer at their own pace. */
+private const val FIELD_BEFORE_MS = 300L
+private val FIELD_CHECKS_MS = longArrayOf(250L, 800L, 1_800L)
 
 /** Unreleased: a spatial keyboard key's light on a press: up at once, down slowly enough to be seen. */
 private const val KEY_LIGHT_MS = 30L

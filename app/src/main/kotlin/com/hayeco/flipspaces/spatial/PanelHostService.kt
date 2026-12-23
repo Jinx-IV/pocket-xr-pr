@@ -634,6 +634,14 @@ class PanelHostService : IPanelHost.Stub() {
         }.fold(onSuccess = { null }, onFailure = { "keyboard policy for display $displayId: ${describe(it)}" })
     }
 
+    override fun textField(displayId: Int, sinceMs: Long): String = try {
+        com.hayeco.flipspaces.core.spatial.TextFieldProbe.read(
+            dumpsys("input_method"), displayId, sinceMs, sinceMs + android.os.SystemClock.elapsedRealtime() - android.os.SystemClock.uptimeMillis(),
+        ).name
+    } catch (e: Throwable) {
+        describe(e)
+    }
+
     override fun releaseDisplay(displayId: Int) {
         sizeResults.remove(displayId)
         val token = tokens.remove(displayId) ?: return

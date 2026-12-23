@@ -69,7 +69,7 @@
     <string name="whats_new_new_look_body">El Centro de control ilumina lo que está activado, el lanzador tiene iconos más grandes y el trackpad brilla cerca de tus dedos. El menú del trackpad tiene interruptores de verdad e imágenes para cada distribución de ventanas.</string>
     <string name="whats_new_new_look_tried">Probado con unas XREAL Aura y un Galaxy Z Flip 7</string>
     <string name="whats_new_spatial_keyboard_title">Un teclado en tus gafas</string>
-    <string name="whats_new_spatial_keyboard_body">Escribe con el cursor, el ratón espacial o las manos en lugar de en el teléfono. Arrastra la esquina para cambiar el tamaño. Actívalo desde el Centro de control o el menú.</string>
+    <string name="whats_new_spatial_keyboard_body">Escribe con el cursor, el ratón espacial o las manos en lugar de en el teléfono. Arrastra la esquina para cambiar el tamaño. Actívalo desde el Centro de control o el menú y volverá cada vez que toques un campo de texto.</string>
     <string name="whats_new_spatial_keyboard_tried">Sugerido por John Davis. Aún no probado en gafas.</string>
     <string name="whats_new_ai_3d_title">3D con IA para imágenes y vídeos planos (experimental)</string>
     <string name="whats_new_ai_3d_body">Da profundidad a una ventana cada vez. Pulsa el botón de IA sobre la ventana, con las gafas en 3D. El teléfono trabaja mucho y puede calentarse.</string>
