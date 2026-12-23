@@ -1222,7 +1222,7 @@
     <string name="spatial_flat_no_permission_reason">Shizuku запущен, но ещё не разрешил Pocket XR. Разрешите в запросе Shizuku на телефоне.</string>
     <string name="spatial_flat_not_installed">Плоский режим: Shizuku не установлен</string>
     <string name="spatial_flat_not_installed_reason">Панелям приложений нужен Shizuku из Google Play, запущенный через отладку по Wi-Fi.</string>
-    <string name="spatial_sbs_on_notice">3D бок о бок: каждый глаз видит свою половину</string>
+    <string name="spatial_sbs_on_notice">3D бок о бок: только для видео, разделённых на две половины</string>
     <string name="spatial_sbs_mono_notice">3D бок о бок: переключите очки на 3D, чтобы видеть глубину</string>
     <string name="spatial_sbs_switching_notice">3D бок о бок: переключаем очки на 3D</string>
     <string name="spatial_sbs_off_notice">3D бок о бок выключено</string>

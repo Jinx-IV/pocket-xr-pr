@@ -80,7 +80,8 @@ object WindowControls {
 
         /**
          * Unreleased (discussion 303, VITURE Pro: "a 3D button in each window's top bar" instead of the Menu):
-         * Side by side 3D for the window's app ([SideBySide]), one space right of Back, in Back's capsule. App windows
+         * Side by side 3D for the window's app ([SideBySide]), one space right of Back, in Back's capsule; beside [AI_3D] it
+         * has a capsule of its own, a button's width away (Mike mixed the two up, 23 Dec 2026). App windows
          * only, and only while the Space draws 3D side by side ([depthShown]), where the button has something to show.
          */
         DEPTH(PanelZone.DEPTH),
@@ -88,7 +89,7 @@ object WindowControls {
         /**
          * AI 3D for the window's app ([Ai3d], Mike: "easy for users to enable on their floating app windows"), one space
          * right of Back, in builds that carry the depth model ([ai3dShown]). Shown in 2D too, where a press asks for 3D; the 3D
-         * button then appears on its right, so this one never moves from under the pointer.
+         * button then appears further right, so this one never moves from under the pointer.
          */
         AI_3D(PanelZone.AI_3D),
     }
@@ -153,7 +154,7 @@ object WindowControls {
         // Unreleased (discussion 303): 3D, one space right of Back, on an app's window while the Space is in 3D. The left
         // side keeps room for as many controls as the right's, so nothing else moves.
         if (panel.isApp && ai3d) places += Place(Control.AI_3D, across(h + space), across(2f * h + space), v0, v1, round = true)
-        if (panel.isApp && depth) (if (ai3d) 2f else 1f).let { places += Place(Control.DEPTH, across(it * (h + space)), across(it * (h + space) + h), v0, v1, round = true) }
+        if (panel.isApp && depth) (if (ai3d) 3f else 1f).let { places += Place(Control.DEPTH, across(it * (h + space)), across(it * (h + space) + h), v0, v1, round = true) }
         // 0.5.85: Switch app, one space left of Refresh, on an app's window.
         if (panel.isApp) places += Place(Control.SWITCH_APP, 1f - across(4f * h + 3f * space), 1f - across(3f * h + 3f * space), v0, v1, round = true)
         // 0.5.21: Wide view, the same size, the same gap under the window's bottom edge, centred.
@@ -185,16 +186,19 @@ object WindowControls {
     const val CAPSULE_PAD_SHARE = 0.16f
 
     private val CAPSULE_GROUPS = listOf(
-        listOf(Control.BACK, Control.AI_3D, Control.DEPTH),
+        listOf(Control.BACK, Control.DEPTH),
         listOf(Control.SWITCH_APP, Control.REFRESH, Control.RESET, Control.CLOSE),
         listOf(Control.IMMERSIVE, Control.WIDE_VIEW, Control.FIT_VIDEO, Control.FULL_SCREEN),
     )
+
+    private val GROUPS_WITH_AI_3D = listOf(listOf(Control.BACK, Control.AI_3D), listOf(Control.DEPTH)) + CAPSULE_GROUPS.drop(1)
 
     fun capsules(panel: SpacePanel, l: Layout = layout(panel)): List<Capsule> {
         val w = PanelCurve.arcWidthM(panel).coerceAtLeast(1e-4f)
         val bodyH = panel.heightM.coerceAtLeast(1e-4f)
         val pad = CAPSULE_PAD_SHARE * l.heightM
-        return CAPSULE_GROUPS.mapNotNull { group ->
+        val apart = l.places.any { it.control == Control.AI_3D }
+        return (if (apart) GROUPS_WITH_AI_3D else CAPSULE_GROUPS).mapNotNull { group ->
             val ps = l.places.filter { it.control in group }.sortedBy { it.u0 }
             if (ps.isEmpty()) return@mapNotNull null
             Capsule(

@@ -1192,7 +1192,7 @@
     <string name="spatial_flat_no_permission_reason">Shizuku가 실행 중이지만 아직 Pocket XR을 허용하지 않았어요. 휴대전화의 Shizuku 창에서 허용하세요.</string>
     <string name="spatial_flat_not_installed">평면 모드: Shizuku가 설치되지 않았어요</string>
     <string name="spatial_flat_not_installed_reason">앱 패널에는 Google Play에서 받은 Shizuku를 무선 디버깅으로 시작해야 해요.</string>
-    <string name="spatial_sbs_on_notice">SBS 3D: 각 눈이 한쪽씩 봐요</string>
+    <string name="spatial_sbs_on_notice">SBS 3D: 좌우 두 부분으로 나뉜 동영상에만 사용하세요</string>
     <string name="spatial_sbs_mono_notice">SBS 3D: 입체감을 보려면 글래스를 3D로 전환하세요</string>
     <string name="spatial_sbs_switching_notice">SBS 3D: 글래스를 3D로 전환하는 중</string>
     <string name="spatial_sbs_off_notice">SBS 3D 꺼짐</string>

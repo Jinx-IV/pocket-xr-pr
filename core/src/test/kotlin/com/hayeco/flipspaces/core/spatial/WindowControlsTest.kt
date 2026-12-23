@@ -98,8 +98,10 @@ class WindowControlsTest {
             val move = l.of(Control.MOVE)
             // 0.5.85: the right group's first button (Switch app on an app's window, else Refresh).
             val right = l.places.filter { it.v0 == move.v0 && it.u0 > move.u1 }.minBy { it.u0 }
-            // Halfway between Back and Move, and between Move and the right group: no zone, no window.
-            for ((a, b) in listOf(back to move, move to right)) {
+            // The left group's last: the 3D button, further right beside AI 3D.
+            val left = l.places.filter { it.v0 == move.v0 && it.u1 < move.u0 }.maxBy { it.u1 }
+            // Halfway between the left group and Move, and between Move and the right group: no zone, no window.
+            for ((a, b) in listOf(left to move, move to right)) {
                 val u = (a.u1 + b.u0) / 2f
                 assertNull("curve $c gap $a..$b", PanelHitTester.hit(rayThrough(PanelCurve.rect(p, u - 0.001f, back.v0, u + 0.001f, back.v1)), p))
             }

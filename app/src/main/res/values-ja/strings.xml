@@ -1192,7 +1192,7 @@
     <string name="spatial_flat_no_permission_reason">Shizuku は実行中ですが、まだ Pocket XR を許可していません。スマホの Shizuku の確認で許可してください。</string>
     <string name="spatial_flat_not_installed">フラットモード: Shizuku がインストールされていません</string>
     <string name="spatial_flat_not_installed_reason">アプリのパネルには、Google Play の Shizuku をワイヤレスデバッグで起動する必要があります。</string>
-    <string name="spatial_sbs_on_notice">3D サイドバイサイド: それぞれの目に片方が見えます</string>
+    <string name="spatial_sbs_on_notice">3D サイドバイサイド: 左右 2 つに分かれた動画専用です</string>
     <string name="spatial_sbs_mono_notice">3D サイドバイサイド: 奥行きを見るにはグラスを 3D に切り替えてください</string>
     <string name="spatial_sbs_switching_notice">3D サイドバイサイド: グラスを 3D に切り替えています</string>
     <string name="spatial_sbs_off_notice">3D サイドバイサイド オフ</string>

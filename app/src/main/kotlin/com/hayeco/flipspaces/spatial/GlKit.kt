@@ -743,12 +743,13 @@ internal class IconTexture(private val size: Int = 128) {
                 canvas.drawPath(play, fill)
             }
             Icon.DEPTH_ON, Icon.DEPTH_OFF, Icon.AI_ON, Icon.AI_OFF -> {
-                // Unreleased (discussion 303): 3D, written with strokes: a "3" of two bowls and a "D". On, it is cut out
-                // of a filled rounded tag, as Fit video and Immersive fill theirs.
+                // AI 3D is written: an A and an I. Side by side 3D is a picture of the video it is for: a frame split in two
+                // with the same play mark in each half (it was "3D" in letters, too like the AI beside it). On, either is
+                // cut out of a filled rounded tag, as Fit video and Immersive fill theirs.
                 stroke.strokeWidth = s * 0.06f
-                val ai = icon == Icon.AI_ON || icon == Icon.AI_OFF
-                val glyph = if (ai) android.graphics.Path().apply {
-                    // AI 3D's own: an A and an I.
+                val on = icon == Icon.DEPTH_ON || icon == Icon.AI_ON
+                val glyph = android.graphics.Path()
+                if (icon == Icon.AI_ON || icon == Icon.AI_OFF) glyph.apply {
                     moveTo(s * 0.27f, s * 0.67f)
                     lineTo(s * 0.42f, s * 0.33f)
                     lineTo(s * 0.57f, s * 0.67f)
@@ -756,19 +757,18 @@ internal class IconTexture(private val size: Int = 128) {
                     lineTo(s * 0.51f, s * 0.555f)
                     moveTo(s * 0.71f, s * 0.33f)
                     lineTo(s * 0.71f, s * 0.67f)
-                } else android.graphics.Path().apply {
-                    // The 3: two bowls open to the left, meeting at the middle.
-                    arcTo(android.graphics.RectF(s * 0.25f, s * 0.33f, s * 0.47f, s * 0.5f), -160f, 250f, true)
-                    arcTo(android.graphics.RectF(s * 0.25f, s * 0.5f, s * 0.47f, s * 0.67f), -90f, 250f, true)
-                    // The D: an upright and a half round.
-                    moveTo(s * 0.54f, s * 0.33f)
-                    lineTo(s * 0.54f, s * 0.67f)
-                    moveTo(s * 0.54f, s * 0.33f)
-                    lineTo(s * 0.6f, s * 0.33f)
-                    arcTo(android.graphics.RectF(s * 0.5f, s * 0.33f, s * 0.77f, s * 0.67f), -90f, 180f, false)
-                    lineTo(s * 0.54f, s * 0.67f)
+                } else glyph.apply {
+                    if (!on) addRoundRect(android.graphics.RectF(s * 0.16f, s * 0.27f, s * 0.84f, s * 0.73f), s * 0.08f, s * 0.08f, android.graphics.Path.Direction.CW)
+                    moveTo(s * 0.5f, s * 0.27f)
+                    lineTo(s * 0.5f, s * 0.73f)
+                    for (x in floatArrayOf(0.285f, 0.625f)) {
+                        moveTo(s * x, s * 0.43f)
+                        lineTo(s * (x + 0.1f), s * 0.5f)
+                        lineTo(s * x, s * 0.57f)
+                        close()
+                    }
                 }
-                if (icon == Icon.DEPTH_ON || icon == Icon.AI_ON) {
+                if (on) {
                     fill.color = foreground
                     canvas.drawRoundRect(android.graphics.RectF(s * 0.16f, s * 0.24f, s * 0.84f, s * 0.76f), s * 0.1f, s * 0.1f, fill)
                     stroke.xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR)
