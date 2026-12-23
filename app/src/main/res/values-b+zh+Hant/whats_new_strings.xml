@@ -73,13 +73,13 @@
     <string name="whats_new_spatial_keyboard_tried">由 John Davis 建議。尚未在眼鏡上測試。</string>
     <string name="whats_new_ai_3d_title">為平面圖片和影片帶來 AI 3D（實驗性）</string>
     <string name="whats_new_ai_3d_body">每次為一個視窗加上深度。眼鏡處於 3D 時，按視窗上方的 AI 按鈕。手機負擔較重，可能會發熱。</string>
-    <string name="whats_new_ai_3d_tried">以 MUYYUM 的成果為基礎。在加入 AI 按鈕之前，已在 XREAL Aura 和 Galaxy Z Flip 7 上試過。</string>
+    <string name="whats_new_ai_3d_tried">以 MUYYUM 的成果為基礎。已在 XREAL Aura 和 Galaxy Z Flip 7 上試過。</string>
     <string name="whats_new_immersive_flat_title">沉浸可以保持平面</string>
     <string name="whats_new_immersive_flat_body">在選單中開啟「沉浸時使用平面螢幕」，大視窗每次都會以平面開啟。視窗周圍的光暈也拿掉了。</string>
-    <string name="whats_new_immersive_flat_tried">由 John Davis 建議。平面螢幕尚未在眼鏡上測試。</string>
+    <string name="whats_new_immersive_flat_tried">由 John Davis 建議。已在 XREAL Aura 和 Galaxy Z Flip 7 上試過。</string>
     <string name="whats_new_settings_look_title">所有設定畫面全新設計</string>
     <string name="whats_new_settings_look_body">設定依新外觀分成簡短的幾組，空間視窗畫面會在你調整視窗光暈時即時顯示效果。</string>
-    <string name="whats_new_settings_look_tried">尚未在手機或眼鏡上測試。</string>
+    <string name="whats_new_settings_look_tried">已在 XREAL Aura 和 Galaxy Z Flip 7 上試過</string>
     <string name="whats_new_wallpaper_load_title">動態桌布對較慢的手機更友善</string>
     <string name="whats_new_wallpaper_load_body">對手機來說太重的桌布現在會變成靜態圖片，讓視窗保持流暢。桌布畫面會告訴你。</string>
     <string name="whats_new_wallpaper_load_tried">由 Crr66 在 Galaxy S20 上回報。尚未在該手機上試過。</string>

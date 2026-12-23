@@ -78,8 +78,8 @@ object WhatsNew {
             listOf(
                 Note(Topic.SPATIAL_KEYBOARD, Kind.NEW, Tried.NOT_YET),
                 Note(Topic.AI_3D, Kind.NEW, Tried.ON_GLASSES),
-                Note(Topic.IMMERSIVE_FLAT, Kind.NEW, Tried.NOT_YET),
-                Note(Topic.SETTINGS_LOOK, Kind.BETTER, Tried.NOT_YET),
+                Note(Topic.IMMERSIVE_FLAT, Kind.NEW, Tried.ON_GLASSES),
+                Note(Topic.SETTINGS_LOOK, Kind.BETTER, Tried.ON_GLASSES),
                 Note(Topic.WALLPAPER_LOAD, Kind.FIXED, Tried.NOT_YET),
                 Note(Topic.MIRROR_FULL_SCREEN, Kind.FIXED, Tried.NOT_YET),
                 Note(Topic.FOLDED_FLIP, Kind.FIXED, Tried.NOT_YET),
