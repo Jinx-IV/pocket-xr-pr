@@ -53,6 +53,13 @@ checks its SHA-256 (`4ac66ef67f48098cac87592ce8bb9accc89f7d3b45925e97bf5442a8932
 fork (SHA-256 `c92ed8c1abdee828d0020b4457add8af024150e7e723c8047480c8902ed0cd95`), which the test builds ai3dtest1 to 3
 used. The large weights are kept as 16 bit numbers, and LiteRT turns them back to 32 bit when it loads them.
 
+`tools/ai3d-model.py compare` on 23 Dec 2026, against the official Depth-Anything-V2-Small-hf weights (Hugging Face commit
+`5426e4f0f36572d16453bbda7a8389317b1bef99`, Apache 2.0, SHA-256
+`3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70`): of the fork's 261 blocks of weights 256 are identical,
+one is the official patch positions resized to this picture size (to within 1e-7), and four are all zeros where the
+official model has no such weights. The official weights it leaves out are the mask token and the first fusion layer's
+first block, not used here, and one single number that was too small to compare.
+
 On a PC the two gave the same depth for three pictures, the same three darkened, and black, white and noise: at most
 0.9 % of the picture's depth range apart, 0.24 % or less on average, at about the same speed (34 and 32 ms). The 49 MB
 file has not been run on a phone.
