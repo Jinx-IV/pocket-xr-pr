@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_space">Dein Space</string>
+    <string name="set_controls">Steuerung</string>
+    <string name="set_help">Hilfe</string>
+    <string name="set_app">App</string>
+    <string name="set_spatial_detail">Bildschirmgröße, Text, 3D, Fensterleuchten und Handzeiger</string>
+    <string name="set_text_depth">Text und Tiefe</string>
+    <string name="set_window_glow">Fensterleuchten</string>
+    <string name="set_eye_mm">Augenabstand: %1$d mm</string>
+    <string name="set_stereo_help">Jedes Auge bekommt sein eigenes Bild, so stehen die Fenster in ihrer Entfernung. Aus ist am ruhigsten. Die Taste 3D / 2D im Launcher schaltet es ebenfalls um.</string>
+    <string name="set_helper_needed">Der Space braucht den Helfer, um deine Apps als Fenster zu öffnen.</string>
+</resources>

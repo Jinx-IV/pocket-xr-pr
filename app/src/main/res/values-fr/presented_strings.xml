@@ -5,4 +5,6 @@
     <string name="presented_phone_body">Ce téléphone ne fait que dupliquer son écran sur les lunettes, donc Pocket XR y dessine le Space depuis le téléphone. Garde Pocket XR ouvert sur le téléphone : le trackpad pilote le Space.</string>
     <string name="presented_open_trackpad">Ouvrir le trackpad</string>
     <string name="presented_close_space">Fermer le Space</string>
+    <string name="space_full_screen_presented">Ce téléphone ne peut pas ouvrir d\'apps en plein écran sur les lunettes : la fenêtre remplit donc votre vue. Appuyez sur Immersif pour revenir.</string>
+    <string name="space_protected_presented">%1$s n\'affiche que du noir ici, sans doute parce que sa vidéo est protégée. Ce téléphone ne peut pas afficher de vidéo protégée sur les lunettes. Touchez pour masquer ce message.</string>
 </resources>

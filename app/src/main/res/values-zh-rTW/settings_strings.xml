@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_space">你的 Space</string>
+    <string name="set_controls">操控</string>
+    <string name="set_help">說明</string>
+    <string name="set_app">應用程式</string>
+    <string name="set_spatial_detail">螢幕尺寸、文字、3D、視窗光暈和手部指標</string>
+    <string name="set_text_depth">文字與景深</string>
+    <string name="set_window_glow">視窗光暈</string>
+    <string name="set_eye_mm">眼距：%1$d 公釐</string>
+    <string name="set_stereo_help">每隻眼睛各有一幅畫面，視窗因此位於各自的距離。關閉時最穩定。啟動器裡的 3D / 2D 按鈕也可以切換。</string>
+    <string name="set_helper_needed">Space 需要小幫手才能以視窗開啟你的應用程式。</string>
+</resources>

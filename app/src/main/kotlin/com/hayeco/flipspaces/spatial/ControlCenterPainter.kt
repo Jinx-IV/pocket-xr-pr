@@ -104,7 +104,7 @@ internal object ControlCenterPainter {
 
     /** The clock, then the title over the date and the battery; the title alone when there is no clock. */
     private fun header(c: Canvas, hd: com.hayeco.flipspaces.core.spatial.ControlHeading, s: ControlCenterState, l: ControlCenterLayout.Layout) {
-        val right = (l.zones.firstOrNull { it.item == ControlItem.Record }?.left ?: ControlCenterLayout.WIDTH_PX) - 24f
+        val right = (l.zones.firstOrNull { it.item == ControlItem.Keyboard }?.left ?: ControlCenterLayout.WIDTH_PX) - 24f
         var x = hd.x
         val top = ControlCenterLayout.PAD
         if (s.clock.isNotEmpty()) {
@@ -315,6 +315,15 @@ internal object ControlCenterPainter {
             ControlItem.Recentre -> {
                 surface(c, r, r.height() / 2f, hot, 0.08f)
                 iconLabel(c, r, t(R.string.space_cc_recenter_view), 25f, WHITE) { x -> crosshair(c, x, cy, 15f, WHITE) }
+            }
+            ControlItem.Keyboard -> {
+                if (s.keyboard) glass.on(c, r, r.width() / 2f) else surface(c, r, r.width() / 2f, hot, 0.08f)
+                if (s.keyboard) glass.rim(c, r, r.width() / 2f, RIM)
+                FlipSpacesApp.app.getDrawable(R.drawable.ic_cover_keyboard)?.mutate()?.let {
+                    it.setTint(WHITE)
+                    it.setBounds((cx - 20f).toInt(), (cy - 20f).toInt(), (cx + 20f).toInt(), (cy + 20f).toInt())
+                    it.draw(c)
+                }
             }
             // 0.5.99: a red dot and Record; while recording, a red pill with a white square and Stop.
             ControlItem.Record -> {

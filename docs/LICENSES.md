@@ -14,11 +14,21 @@ licence as Pocket XR, and is included with its notices.
   helper's ADB pairing needs (unreleased, stage 1).
 - LiteRT (`com.google.ai.edge.litert:litert`), by Google: Apache License 2.0. The app depends on it from Maven to run
   the hand models on the phone's NPU when they are present.
+- LiteRT GPU (`com.google.ai.edge.litert:litert-gpu`), by Google: Apache License 2.0. Only in builds that carry AI 3D's
+  depth model (docs/AI-3D.md).
+- Depth-Anything-V2-Small (https://github.com/DepthAnything/Depth-Anything-V2): Apache License 2.0 (the Small model only;
+  the larger ones are CC-BY-NC-4.0 and are not used). AI 3D's depth model, not in the repository.
 - MediaPipe hand models, by Google: Apache License 2.0. The hand landmarker (`hand_landmarker.task`) is not in the
   repository; the app downloads it from Google's model storage on first use. The versions compiled for the Galaxy Z
   Flip 7's NPU (and the LiteRT build that runs them) are not in the public repository yet; without them hand tracking
   runs MediaPipe on the GPU or CPU. The official GitHub release APK includes them (docs/RELEASE.md); the Google Play
   build does not.
+
+## MUYYUM's fork of Pocket XR (AI 3D)
+
+- AI 3D (docs/AI-3D.md) is adapted from MUYYUM's fork (https://github.com/MUYYUM/pocket-xr, branch pocket-xr-2.9.0,
+  Discussion 456): the shader in `GlKit` (`WARP`), `WindowDepth`, and `Ai3d`, `DepthRefine` and `DepthMotion` in
+  `core/spatial`. GNU General Public License v3.0, the same licence as Pocket XR.
 
 ## Moonlight (PC screens)
 

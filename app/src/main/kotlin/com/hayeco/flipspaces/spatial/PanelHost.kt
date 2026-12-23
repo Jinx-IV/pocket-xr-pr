@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.SystemClock
 import com.hayeco.flipspaces.Log
 import android.view.Surface
 import com.hayeco.flipspaces.FlipSpacesApp
@@ -485,10 +486,12 @@ object PanelHost {
                 // brought it to the front there and the new window stayed grey ([com.hayeco.flipspaces.pcscreen.PcScreenOldTask]).
                 if (packageName == FlipSpacesApp.app.packageName) com.hayeco.flipspaces.pcscreen.PcScreenOldTask.clear(FlipSpacesApp.app, activityName)
                 // 0.5.37: a new instance when the Menu's switch is on.
+                val landing = landingWatch(h, packageName, newInstance)
                 var launchError = h.launchNew(id, packageName, activityName, newInstance)
                 Log.i(PANEL_TAG, "launch $label on display $id: ${launchError ?: "launched"}; ${h.describeDisplay(id)}")
                 // 1.6.84 (issue #273): a saved window's launcher activity the app no longer has: its current one, once.
                 launchError = retryStaleActivity(h, id, label, packageName, activityName, newInstance, launchError)
+                if (launchError == null) followLanding(landing, id, label, gen)
                 done(id, launchError?.let { FlipSpacesApp.text(R.string.panel_launch_refused, label, it) }, gen)
             } catch (e: Exception) {
                 val why = "${e.javaClass.simpleName}: ${e.message}"
@@ -606,6 +609,15 @@ object PanelHost {
         if (m.delayMs > 0) main.postDelayed(send, m.delayMs) else send.run()
     }
 
+    /** Unreleased: whether a text field on [displayId] brings up the phone's keyboard ([IPanelHost.phoneKeyboard]). */
+    fun phoneKeyboard(displayId: Int, on: Boolean) {
+        calls.execute {
+            val h = host ?: return@execute
+            val err = runCatching { h.phoneKeyboard(displayId, on) }.getOrElse { "${it.javaClass.simpleName}: ${it.message}" }
+            if (err != null) Log.w(PANEL_TAG, "display $displayId: $err")
+        }
+    }
+
     /** A key event for the app on [displayId] (0.4.1): a keyboard's keys, or Back. */
     fun key(displayId: Int, action: Int, keyCode: Int, metaState: Int, repeat: Int, downTime: Long, problem: (String) -> Unit) {
         calls.execute {
@@ -693,6 +705,54 @@ object PanelHost {
         }
     }
 
+    /**
+     * Unreleased (a folded Flip 6: a window's app opened on the cover screen): what is on the phone's screens just before
+     * [packageName] starts in a window, for [followLanding]. Null for Pocket XR's own windows, whose tasks cannot be told
+     * from its trackpad's here, and when the screens could not be read. Panel thread only.
+     */
+    private fun landingWatch(h: IPanelHost, packageName: String, newInstance: Boolean): com.hayeco.flipspaces.core.spatial.LandingWatch? {
+        if (packageName == FlipSpacesApp.app.packageName) return null
+        val before = tasksOn(h, com.hayeco.flipspaces.CoverTrackpad.phoneScreenIds()) ?: return null
+        return com.hayeco.flipspaces.core.spatial.LandingWatch(packageName, newInstance, before, SystemClock.uptimeMillis())
+    }
+
+    /** Looks until the started app is in its window on [displayId], and moves it there from the phone if need be. */
+    private fun followLanding(watch: com.hayeco.flipspaces.core.spatial.LandingWatch?, displayId: Int, label: String, gen: Int) {
+        if (watch == null) return
+        main.postDelayed({
+            calls.execute {
+                val h = host ?: return@execute
+                // The window closed meanwhile, or the service came back with new displays.
+                if (gen != generation || displayId !in panelDisplayIds) return@execute
+                val phones = com.hayeco.flipspaces.CoverTrackpad.phoneScreenIds()
+                when (val step = watch.check(tasksOn(h, listOf(displayId)), tasksOn(h, phones), SystemClock.uptimeMillis())) {
+                    com.hayeco.flipspaces.core.spatial.LandingWatch.Step.Done -> Unit
+                    com.hayeco.flipspaces.core.spatial.LandingWatch.Step.Wait -> followLanding(watch, displayId, label, gen)
+                    is com.hayeco.flipspaces.core.spatial.LandingWatch.Step.Move -> {
+                        val err = runCatching { h.moveTaskToDisplay(step.taskId, displayId) }.getOrElse { "${it.javaClass.simpleName}: ${it.message}" }
+                        Log.i(PANEL_TAG, "$label opened on the phone (task ${step.taskId}, phone displays ${phones.joinToString()}) instead of its window; moved to display $displayId: ${err ?: "done"}")
+                        if (err == null) focus(displayId, "$label moved into its window from the phone")
+                        followLanding(watch, displayId, label, gen)
+                    }
+                }
+            }
+        }, com.hayeco.flipspaces.core.spatial.LandingWatch.CHECK_MS)
+    }
+
+    /** The root tasks on every one of [displays]; null when one could not be read, as a part would look like tasks gone. */
+    private fun tasksOn(h: IPanelHost, displays: List<Int>): List<com.hayeco.flipspaces.core.spatial.LaunchDisplay.PhoneTask>? =
+        displays.flatMap { d ->
+            com.hayeco.flipspaces.core.spatial.LaunchDisplay.parse(runCatching { h.rootTaskLines(d) }.getOrNull() ?: return null)
+        }
+
+    /** Unreleased: [rootTasks] on every one of the phone's own screens, the cover included. */
+    fun phoneTasks(done: (List<com.hayeco.flipspaces.core.spatial.LaunchDisplay.PhoneTask>?) -> Unit) {
+        calls.execute {
+            val h = host ?: return@execute done(null)
+            done(tasksOn(h, com.hayeco.flipspaces.CoverTrackpad.phoneScreenIds()))
+        }
+    }
+
     /** 1.1.15: the root tasks on [displayId] ([LaunchDisplay.parse]); null when the service could not tell. */
     fun rootTasks(displayId: Int, done: (List<com.hayeco.flipspaces.core.spatial.LaunchDisplay.PhoneTask>?) -> Unit) {
         calls.execute {
@@ -737,9 +797,13 @@ object PanelHost {
             // (0.5.37's New instance, NEW_TASK | MULTIPLE_TASK): the window gets the app; a copy left on the phone stays there.
             // 1.6.52: a PC screen is one task (singleTask, so a new instance is not made): its old one goes first.
             if (packageName == FlipSpacesApp.app.packageName) com.hayeco.flipspaces.pcscreen.PcScreenOldTask.clear(FlipSpacesApp.app, activityName)
+            val gen = generation
+            val landing = landingWatch(h, packageName, true)
             val first = runCatching { h.launchNew(displayId, packageName, activityName, true) }.getOrElse { "${it.javaClass.simpleName}: ${it.message}" }
             Log.i(PANEL_TAG, "reopen $label on display $displayId (a new instance there): ${first ?: "launched"}")
-            done(retryStaleActivity(h, displayId, label, packageName, activityName, true, first))
+            val error = retryStaleActivity(h, displayId, label, packageName, activityName, true, first)
+            if (error == null) followLanding(landing, displayId, label, gen)
+            done(error)
         }
     }
 
@@ -760,8 +824,11 @@ object PanelHost {
     fun refresh(displayId: Int, label: String, packageName: String, activityName: String, done: (String?) -> Unit) {
         calls.execute {
             val h = host ?: return@execute done(notConnected())
+            val gen = generation
+            val landing = landingWatch(h, packageName, false)
             val err = runCatching { h.refresh(displayId, packageName, activityName) }.getOrElse { "${it.javaClass.simpleName}: ${it.message}" }
             Log.i(PANEL_TAG, "refresh $label on display $displayId: ${err ?: "started anew"}")
+            if (err == null) followLanding(landing, displayId, label, gen)
             done(err)
         }
     }

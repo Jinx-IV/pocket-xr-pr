@@ -21,5 +21,8 @@ keystore.properties
 # committed: the models' licence is not yet checked.
 app/src/npu/
 
+# AI 3D's depth model, for builds made with it (docs/AI-3D.md): 97 MB, too large for the repository.
+app/src/ai3d/
+
 # The export's marker (the private repo's tools/export-public.py).
 .pocketxr-export

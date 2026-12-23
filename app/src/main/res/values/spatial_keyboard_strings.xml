@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Unreleased: the spatial keyboard in the glasses, its header, its Menu row and what its phone button says. -->
+    <string name="space_kb_typing_into">Typing into %1$s</string>
+    <string name="space_kb_no_window">Click a window to type into it</string>
+    <string name="space_kb_search">Searching your apps</string>
+    <string name="space_kb_phone">The phone\'s keyboard is back. The Control Center opens this one again.</string>
+    <string name="spatial_keyboard_label">Spatial keyboard</string>
+    <string name="spatial_keyboard_subtitle">Type in the glasses with the cursor or your hands, instead of on the phone</string>
+</resources>

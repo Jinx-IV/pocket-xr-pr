@@ -5,4 +5,6 @@
     <string name="presented_phone_body">Este telemóvel só espelha o ecrã nos óculos, por isso o Pocket XR desenha o Space lá a partir do telemóvel. Mantém o Pocket XR aberto no telemóvel: o trackpad controla o Space.</string>
     <string name="presented_open_trackpad">Abrir trackpad</string>
     <string name="presented_close_space">Fechar o Space</string>
+    <string name="space_full_screen_presented">Este telemóvel não consegue abrir apps em ecrã inteiro nos óculos, por isso a janela enche a sua vista. Prima Imersivo para voltar.</string>
+    <string name="space_protected_presented">%1$s só aparece a preto aqui, provavelmente porque o vídeo está protegido. Este telemóvel não consegue mostrar vídeo protegido nos óculos. Toque para ocultar este aviso.</string>
 </resources>

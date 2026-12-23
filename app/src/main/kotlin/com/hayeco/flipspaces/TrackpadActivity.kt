@@ -552,6 +552,9 @@ open class TrackpadActivity : Activity(), PadHost {
         main.removeCallbacks(ticker)
         main.post(ticker)
         offerShizuku()
+        // Unreleased: Shizuku's note, without which no window opens, is not covered by the USB one.
+        val shell = com.hayeco.flipspaces.platform.ShizukuBridge.status(this) == com.hayeco.flipspaces.core.ShizukuStatus.READY
+        usbOfferFromMs = SystemClock.uptimeMillis() + if (shell) 0L else 16_000L
     }
 
     /**
@@ -590,8 +593,30 @@ open class TrackpadActivity : Activity(), PadHost {
         }
     }
 
+    /** Unreleased: this spell of missing USB access was offered here; the note comes back when the trackpad does. */
+    private var usbOffered = false
+    private var usbOfferFromMs = 0L
+
+    /**
+     * Unreleased (a Flip 6 tester, XBX A01+: Android's USB prompt was missed and head tracking stayed off until a replug):
+     * once Pocket XR has stopped asking on its own, the trackpad offers the prompt at one tap.
+     */
+    private fun offerUsbAccess() {
+        if (!com.hayeco.flipspaces.spatial.HeadTracker.usbAsksSpent.value) {
+            usbOffered = false
+            return
+        }
+        if (usbOffered || SystemClock.uptimeMillis() < usbOfferFromMs) return
+        usbOffered = true
+        Log.i(TAG, "head tracking still has no USB access: the trackpad offers Android's prompt again")
+        screen.showAction(getString(R.string.pad_usb_needed), getString(R.string.head_allow_usb), millis = 20_000L) {
+            com.hayeco.flipspaces.spatial.HeadTracker.askUsbAgain("the trackpad's note")
+        }
+    }
+
     override fun onPause() {
         resumed = false
+        usbOffered = false
         com.hayeco.flipspaces.pointer.PointerSetupNeed.trackpadInFront = false
         // 1.2.3 (issue 59): the Game controller lets go too (touches lifted, the gamepad centred), via releaseGameKeys.
         // 1.2.3 (issue 59): a game key held as the trackpad goes is let go, so the game is not left holding it.
@@ -897,6 +922,7 @@ open class TrackpadActivity : Activity(), PadHost {
 
         private fun tick() {
             val now = SystemClock.uptimeMillis()
+            offerUsbAccess()
             // 0.5.37: the Control Center's requests from the glasses, then this trackpad's state for it to show.
             while (true) {
                 when (val r = SpaceSession.padRequests.poll() ?: break) {
@@ -1228,6 +1254,12 @@ open class TrackpadActivity : Activity(), PadHost {
 
     private fun toast(text: String) = android.widget.Toast.makeText(this, text, android.widget.Toast.LENGTH_LONG).show()
 
+    override fun focusedAi3d(): Pair<String, Boolean>? = if (SpaceSession.active) SpaceSession.focusedAi3d else null
+
+    override fun ai3dChosen(on: Boolean) {
+        if (SpaceSession.active) SpaceSession.send(SpaceCommand.Ai3d(on))
+    }
+
     override fun sideBySideChosen(on: Boolean) {
         if (SpaceSession.active) SpaceSession.send(SpaceCommand.SideBySide(on))
     }
@@ -1557,18 +1589,26 @@ open class TrackpadActivity : Activity(), PadHost {
         }
         val failure = SpaceRouting.openOnGlasses(this, glasses.display, "the trackpad's Open the Space")
         Log.i(TAG, "Open the Space from the trackpad, display ${glasses.display.id}: ${failure ?: "asked"}")
-        failure?.let { if (it.length > LONG_TOAST_CHARS) longMessage(it) else toast(it) }
+        if (failure == null) return
+        // Unreleased (a vivo V2562, 23 Dec 2026): what the Space still needs comes with the button that does it.
+        val banner = com.hayeco.flipspaces.SpacesState.banner.value
+        val fix = banner?.fix?.takeIf { failure == banner.reason }
+        if (fix != null || failure.length > LONG_TOAST_CHARS) longMessage(failure, fix) else toast(failure)
     }
 
     /**
      * Unreleased (a tester on 1.6.92: the mirror-only message was cut off after two lines): Android 12 and later cut a
-     * toast to two lines, so a longer answer is shown in a dialog instead.
+     * toast to two lines, so a longer answer is shown in a dialog instead. With a [fix], its button does it.
      */
-    private fun longMessage(text: String) {
-        android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setMessage(text)
-            .setPositiveButton(android.R.string.ok, null)
-            .show()
+    private fun longMessage(text: String, fix: com.hayeco.flipspaces.core.spatial.FlatFix? = null) {
+        val dialog = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setMessage(text)
+        if (fix == null) {
+            dialog.setPositiveButton(android.R.string.ok, null)
+        } else {
+            dialog.setPositiveButton(fix.buttonLabel) { _, _ -> SpaceRouting.fix(this, fix) }
+            dialog.setNegativeButton(android.R.string.cancel, null)
+        }
+        dialog.show()
     }
 
     /** The wallpaper picker ([WallpaperActivity]); Back comes back here. */
@@ -1820,7 +1860,10 @@ open class TrackpadActivity : Activity(), PadHost {
                 com.hayeco.flipspaces.spatial.GlassesDisplayControl.userSteady(this, !steadyOn(), "the trackpad")
                 screen.refreshCover()
             }
-            CoverButton.KEYBOARD -> if (!down) screen.showText(true)
+            // Unreleased (John Davis): the keyboard in the glasses when that is the one chosen, else the phone's.
+            CoverButton.KEYBOARD -> if (!down) {
+                if (spatialKeyboardOn()) SpaceSession.send(SpaceCommand.ToggleKeyboard) else screen.showText(true)
+            }
             CoverButton.MOVE -> if (down) submit(PadSignal.Window(WindowAction.MOVE))
             CoverButton.RESIZE -> if (down) submit(PadSignal.Window(WindowAction.RESIZE))
             CoverButton.FURTHER, CoverButton.CLOSER -> {
@@ -1999,6 +2042,16 @@ open class TrackpadActivity : Activity(), PadHost {
         Log.i(TAG, "Lock screens: ${if (on) "on" else "off"} (the trackpad)")
         if (on) buzz(PadHaptic.COVER_BUTTON)
         screen.showToast(getString(if (on) R.string.pad_screens_locked else R.string.pad_screens_unlocked))
+    }
+
+    override fun spatialKeyboardOn(): Boolean = com.hayeco.flipspaces.spatial.SpaceStore(this).spatialKeyboard
+
+    override fun spatialKeyboardChosen(on: Boolean) {
+        com.hayeco.flipspaces.spatial.SpaceStore(this).spatialKeyboard = on
+        Log.i(TAG, "keyboard: ${if (on) "in the glasses" else "the phone's"} (the Menu)")
+        buzz(PadHaptic.MODE)
+        // It shows at once, so the switch says what it does.
+        if (SpaceSession.active) SpaceSession.send(SpaceCommand.ShowKeyboard(on))
     }
 
     override fun snapWindowsOn(): Boolean = com.hayeco.flipspaces.spatial.SpaceStore(this).snapWindows

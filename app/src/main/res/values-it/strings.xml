@@ -703,6 +703,16 @@
     <string name="home_screen_size_help" formatted="false">Impostale come la Dimensione display degli occhiali (nel loro menu). Per la vista completa imposta Dimensione display al 100 % sugli occhiali e qui; 130 % è più largo dei loro pannelli e taglia i bordi. La dimensione 3D viene letta dal log degli occhiali ogni volta che Warp degli occhiali è attivo.</string>
     <string name="home_readability">Leggibilità</string>
     <string name="home_readability_help">Testo più grande in ogni finestra (un terzo in più), per occhiali 1080p. Le finestre mantengono la loro dimensione; spento, ogni finestra torna com\'era.</string>
+    <string name="home_ai_3d">3D con IA (sperimentale)</string>
+    <string name="home_ai_3d_help">Dà profondità alle immagini e ai video piatti della finestra che stai usando. Attiva prima il 3D qui sotto e la modalità 3D degli occhiali. Impegna molto il telefono, che può scaldarsi e scaricarsi più in fretta. Non si usa per le finestre già in 3D affiancato né per gli schermi del PC. Per una sola finestra, usa il pulsante AI sopra la finestra o il menu.</string>
+    <string name="pad_ai_3d_in">3D con IA in %1$s (sperimentale)</string>
+    <string name="pad_ai_3d_subtitle">Dà profondità a immagini e video piatti. Il telefono lavora molto e può scaldarsi.</string>
+    <string name="space_ai_3d_on">3D con IA attivo (sperimentale)</string>
+    <string name="space_ai_3d_off">3D con IA disattivato</string>
+    <string name="space_ai_3d_needs_3d">3D con IA: per vedere la profondità gli occhiali devono essere in 3D</string>
+    <string name="home_ai_3d_strength">Profondità del 3D con IA: %1$d di %2$d</string>
+    <string name="home_ai_3d_graphics">Esegui sul chip grafico</string>
+    <string name="home_ai_3d_processor">Esegui sul processore</string>
     <string name="home_stereo">3D: finestre a profondità reale</string>
     <string name="home_stereo_help">On: ogni occhio riceve la sua immagine, così le finestre stanno alla loro distanza. Off: la stessa immagine in entrambi gli occhi, la più stabile. Anche il pulsante 3D / 2D nel launcher lo cambia. Distanza degli occhi per il 3D: %1$.0f mm</string>
     <string name="home_window_glow_percent">Alone finestra: %1$d %%</string>

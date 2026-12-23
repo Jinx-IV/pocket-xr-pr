@@ -40,7 +40,7 @@ class PlayMoveCardTest {
                 m.name == "equals" -> proxy === args?.get(0)
                 m.name == "hashCode" -> System.identityHashCode(proxy)
                 m.name == "toString" -> "test host"
-                m.name == "focusedTextSize" || m.name == "focusedSideBySide" || m.name == "focusedSwipeScroll" || m.name == "focusedShape" -> null
+                m.name == "focusedTextSize" || m.name == "focusedAi3d" || m.name == "focusedSideBySide" || m.name == "focusedSwipeScroll" || m.name == "focusedShape" -> null
                 t == java.lang.Boolean.TYPE -> false
                 t == Integer.TYPE -> 0
                 t == java.lang.Float.TYPE -> 0f

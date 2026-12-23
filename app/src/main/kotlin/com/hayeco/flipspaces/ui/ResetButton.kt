@@ -2,7 +2,6 @@ package com.hayeco.flipspaces.ui
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -11,8 +10,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.hayeco.flipspaces.R
+import com.hayeco.flipspaces.core.Look
 
 /**
  * 0.5.101 (Mike: each settings screen needs "a way to reset to Pocket XR default settings"): a button at the bottom of
@@ -21,10 +22,11 @@ import com.hayeco.flipspaces.R
 @Composable
 fun ResetButton(screen: String, what: String, onReset: () -> Unit) {
     var asking by remember { mutableStateOf(false) }
-    OutlinedButton(onClick = { asking = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_reset_defaults)) }
+    GlassButton(stringResource(R.string.home_reset_defaults), Modifier.fillMaxWidth()) { asking = true }
     if (asking) {
         AlertDialog(
             onDismissRequest = { asking = false },
+            containerColor = Color(Look.GLASS_RAISED),
             title = { Text(stringResource(R.string.home_reset_title, screen)) },
             text = { Text(what) },
             confirmButton = {

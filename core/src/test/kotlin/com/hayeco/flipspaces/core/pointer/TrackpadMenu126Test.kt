@@ -35,6 +35,8 @@ class TrackpadMenu126Test {
         assertEquals(Section.QUICK, quick.first)
         assertEquals(listOf(Item.CONTROL_CENTER, Item.POCKET_MODE, Item.STEADY, Item.GAME_KEYS, Item.RECORD, Item.WALLPAPER, Item.PHONE_HOME, Item.SETTINGS), quick.second)
         assertEquals(listOf(Item.TEXT_SIZE, Item.SIDE_BY_SIDE), TrackpadMenu.sections(session)[1].second)
+        // AI 3D's switch only in a build that can do it.
+        assertEquals(listOf(Item.TEXT_SIZE, Item.AI_3D, Item.SIDE_BY_SIDE), TrackpadMenu.sections(session.copy(ai3dShown = true))[1].second)
     }
 
     @Test
@@ -121,7 +123,7 @@ class TrackpadMenu126Test {
         // Control Center on the glasses has (1.3.4).
         val all = State(
             spaceActive = true, phoneLocked = true, steadyOffered = true, gameKeysOn = true, recording = true,
-            controllerMode = GameControllerMode.TOUCH, textSizeShown = true, shapeShown = true, sideBySideShown = true, sideBySideOn = true,
+            controllerMode = GameControllerMode.TOUCH, textSizeShown = true, shapeShown = true, ai3dShown = true, sideBySideShown = true, sideBySideOn = true,
             swipeScrollShown = true, windowCount = 2, glassesKnown = true, airOffered = true, airOn = true, directionApplies = true, developerShown = true, playBuild = true,
         )
         val open = TrackpadMenu.items(all)

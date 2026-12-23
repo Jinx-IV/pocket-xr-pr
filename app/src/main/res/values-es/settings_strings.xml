@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_space">Tu Space</string>
+    <string name="set_controls">Controles</string>
+    <string name="set_help">Ayuda</string>
+    <string name="set_app">App</string>
+    <string name="set_spatial_detail">Tamaño de pantalla, texto, 3D, brillo de ventana y puntero de mano</string>
+    <string name="set_text_depth">Texto y profundidad</string>
+    <string name="set_window_glow">Brillo de ventana</string>
+    <string name="set_eye_mm">Distancia entre ojos: %1$d mm</string>
+    <string name="set_stereo_help">Cada ojo recibe su propia imagen, así las ventanas quedan a su distancia. Desactivado es lo más estable. El botón 3D / 2D del lanzador también lo cambia.</string>
+    <string name="set_helper_needed">El Space necesita el asistente para abrir tus apps como ventanas.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_kb_typing_into">Ввод в %1$s</string>
+    <string name="space_kb_no_window">Нажмите на окно, чтобы печатать в нём</string>
+    <string name="space_kb_search">Поиск по приложениям</string>
+    <string name="space_kb_phone">Снова клавиатура телефона. Эту можно открыть из Центра управления.</string>
+    <string name="spatial_keyboard_label">Пространственная клавиатура</string>
+    <string name="spatial_keyboard_subtitle">Печатайте в очках курсором или руками, а не на телефоне</string>
+</resources>

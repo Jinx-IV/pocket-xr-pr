@@ -105,6 +105,9 @@ sealed interface SpaceAction {
     /** Unreleased (discussion 303): the window's 3D button, Side by side 3D on or off for its app ([WindowControls.Control.DEPTH]). */
     data class DepthPanel(val panelId: Int) : SpaceAction
 
+    /** The window's AI 3D button, on or off for its app ([WindowControls.Control.AI_3D]). */
+    data class Ai3dPanel(val panelId: Int) : SpaceAction
+
     /** 0.5.17: a three finger swipe ([ThreeFingerRoute]: up Recent apps, down the Control panel, sideways Back). */
     data class ThreeFinger(val direction: SwipeDirection) : SpaceAction
 }
@@ -806,7 +809,7 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
         val pointed = (listOf(main) + hands.values).flatMap { listOfNotNull(it.hover?.panel?.id, grabbedPanelId(it)) }
         bars.update(pointed, layout.panels.map { it.id }, clockMs)
         val zone = main.hover?.zone
-        if (zone != lastHoverZone && (zone == PanelZone.BACK || zone == PanelZone.REFRESH || zone == PanelZone.SWITCH_APP || zone == PanelZone.RESET || zone == PanelZone.CLOSE || zone == PanelZone.WIDE_VIEW || zone == PanelZone.FIT_VIDEO || zone == PanelZone.IMMERSIVE || zone == PanelZone.FULL_SCREEN || zone == PanelZone.DEPTH)) {
+        if (zone != lastHoverZone && (zone == PanelZone.BACK || zone == PanelZone.REFRESH || zone == PanelZone.SWITCH_APP || zone == PanelZone.RESET || zone == PanelZone.CLOSE || zone == PanelZone.WIDE_VIEW || zone == PanelZone.FIT_VIDEO || zone == PanelZone.IMMERSIVE || zone == PanelZone.FULL_SCREEN || zone == PanelZone.DEPTH || zone == PanelZone.AI_3D)) {
             out += SpaceAction.Haptic(PadHaptic.HOVER_BUTTON)
         }
         lastHoverZone = zone
@@ -2186,6 +2189,10 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
             // Unreleased (discussion 303): 3D, right of Back.
             PanelZone.DEPTH -> {
                 out += SpaceAction.DepthPanel(hit.panel.id)
+                Button
+            }
+            PanelZone.AI_3D -> {
+                out += SpaceAction.Ai3dPanel(hit.panel.id)
                 Button
             }
         }

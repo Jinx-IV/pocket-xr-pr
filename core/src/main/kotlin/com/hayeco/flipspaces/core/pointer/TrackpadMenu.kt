@@ -60,6 +60,7 @@ object TrackpadMenu {
         TEXT_SIZE(Section.THIS_WINDOW),
         // 1.3.3: one tap to a common shape ([com.hayeco.flipspaces.core.spatial.WindowShape]).
         SHAPE(Section.THIS_WINDOW),
+        AI_3D(Section.THIS_WINDOW),
         SIDE_BY_SIDE(Section.THIS_WINDOW),
         // Unreleased (discussion 303): half or full side by side, while the window shows Side by side 3D.
         SIDE_BY_SIDE_FORMAT(Section.THIS_WINDOW),
@@ -75,6 +76,9 @@ object TrackpadMenu {
         ADJUST_ALL(Section.SPACE),
         PRESETS(Section.SPACE),
 
+        // Unreleased (John Davis: a toggle for the "traditional or AR keyboard"): the spatial keyboard
+        // ([com.hayeco.flipspaces.core.spatial.SpaceKeyboard]) in place of the phone's.
+        SPATIAL_KEYBOARD(Section.TRACKPAD),
         CURSOR_SPEED(Section.TRACKPAD),
         SCROLL_SPEED(Section.TRACKPAD),
         STRIP_SPEED(Section.TRACKPAD),
@@ -134,6 +138,7 @@ object TrackpadMenu {
         val controllerMode: GameControllerMode = GameControllerMode.OFF,
         val textSizeShown: Boolean = false,
         val shapeShown: Boolean = false,
+        val ai3dShown: Boolean = false,
         val sideBySideShown: Boolean = false,
         val sideBySideOn: Boolean = false,
         val swipeScrollShown: Boolean = false,
@@ -168,6 +173,7 @@ object TrackpadMenu {
         Item.WALLPAPER -> true
         Item.TEXT_SIZE -> s.textSizeShown
         Item.SHAPE -> s.shapeShown
+        Item.AI_3D -> s.ai3dShown
         Item.SIDE_BY_SIDE -> s.sideBySideShown
         Item.SIDE_BY_SIDE_FORMAT, Item.SIDE_BY_SIDE_FLAT -> s.sideBySideShown && s.sideBySideOn
         Item.SWIPE_SCROLL -> s.swipeScrollShown
@@ -177,7 +183,7 @@ object TrackpadMenu {
         Item.SPACE_TRACKING, Item.SNAP_WINDOWS, Item.CURSOR_FOLLOWS_HEAD -> false
         Item.LOCK_SCREENS, Item.PRESETS, Item.HEAD_SCROLL -> true
         Item.ARRANGE, Item.ADJUST_ALL -> s.windowCount > 0
-        Item.CURSOR_SPEED, Item.SCROLL_SPEED, Item.STRIP_SPEED, Item.ONE_FINGER_SCROLL -> true
+        Item.SPATIAL_KEYBOARD, Item.CURSOR_SPEED, Item.SCROLL_SPEED, Item.STRIP_SPEED, Item.ONE_FINGER_SCROLL -> true
         Item.STRIP_SIDE -> !s.cover
         Item.COVER_BUTTONS_SIDE, Item.COVER_STRIP_SIDE -> s.cover
         Item.SIDEWAYS_DIRECTION -> !s.cover && s.directionApplies

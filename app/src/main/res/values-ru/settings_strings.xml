@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_space">Ваш Space</string>
+    <string name="set_controls">Управление</string>
+    <string name="set_help">Справка</string>
+    <string name="set_app">Приложение</string>
+    <string name="set_spatial_detail">Размер экрана, текст, 3D, подсветка окна и указатель руки</string>
+    <string name="set_text_depth">Текст и глубина</string>
+    <string name="set_window_glow">Подсветка окна</string>
+    <string name="set_eye_mm">Расстояние между глазами: %1$d мм</string>
+    <string name="set_stereo_help">Каждый глаз получает своё изображение, поэтому окна видны на своём расстоянии. Без 3D картинка стабильнее всего. Кнопка 3D / 2D в лаунчере тоже это переключает.</string>
+    <string name="set_helper_needed">Чтобы открывать приложения в окнах, Space нужен помощник.</string>
+</resources>

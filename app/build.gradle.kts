@@ -26,9 +26,9 @@ android {
         // 1.6.90: 308 (307 was the 6doftest4 test build).
         // 1.6.91: 314 (309 to 313 were test builds).
         // 1.6.92: 315. 1.6.93: 316. 1.6.94: 319 (317 and 318 were test builds). 1.6.95: 321 (320 was mirrortest3). 1.6.96: 323 (322 was cursortest1). 1.6.97: 324. 1.6.98: 325. 1.6.99: 326.
-        // 1.7.5: 339. 1.7.6: 344 (340-343 were gpuprobe1, fencetest1, nettest2, fencetest2). 1.7.7: 345. 1.7.8: 348 (346-347 were sfrate1, vres1). 1.8.0: 350 (349 was fliptest1).
-        versionCode = 350
-        versionName = "1.8.0"
+        // 1.7.5: 339. 1.7.6: 344 (340-343 were gpuprobe1, fencetest1, nettest2, fencetest2). 1.7.7: 345. 1.7.8: 348 (346-347 were sfrate1, vres1). 1.8.0: 350 (349 was fliptest1). 1.9.0: 355 (351 to 354 were ai3dtest1 to 3 and kbtest1).
+        versionCode = 355
+        versionName = "1.9.0"
         // The Flip 7 is arm64; MediaPipe's native code for other ABIs only adds size.
         ndk { abiFilters += "arm64-v8a" }
         // 1.5.2: Google Play requires every native library to load on 16 KB memory pages. NDK r27 still links with 4 KB
@@ -163,6 +163,8 @@ android {
                 jniLibs.directories.add("src/npu/jniLibs")
                 assets.directories.add("src/npu/assets")
             }
+            // AI 3D (experimental): its depth model, only in builds made with it, Google Play's too (docs/AI-3D.md).
+            assets.directories.add("src/ai3d/assets")
         }
         // 1.2.1: REQUEST_INSTALL_PACKAGES for the add-on's one-tap install, in every release but Google Play's (debug
         // builds declare it in src/debug).
@@ -213,6 +215,8 @@ dependencies {
     // build are not in the public repository; without them hand tracking runs MediaPipe on the GPU or CPU. 1.1.14: GitHub
     // releases fetch them into src/npu (sourceSets below, docs/RELEASE.md).
     implementation("com.google.ai.edge.litert:litert:2.3.2")
+    // AI 3D (experimental): LiteRT's OpenCL and OpenGL runner for its depth model, only in builds that carry the model.
+    if (file("src/ai3d/assets").exists()) implementation("com.google.ai.edge.litert:litert-gpu:2.3.2")
     // 0.5.3: EGL images of the panel ImageReaders' HardwareBuffers (eglCreateImageFromHardwareBuffer).
     implementation(libs.androidx.graphics.core)
     // 0.5.49: the release build's lint (InvalidFragmentVersionForActivityResult): a library brings an old Fragment, under

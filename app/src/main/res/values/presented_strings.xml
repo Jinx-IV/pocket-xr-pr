@@ -5,4 +5,6 @@
     <string name="presented_phone_body">This phone only mirrors its screen to the glasses, so Pocket XR draws the Space there from the phone. Keep Pocket XR open on the phone: the trackpad steers the Space.</string>
     <string name="presented_open_trackpad">Open trackpad</string>
     <string name="presented_close_space">Close the Space</string>
+    <string name="space_full_screen_presented">This phone can\'t open apps full screen on the glasses, so the window fills your view instead. Press Immersive to go back.</string>
+    <string name="space_protected_presented">%1$s shows only black here, probably because its video is protected. This phone can\'t show protected video on the glasses. Tap to hide this.</string>
 </resources>

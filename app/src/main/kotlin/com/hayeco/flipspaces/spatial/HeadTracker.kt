@@ -415,6 +415,7 @@ object HeadTracker {
         networkCallback?.let { cb -> runCatching { appContext?.getSystemService(ConnectivityManager::class.java)?.unregisterNetworkCallback(cb) } }
         networkCallback = null
         thread = null
+        _usbAsksSpent.value = false
         pose = null
         synchronized(predictor) { predictor.reset() }
         lastSampleHostNs = 0L
@@ -985,6 +986,23 @@ object HeadTracker {
      */
     private val usbAsk = com.hayeco.flipspaces.core.hands.HeadUsbAsk()
 
+    private val _usbAsksSpent = MutableStateFlow(false)
+
+    /**
+     * Unreleased (a Flip 6 tester, XBX A01+: head tracking never started, waiting for USB access): Android's prompt was
+     * asked for as often as it is on its own, and access is still missing, so the trackpad offers [askUsbAgain].
+     */
+    val usbAsksSpent: StateFlow<Boolean> = _usbAsksSpent.asStateFlow()
+
+    /** The user's own tap on Allow USB access: Android's prompt comes up at once. Any thread. */
+    fun askUsbAgain(where: String) {
+        synchronized(usbAsk) { usbAsk.askAgain(SystemClock.uptimeMillis()) }
+        synchronized(vitureReconnect) { vitureReconnect.screenOpened() }
+        _usbAsksSpent.value = false
+        Log.i(TAG, "head tracking: USB access asked for again ($where)")
+        kick("Allow USB access")
+    }
+
     // ---- 1.2.10 (Discussion #24, second report): the experimental VITURE reader's USB life ----
 
     /** When the VITURE reader asks for access, opens, keeps reading or lets go. Locked on itself. */
@@ -1095,6 +1113,7 @@ object HeadTracker {
             // 1.4.7: XREAL glasses leaving USB are a real unplug, so the next plug-in asks for 3D again (GlassesDisplayControl).
             if (intent.action == android.hardware.usb.UsbManager.ACTION_USB_DEVICE_DETACHED && com.hayeco.flipspaces.core.hands.GlassesUsb.isXreal(device.vendorId)) {
                 synchronized(usbAsk) { usbAsk.unplugged() }
+                _usbAsksSpent.value = false
                 GlassesDisplayControl.usbUnplugged(device.productName ?: "XREAL glasses")
                 return
             }
@@ -1148,8 +1167,10 @@ object HeadTracker {
                 runCatching { com.hayeco.flipspaces.hands.GlassesUsbAccess.requestPermission(context, device) }
                     .onFailure { Log.w(TAG, "head tracking: the USB prompt for $name failed: ${it.javaClass.simpleName}: ${it.message}") }
             }
+            _usbAsksSpent.value = synchronized(usbAsk) { usbAsk.spent }
             return waitFor(1000L, print, context)
         }
+        _usbAsksSpent.value = false
         val link = try {
             AirImuLink.open(context, device, READ_TIMEOUT_MS)
         } catch (e: Exception) {

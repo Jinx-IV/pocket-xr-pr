@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_space">O seu Space</string>
+    <string name="set_controls">Controles</string>
+    <string name="set_help">Ajuda</string>
+    <string name="set_app">App</string>
+    <string name="set_spatial_detail">Tamanho da tela, texto, 3D, brilho da janela e ponteiro de mão</string>
+    <string name="set_text_depth">Texto e profundidade</string>
+    <string name="set_window_glow">Brilho da janela</string>
+    <string name="set_eye_mm">Distância entre os olhos: %1$d mm</string>
+    <string name="set_stereo_help">Cada olho recebe a sua própria imagem, então as janelas ficam na distância delas. Desligado é o mais estável. O botão 3D / 2D no inicializador também muda isso.</string>
+    <string name="set_helper_needed">O Space precisa do auxiliar para abrir seus apps como janelas.</string>
+</resources>

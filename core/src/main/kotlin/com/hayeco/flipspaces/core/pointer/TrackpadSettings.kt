@@ -30,6 +30,9 @@ enum class PadHaptic(val ms: Long, val what: String, val cooldown: Boolean = tru
 
     /** 0.5.21: the thin scroll strip's tick, every 0.1 of page travel ([StripSpeed]); felt through the cooldown, as the curve's steps. */
     SCROLL_TICK(4, "scroll strip tick", cooldown = false),
+
+    /** Unreleased: a key of the spatial keyboard; each is felt, however quick the typing. */
+    KEYBOARD_KEY(8, "spatial keyboard key", cooldown = false),
 }
 
 /**

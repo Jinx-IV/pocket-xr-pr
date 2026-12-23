@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_kb_typing_into">Escribiendo en %1$s</string>
+    <string name="space_kb_no_window">Haz clic en una ventana para escribir en ella</string>
+    <string name="space_kb_search">Buscando en tus apps</string>
+    <string name="space_kb_phone">Vuelve el teclado del teléfono. Desde el Centro de control se abre este otra vez.</string>
+    <string name="spatial_keyboard_label">Teclado espacial</string>
+    <string name="spatial_keyboard_subtitle">Escribe en las gafas con el cursor o las manos, en lugar de en el teléfono</string>
+</resources>

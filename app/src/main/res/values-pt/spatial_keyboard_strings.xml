@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_kb_typing_into">Digitando em %1$s</string>
+    <string name="space_kb_no_window">Clique em uma janela para digitar nela</string>
+    <string name="space_kb_search">Buscando nos seus apps</string>
+    <string name="space_kb_phone">O teclado do celular voltou. A Central de controle abre este de novo.</string>
+    <string name="spatial_keyboard_label">Teclado espacial</string>
+    <string name="spatial_keyboard_subtitle">Digite nos óculos com o cursor ou as mãos, em vez de no celular</string>
+</resources>

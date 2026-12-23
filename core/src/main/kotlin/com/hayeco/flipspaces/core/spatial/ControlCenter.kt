@@ -40,6 +40,8 @@ data class ControlCenterState(
     val clock: String = "",
     val date: String = "",
     val batteryPct: Int? = null,
+    /** Unreleased: the spatial keyboard is open, so its button closes it. */
+    val keyboard: Boolean = false,
 )
 
 sealed interface ControlItem {
@@ -49,6 +51,9 @@ sealed interface ControlItem {
 
     /** 0.5.99: record what the glasses show (the left eye) to a video, or stop. */
     data object Record : ControlItem
+
+    /** Unreleased (John Davis): the spatial keyboard ([SpaceKeyboard]), opened or closed. */
+    data object Keyboard : ControlItem
     data object Close : ControlItem
     data object SpatialMouse : ControlItem
     data object Hands : ControlItem
@@ -107,6 +112,9 @@ sealed interface ControlCenterAction {
 
     /** 0.5.99: start or stop recording the Space. */
     data object ToggleRecord : ControlCenterAction
+
+    /** Unreleased: the spatial keyboard opened, or closed. */
+    data object ToggleKeyboard : ControlCenterAction
     data class Speed(val delta: Int) : ControlCenterAction
     data class OpenPreset(val index: Int) : ControlCenterAction
     data object SavePreset : ControlCenterAction
@@ -227,7 +235,8 @@ object ControlCenterLayout {
         val zones = mutableListOf<ControlZone>()
         val headings = mutableListOf<ControlHeading>()
         val inner = WIDTH_PX - 2 * PAD
-        // The header: the clock and the title (the painter sets the title after the clock), then Record, Recenter and Close.
+        // The header: the clock and the title (the painter sets the title after the clock), then the keyboard, Record,
+        // Recenter and Close.
         var y = PAD
         headings += ControlHeading(UiText.get("spatial_control_center", "Control Center"), PAD, y + 36f, title = true)
         val by = y + (HEADER_H - TITLE_H) / 2f
@@ -237,6 +246,8 @@ object ControlCenterLayout {
         zones += ControlZone(ControlItem.Recentre, bx - RECENTRE_W, by, bx, by + TITLE_H)
         bx -= RECENTRE_W + GAP
         zones += ControlZone(ControlItem.Record, bx - RECORD_W, by, bx, by + TITLE_H)
+        bx -= RECORD_W + GAP
+        zones += ControlZone(ControlItem.Keyboard, bx - TITLE_H, by, bx, by + TITLE_H)
         y += HEADER_H + SECTION_GAP
         // 1.1.15: a newer Pocket XR, one line under the title; it is installed from the phone.
         s.update?.let { v ->
@@ -395,6 +406,10 @@ class ControlCenter {
             ControlItem.Record -> {
                 close()
                 ControlCenterAction.ToggleRecord
+            }
+            ControlItem.Keyboard -> {
+                close()
+                ControlCenterAction.ToggleKeyboard
             }
             ControlItem.Close -> {
                 close()
