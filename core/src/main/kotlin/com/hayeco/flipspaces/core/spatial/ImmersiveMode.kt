@@ -171,6 +171,12 @@ class ImmersiveMode {
         return l
     }
 
+    /**
+     * Whether window [id] is the movie screen, from the press that starts Immersive to the one that ends it. It has no
+     * glow or lit frame round it then; on the way back it is an ordinary window again.
+     */
+    fun isScreen(id: Int): Boolean = id == heroId && (phase == Phase.ENTERING || phase == Phase.ON)
+
     /** A window that takes no presses now: the others while entering, on, and until they have mostly faded back in. */
     fun hidden(id: Int, nowMs: Long): Boolean = active && id != heroId && alpha(id, nowMs) < 0.5f
 

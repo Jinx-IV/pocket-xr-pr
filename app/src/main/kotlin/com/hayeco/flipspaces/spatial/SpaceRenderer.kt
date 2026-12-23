@@ -5670,12 +5670,16 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
     }
 
     private fun drawFocusHalo(p: PanelGl, panel: SpacePanel, viewProj: Mat4, windowAlpha: Float, hovered: Boolean, firstEye: Boolean, onFrame: Boolean = false) {
-        val focused = panel.id == focusedPanelId && layout.panels.size > 1
+        // Unreleased (Mike: "when in immersive mode, there shouldnt be a glowing color around the immersive window"): the
+        // movie screen is never lit. The glow, the brighter rim and the grab band's frame fade out as Immersive starts and
+        // come back as it ends.
+        val movie = immersive.isScreen(panel.id)
+        val focused = panel.id == focusedPanelId && layout.panels.size > 1 && !movie
         val focus = if (firstEye) p.focusLook.at(focused, frameClockMs) else p.focusLook.value
-        if (firstEye) p.hoverLook.at(hovered, frameClockMs)
+        if (firstEye) p.hoverLook.at(hovered && !movie, frameClockMs)
         // 0.5.75 (Mike: drag windows from their outsides, as in Android XR): on the grab band, or while dragged from it, the
         // glow brightens and the rim turns the accent ([bodyRounding]): the window's frame lights to say it can be taken.
-        val frame = if (firstEye) p.frameLook.at(onFrame, frameClockMs) else p.frameLook.value
+        val frame = if (firstEye) p.frameLook.at(onFrame && !movie, frameClockMs) else p.frameLook.value
         if (focus < 0.01f && frame < 0.01f) return
         // 1.2.2: Settings' Window glow scales its opacity; off draws nothing (the rim still lights on the grab band).
         if (!com.hayeco.flipspaces.core.spatial.WindowGlow.shown(windowGlowPercent)) return
