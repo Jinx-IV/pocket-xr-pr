@@ -89,4 +89,7 @@
     <string name="whats_new_folded_flip_title">I Flip chiusi restano nello Space</string>
     <string name="whats_new_folded_flip_body">Su un telefono chiuso che duplica soltanto, aprire un\'app non riporta più gli occhiali alla duplicazione. Se il tracciamento della testa ha bisogno dell\'accesso USB, ora c\'è un pulsante apposito.</string>
     <string name="whats_new_folded_flip_tried">Segnalato da un tester con un Galaxy Z Flip 6. Non ancora provato su quel telefono.</string>
+    <string name="whats_new_send_logs_email_title">Invia log apre di nuovo la tua app email</string>
+    <string name="whats_new_send_logs_email_body">I log sono allegati e l\'indirizzo di Mike è già compilato. Se hai più app email, ti chiede quale usare.</string>
+    <string name="whats_new_send_logs_email_tried">Trovato da Mike su un Galaxy Z Flip 7</string>
 </resources>

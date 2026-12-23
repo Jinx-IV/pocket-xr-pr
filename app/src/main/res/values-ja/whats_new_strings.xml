@@ -89,4 +89,7 @@
     <string name="whats_new_folded_flip_title">閉じた Flip でも Space のまま</string>
     <string name="whats_new_folded_flip_body">ミラーリングのみのスマホを閉じた状態でアプリを開いても、グラスがミラーリングに戻らなくなりました。ヘッドトラッキングに USB アクセスが必要なときは、専用のボタンが出ます。</string>
     <string name="whats_new_folded_flip_tried">Galaxy Z Flip 6 のテスターからの報告。その機種ではまだ試していません。</string>
+    <string name="whats_new_send_logs_email_title">ログの送信でメールアプリが再び開きます</string>
+    <string name="whats_new_send_logs_email_body">ログが添付され、Mike の宛先も入力済みです。メールアプリが複数ある場合は、どれを使うか確認します。</string>
+    <string name="whats_new_send_logs_email_tried">Mike が Galaxy Z Flip 7 で見つけました</string>
 </resources>
