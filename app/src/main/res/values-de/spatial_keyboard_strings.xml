@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_kb_typing_into">Eingabe in %1$s</string>
+    <string name="space_kb_no_window">Klicke auf ein Fenster, um darin zu schreiben</string>
+    <string name="space_kb_search">Apps durchsuchen</string>
+    <string name="space_kb_phone">Die Handytastatur ist zurück. Im Kontrollzentrum öffnest du diese wieder.</string>
+    <string name="spatial_keyboard_label">Räumliche Tastatur</string>
+    <string name="spatial_keyboard_subtitle">In der Brille mit dem Cursor oder den Händen tippen statt am Handy</string>
+</resources>

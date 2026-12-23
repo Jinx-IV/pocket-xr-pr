@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_kb_typing_into">Scrivi in %1$s</string>
+    <string name="space_kb_no_window">Fai clic su una finestra per scriverci</string>
+    <string name="space_kb_search">Cerca tra le app</string>
+    <string name="space_kb_phone">È tornata la tastiera del telefono. Dal Centro di controllo riapri questa.</string>
+    <string name="spatial_keyboard_label">Tastiera spaziale</string>
+    <string name="spatial_keyboard_subtitle">Scrivi negli occhiali con il cursore o le mani, invece che sul telefono</string>
+</resources>

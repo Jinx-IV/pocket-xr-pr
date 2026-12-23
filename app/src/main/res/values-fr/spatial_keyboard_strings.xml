@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_kb_typing_into">Saisie dans %1$s</string>
+    <string name="space_kb_no_window">Cliquez sur une fenêtre pour y écrire</string>
+    <string name="space_kb_search">Recherche dans vos applis</string>
+    <string name="space_kb_phone">Le clavier du téléphone est de retour. Le Centre de contrôle rouvre celui-ci.</string>
+    <string name="spatial_keyboard_label">Clavier spatial</string>
+    <string name="spatial_keyboard_subtitle">Écrivez dans les lunettes avec le curseur ou vos mains, plutôt que sur le téléphone</string>
+</resources>

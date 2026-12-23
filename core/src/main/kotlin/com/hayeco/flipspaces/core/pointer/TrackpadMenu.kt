@@ -75,6 +75,9 @@ object TrackpadMenu {
         ADJUST_ALL(Section.SPACE),
         PRESETS(Section.SPACE),
 
+        // Unreleased (John Davis: a toggle for the "traditional or AR keyboard"): the spatial keyboard
+        // ([com.hayeco.flipspaces.core.spatial.SpaceKeyboard]) in place of the phone's.
+        SPATIAL_KEYBOARD(Section.TRACKPAD),
         CURSOR_SPEED(Section.TRACKPAD),
         SCROLL_SPEED(Section.TRACKPAD),
         STRIP_SPEED(Section.TRACKPAD),
@@ -177,7 +180,7 @@ object TrackpadMenu {
         Item.SPACE_TRACKING, Item.SNAP_WINDOWS, Item.CURSOR_FOLLOWS_HEAD -> false
         Item.LOCK_SCREENS, Item.PRESETS, Item.HEAD_SCROLL -> true
         Item.ARRANGE, Item.ADJUST_ALL -> s.windowCount > 0
-        Item.CURSOR_SPEED, Item.SCROLL_SPEED, Item.STRIP_SPEED, Item.ONE_FINGER_SCROLL -> true
+        Item.SPATIAL_KEYBOARD, Item.CURSOR_SPEED, Item.SCROLL_SPEED, Item.STRIP_SPEED, Item.ONE_FINGER_SCROLL -> true
         Item.STRIP_SIDE -> !s.cover
         Item.COVER_BUTTONS_SIDE, Item.COVER_STRIP_SIDE -> s.cover
         Item.SIDEWAYS_DIRECTION -> !s.cover && s.directionApplies

@@ -131,6 +131,9 @@ enum class SpaceLayer {
     CONTROL_PANEL,
     LAUNCHER,
     HOME,
+
+    /** Unreleased: the spatial keyboard ([SpaceKeyboard]), over the window or the launcher it types into. */
+    KEYBOARD,
     DELAY_CHECK,
     LEVEL_CHECK,
     EDGE_HINT,

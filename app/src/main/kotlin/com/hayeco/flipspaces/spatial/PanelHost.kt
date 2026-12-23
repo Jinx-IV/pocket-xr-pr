@@ -606,6 +606,15 @@ object PanelHost {
         if (m.delayMs > 0) main.postDelayed(send, m.delayMs) else send.run()
     }
 
+    /** Unreleased: whether a text field on [displayId] brings up the phone's keyboard ([IPanelHost.phoneKeyboard]). */
+    fun phoneKeyboard(displayId: Int, on: Boolean) {
+        calls.execute {
+            val h = host ?: return@execute
+            val err = runCatching { h.phoneKeyboard(displayId, on) }.getOrElse { "${it.javaClass.simpleName}: ${it.message}" }
+            if (err != null) Log.w(PANEL_TAG, "display $displayId: $err")
+        }
+    }
+
     /** A key event for the app on [displayId] (0.4.1): a keyboard's keys, or Back. */
     fun key(displayId: Int, action: Int, keyCode: Int, metaState: Int, repeat: Int, downTime: Long, problem: (String) -> Unit) {
         calls.execute {

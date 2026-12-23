@@ -50,6 +50,10 @@ sealed interface SpaceCommand {
      */
     data object TrackpadTouched : SpaceCommand
     data class Remove(val panelId: Int) : SpaceCommand
+
+    /** Unreleased: the spatial keyboard opened or closed: the trackpad's Keyboard button, and the Menu's switch. */
+    data object ToggleKeyboard : SpaceCommand
+    data class ShowKeyboard(val open: Boolean) : SpaceCommand
     data object Recentre : SpaceCommand
     data object ClearLayout : SpaceCommand
     /** Field of view, background or pointer settings changed in SpaceStore. */

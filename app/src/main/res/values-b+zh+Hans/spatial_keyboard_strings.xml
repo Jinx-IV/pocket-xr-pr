@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_kb_typing_into">正在输入到 %1$s</string>
+    <string name="space_kb_no_window">点击一个窗口即可在其中输入</string>
+    <string name="space_kb_search">正在搜索应用</string>
+    <string name="space_kb_phone">已换回手机键盘。可从控制中心再次打开此键盘。</string>
+    <string name="spatial_keyboard_label">空间键盘</string>
+    <string name="spatial_keyboard_subtitle">在眼镜中用光标或双手打字，无需使用手机</string>
+</resources>

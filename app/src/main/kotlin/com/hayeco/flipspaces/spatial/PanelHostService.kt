@@ -625,6 +625,15 @@ class PanelHostService : IPanelHost.Stub() {
         null
     }
 
+    override fun phoneKeyboard(displayId: Int, on: Boolean): String? = guardText {
+        // Android 11 has no such policy: the phone's keyboard still comes up there.
+        if (Build.VERSION.SDK_INT < 31) return@guardText null
+        runCatching {
+            method(windowManager, "setDisplayImePolicy") { it.parameterTypes.size == 2 }
+                .invoke(windowManager, displayId, if (on) PanelDisplays.IME_POLICY_FALLBACK_DISPLAY else PanelDisplays.IME_POLICY_HIDE)
+        }.fold(onSuccess = { null }, onFailure = { "keyboard policy for display $displayId: ${describe(it)}" })
+    }
+
     override fun releaseDisplay(displayId: Int) {
         sizeResults.remove(displayId)
         val token = tokens.remove(displayId) ?: return
