@@ -450,8 +450,7 @@
         <activity
             android:name=".pcscreen.WakeRelayActivity"
             android:exported="false"
-            android:label="@string/wake_relay_title"
-            android:theme="@android:style/Theme.Black.NoTitleBar" />
+            android:label="@string/wake_relay_title" />
         <receiver
             android:name=".pcscreen.WakeRelayBoot"
             android:exported="false">

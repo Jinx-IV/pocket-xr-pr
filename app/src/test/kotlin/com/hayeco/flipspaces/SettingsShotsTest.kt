@@ -156,6 +156,15 @@ class SettingsShotsTest {
     fun pcScreens() = save("pc-screens", Robolectric.buildActivity(XrHomeActivity::class.java).setup().get(), 2200)
 
     @Test
+    fun theWakeRelay() {
+        val screen = Robolectric.buildActivity(com.hayeco.flipspaces.pcscreen.WakeRelayActivity::class.java).setup()
+        save("wake-relay", screen.get(), 915)
+        com.hayeco.flipspaces.pcscreen.WakeRelayService.set(app, true)
+        screen.pause().resume()
+        save("wake-relay-on", screen.get(), 915)
+    }
+
+    @Test
     @Config(qualifiers = "+de")
     fun inGerman() {
         shot("settings-de", 2600) { Settings(glasses) }
