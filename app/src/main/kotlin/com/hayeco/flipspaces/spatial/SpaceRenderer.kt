@@ -5335,7 +5335,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         ai3d = store.ai3d && Ai3dModel.present(context)
         ai3dStrength = com.hayeco.flipspaces.core.spatial.Ai3d.strength(store.ai3dStrength)
         ai3dGraphics = !store.ai3dProcessor
-        if (ai3d) com.hayeco.flipspaces.Log.i("PocketXR/Ai3d", "depth step ${store.ai3dStrength + 1}, ${if (ai3dGraphics) "graphics chip" else "processor"} asked for")
+        if (ai3d) Ai3dLog.i(context, "depth step ${store.ai3dStrength + 1}, ${if (ai3dGraphics) "graphics chip" else "processor"} asked for")
     }
 
     /**
@@ -5344,9 +5344,18 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
      */
     private fun prepareDepth(nowMs: Long) {
         if (!ai3d || ai3dRefused) return windowDepth.stop()
-        val p = if (eyes.size == 2 && !ultrawide) focusedPanelId?.let { panels[it] } else null
+        val p = focusedPanelId?.let { panels[it] }
+        val flat = when {
+            eyes.size != 2 -> "the Space is not in side by side 3D"
+            ultrawide -> "the Space is ultrawide"
+            p == null -> "no window is in use"
+            p.streamLive -> "a PC screen is in use"
+            sideBySide.isOn(p.panel.packageName) -> "the window in use is already in side by side 3D"
+            !p.hasFrame || p.drawn.copies == 0 || p.src.released -> "the window in use has no picture yet"
+            else -> null
+        }
         // The model stays loaded for a window that will be back: another in front, or the Space in 2D for a moment.
-        if (p == null || !p.hasFrame || p.streamLive || p.drawn.copies == 0 || p.src.released || sideBySide.isOn(p.panel.packageName)) return
+        if (p == null || flat != null) return windowDepth.idle(flat.orEmpty(), nowMs)
         val t = p.drawn.texture
         windowDepth.update(p.panel.id, t.id, t.width, t.height, p.freshThisFrame, ai3dGraphics, thermalStatus, late.budget.missShare, nowMs)
     }

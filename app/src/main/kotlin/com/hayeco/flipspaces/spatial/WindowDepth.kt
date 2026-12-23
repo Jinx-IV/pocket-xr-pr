@@ -6,7 +6,6 @@ import android.os.Build
 import android.os.PerformanceHintManager
 import android.os.Process
 import android.os.SystemClock
-import com.hayeco.flipspaces.Log
 import com.hayeco.flipspaces.core.spatial.Ai3d
 import com.hayeco.flipspaces.core.spatial.DepthMotion
 import com.hayeco.flipspaces.core.spatial.DepthRefine
@@ -71,12 +70,22 @@ internal class WindowDepth(private val context: Context) {
     private var loggedMs = 0L
     private var motionUs = 0L
     private var held = ""
+    private var pictures = 0
+    private var frames = 0
+    private var size = ""
+    private var flatWhy = ""
+    private var flatSinceMs = 0L
+    private var flatLogged = false
 
     /**
      * Once a frame, after the windows' pictures are copied: takes in what is ready and asks for what is due. [texture] is
      * window [panelId]'s picture, [fresh] whether it is a new one this frame.
      */
     fun update(panelId: Int, texture: Int, texW: Int, texH: Int, fresh: Boolean, graphics: Boolean, thermal: Int, missShare: Double, nowMs: Long) {
+        flatWhy = ""
+        frames++
+        if (fresh) pictures++
+        size = "${texW}x$texH"
         val worker = thread?.takeIf { it.graphics == graphics } ?: run {
             thread?.stopped = true
             thread?.interrupt()
@@ -162,6 +171,20 @@ internal class WindowDepth(private val context: Context) {
         askedAtMs = 0L
     }
 
+    /** AI 3D is on but has no window to work on for now, [why]: logged once it has lasted 2 s, so moving about does not fill the log. */
+    fun idle(why: String, nowMs: Long) {
+        if (why != flatWhy) {
+            flatWhy = why
+            flatSinceMs = nowMs
+            flatLogged = false
+        }
+        if (flatLogged || nowMs - flatSinceMs < 2_000L) return
+        flatLogged = true
+        // The next 5 s line counts from when there is a window again.
+        loggedMs = 0L
+        Ai3dLog.i(context, "on, but no window has depth: $why")
+    }
+
     /** The map to draw window [panelId] with, null while there is none for it. */
     fun shown(panelId: Int): Shown? = if (panelId == panel) shown else null
 
@@ -176,7 +199,7 @@ internal class WindowDepth(private val context: Context) {
         latest = null
         panel = -1
         shown = null
-        Log.i(TAG, "off: the model is let go")
+        Ai3dLog.i(context, "off: the model is let go")
     }
 
     /** A new GL context: the old one's names are gone. */
@@ -233,14 +256,18 @@ internal class WindowDepth(private val context: Context) {
         val why = if (period != null) "" else if (thermal >= ThermalGuard.SEVERE) "heat" else "a still picture"
         if (why != held) {
             held = why
-            Log.i(TAG, if (why.isEmpty()) "making maps again" else "no new maps: $why")
+            Ai3dLog.i(context, if (why.isEmpty()) "making maps again" else "no new maps: $why")
         }
         if (nowMs - loggedMs < 5_000L) return
         val seconds = (nowMs - loggedMs) / 1000.0
         val first = loggedMs == 0L
         loggedMs = nowMs
         val line = worker.takeLine(seconds)
-        if (!first) Log.i(TAG, "%s; motion %d us, shift %.1f px; asked every %s ms; the Space misses %.1f %% of its frames, thermal %s".format(Locale.ROOT, line, motionUs, motion.meanShift, period ?: "-", missShare * 100, ThermalGuard.label(thermal)))
+        // Whether a video that looks slow is slow itself: the window's new pictures a second beside the Space's frames.
+        val rate = "window %s, %.1f new pictures a second, the Space %.1f frames a second".format(Locale.ROOT, size, pictures / seconds, frames / seconds)
+        pictures = 0
+        frames = 0
+        if (!first) Ai3dLog.i(context, "%s; %s; motion %d us, shift %.1f px; asked every %s ms; the Space misses %.1f %% of its frames, thermal %s".format(Locale.ROOT, line, rate, motionUs, motion.meanShift, period ?: "-", missShare * 100, ThermalGuard.label(thermal)))
     }
 
     private fun newTexture(): Int {
@@ -400,9 +427,13 @@ internal class WindowDepth(private val context: Context) {
             worstMs = maxOf(worstMs, model)
         }
 
-        private fun open(onGraphics: Boolean): Ai3dModel = Ai3dModel.open(context, onGraphics).also {
-            synchronized(this) { engine = it.engine }
-            Log.i(TAG, "the model runs on the ${it.engine}, loaded in ${it.loadMs} ms")
+        private fun open(onGraphics: Boolean): Ai3dModel {
+            // Before it starts: if a driver takes the app down, this is the last line.
+            Ai3dLog.i(context, "loading the model on the ${if (onGraphics) "graphics chip" else "processor"}")
+            val m = Ai3dModel.open(context, onGraphics)
+            synchronized(this) { engine = m.engine }
+            Ai3dLog.i(context, "the model runs on the ${m.engine}, loaded in ${m.loadMs} ms")
+            return m
         }
 
         /**
@@ -414,7 +445,7 @@ internal class WindowDepth(private val context: Context) {
             val session = runCatching {
                 context.getSystemService(PerformanceHintManager::class.java)?.createHintSession(intArrayOf(Process.myTid()), REFINE_NS)
             }.getOrNull()
-            Log.i(TAG, if (session != null) "speed hints on for the map's tidying" else "no speed hints on this phone")
+            Ai3dLog.i(context, if (session != null) "speed hints on for the map's tidying" else "no speed hints on this phone")
             return session
         }
 
@@ -426,7 +457,7 @@ internal class WindowDepth(private val context: Context) {
                     open(graphics)
                 } catch (t: Throwable) {
                     if (!graphics) throw t
-                    Log.w(TAG, "the graphics chip did not take the model (${t.javaClass.simpleName}: ${t.message}); the processor runs it")
+                    Ai3dLog.w(context, "the graphics chip did not take the model (${t.javaClass.simpleName}: ${t.message}); the processor runs it")
                     open(false)
                 }
                 var onGraphics = graphics && model.engine == "graphics chip"
@@ -447,7 +478,7 @@ internal class WindowDepth(private val context: Context) {
                             model!!.run(rgb)
                         } catch (t: Throwable) {
                             if (!onGraphics) throw t
-                            Log.w(TAG, "the graphics chip stopped running the model (${t.message}); the processor runs it")
+                            Ai3dLog.w(context, "the graphics chip stopped running the model (${t.message}); the processor runs it")
                             model?.close()
                             model = null
                             onGraphics = false
@@ -486,7 +517,7 @@ internal class WindowDepth(private val context: Context) {
             } catch (t: Throwable) {
                 failed = true
                 synchronized(this) { engine = "stopped: ${t.message}" }
-                Log.w(TAG, "AI 3D cannot run on this phone: ${t.javaClass.simpleName}: ${t.message}")
+                Ai3dLog.w(context, "AI 3D cannot run on this phone: ${t.javaClass.simpleName}: ${t.message}")
             } finally {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) runCatching { hints?.close() }
                 model?.close()
@@ -495,7 +526,6 @@ internal class WindowDepth(private val context: Context) {
     }
 
     companion object {
-        private const val TAG = "PocketXR/Ai3d"
         private const val REFINE_NS = 10_000_000L
         private const val W = Ai3d.MODEL_W * 2
         private const val H = Ai3d.MODEL_H * 2

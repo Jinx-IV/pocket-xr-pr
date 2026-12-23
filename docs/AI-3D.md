@@ -51,6 +51,12 @@ build then also takes LiteRT's GPU runner. The file tried here is the fork's, SH
 Before a release carries the model, make our own copy from the official Depth-Anything-V2-Small weights, or compare the
 fork's with them. That has not been done.
 
+## Logs from users
+
+Send logs to Mike carries AI 3D's own log as `ai-3d.txt` (`Ai3dLog`) once AI 3D has run: the settings, the phone's chip,
+which engine ran the model, why a window stayed flat, and every 5 s its speed, the window's new pictures a second, frames missed and heat. About six
+hours of use at most. No pictures, and not which app was shown.
+
 ## What to check on a phone
 
 The `PocketXR/Ai3d` log line, every 5 s, says which chip runs the model, maps a second, the model's time and the share of
