@@ -69,7 +69,7 @@
     <string name="whats_new_new_look_body">A Central de controle ilumina o que está ativado, o inicializador tem ícones maiores e o trackpad brilha perto dos seus dedos. O menu do trackpad tem interruptores de verdade e imagens para cada disposição de janelas.</string>
     <string name="whats_new_new_look_tried">Testado em um XREAL Aura com um Galaxy Z Flip 7</string>
     <string name="whats_new_spatial_keyboard_title">Um teclado nos seus óculos</string>
-    <string name="whats_new_spatial_keyboard_body">Digite com o cursor, o mouse espacial ou as mãos em vez de no celular. Arraste o canto para mudar o tamanho. Ative na Central de controle ou no menu.</string>
+    <string name="whats_new_spatial_keyboard_body">Digite com o cursor, o mouse espacial ou as mãos em vez de no celular. Arraste o canto para mudar o tamanho. Ative na Central de controle ou no menu e ele volta sempre que você tocar em um campo de texto.</string>
     <string name="whats_new_spatial_keyboard_tried">Sugerido por John Davis. Ainda não testado em óculos.</string>
     <string name="whats_new_ai_3d_title">3D com IA para imagens e vídeos planos (experimental)</string>
     <string name="whats_new_ai_3d_body">Dá profundidade a uma janela por vez. Pressione o botão de IA acima da janela, com os óculos em 3D. O celular trabalha muito e pode esquentar.</string>

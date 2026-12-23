@@ -835,6 +835,11 @@ class SpaceStore(context: Context) {
         get() = prefs.getFloat(KEY_SPATIAL_KEYBOARD_WIDTH, com.hayeco.flipspaces.core.spatial.SpaceKeyboard.DEFAULT_WIDTH_DEG)
         set(value) = prefs.edit().putFloat(KEY_SPATIAL_KEYBOARD_WIDTH, value).apply()
 
+    /** How near it is kept, as a share of the distance it takes by itself. */
+    var spatialKeyboardNearness: Float
+        get() = prefs.getFloat(KEY_SPATIAL_KEYBOARD_NEARNESS, 1f)
+        set(value) = prefs.edit().putFloat(KEY_SPATIAL_KEYBOARD_NEARNESS, value).apply()
+
     /** Where its letters are: chosen with its globe key, else as the phone's language has them. */
     var spatialKeyboardArrangement: com.hayeco.flipspaces.core.spatial.KeyArrangement
         get() = com.hayeco.flipspaces.core.spatial.KeyArrangement.of(prefs.getString(KEY_SPATIAL_KEYBOARD_ARRANGEMENT, null))
@@ -1025,6 +1030,7 @@ class SpaceStore(context: Context) {
         private const val KEY_GLASSES_SET_FRAME_CLOCK = "glasses_set_frame_clock_0554"
         private const val KEY_SPATIAL_KEYBOARD = "spatial_keyboard"
         private const val KEY_SPATIAL_KEYBOARD_WIDTH = "spatial_keyboard_width"
+        private const val KEY_SPATIAL_KEYBOARD_NEARNESS = "spatial_keyboard_nearness"
         private const val KEY_SPATIAL_KEYBOARD_ARRANGEMENT = "spatial_keyboard_arrangement"
         private const val KEY_SNAP_WINDOWS = "snap_windows_0537"
         private const val KEY_HEAD_SCROLL = "head_scroll_146"

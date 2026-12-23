@@ -5,9 +5,14 @@ Each release lists what changed for people using Pocket XR. Versions follow [sem
 ## 1.9.0: A keyboard in the glasses, AI 3D and new Settings screens
 
 - **A keyboard in your glasses.** A full keyboard that sits under the window you are typing into. Press its keys with the
-  cursor, the Spatial Mouse or a pinch, hold a letter for accents, and drag its corner to resize it. It is off until you
-  turn it on with the keyboard button in the Control Center or in the Menu, and the phone's keyboard stays away while it
-  is open. It types Latin letters only for now. Suggested by John Davis. Not tried on glasses yet.
+  cursor, the Spatial Mouse or a pinch, hold a letter for accents, and drag its corner to resize it. Click the bar at its
+  top once to pick it up, as with a window, and tap to put it down. While you hold it, slide two fingers or use the scroll
+  strip to move it closer or further away, or press the two buttons beside the bar at any time. It remembers how far away
+  you like it. It is off until you turn it on with the keyboard button in the Control Center or in the Menu. While that
+  button is on, you can close the keyboard and it comes back when you tap a text field, and the phone's keyboard stays
+  away. It types Latin letters only for now. Suggested by John Davis. A first version was tried on an XREAL Aura with a
+  Galaxy Z Flip 7. Picking it up with a click, moving it closer and further, and its coming back are newer and not tried
+  on glasses yet.
 - **AI 3D (experimental).** Gives flat pictures and videos depth, one window at a time. Press the AI button above a
   window or turn it on in the Menu, with the glasses in 3D. It is off to start with and remembered for each app. It works
   the phone hard, so the phone can get warm. It doesn't work on the XREAL Aura's puck. Built on MUYYUM's work in their

@@ -2,7 +2,9 @@ package com.hayeco.flipspaces.core.spatial
 
 import com.hayeco.flipspaces.core.UiText
 import kotlin.math.abs
+import kotlin.math.atan
 import kotlin.math.exp
+import kotlin.math.tan
 
 /*
  * Unreleased (John Davis, 23 Dec 2026: "a virtual keyboard ( possibly resizable ) that would accept hand gestures and or
@@ -72,6 +74,10 @@ sealed interface KeyboardItem {
     data object Phone : KeyboardItem
     data object Close : KeyboardItem
 
+    /** Beside the header's bar: a press brings it nearer or takes it further away, on and on while held. */
+    data object Closer : KeyboardItem
+    data object Further : KeyboardItem
+
     /** The rest of the header: held and moved, it carries the keyboard. */
     data object Move : KeyboardItem
 
@@ -120,6 +126,9 @@ class KeyboardLayout private constructor(val arrangement: KeyArrangement) {
             val r = WIDTH_PX - PAD - i * (BUTTON + BUTTON_GAP)
             add(KeyboardZone(item, r - BUTTON, top, r, top + BUTTON))
         }
+        val beside = BAR_W / 2f + BAR_GAP
+        add(KeyboardZone(KeyboardItem.Closer, WIDTH_PX / 2f - beside - BUTTON, top, WIDTH_PX / 2f - beside, top + BUTTON))
+        add(KeyboardZone(KeyboardItem.Further, WIDTH_PX / 2f + beside, top, WIDTH_PX / 2f + beside + BUTTON, top + BUTTON))
         add(KeyboardZone(KeyboardItem.Move, 0f, 0f, WIDTH_PX, HEADER_H))
     }
 
@@ -164,6 +173,10 @@ class KeyboardLayout private constructor(val arrangement: KeyArrangement) {
         const val CARD_RADIUS = 52f
         const val BUTTON = 68f
         const val BUTTON_GAP = 12f
+
+        /** The bar in the header's middle that carries it, and the room between it and the buttons at its ends. */
+        const val BAR_W = 190f
+        const val BAR_GAP = 24f
 
         /** The resize handle's reach along the card's edges, and outside them. */
         const val RESIZE_REACH = 110f
@@ -230,6 +243,9 @@ sealed interface KeyboardAction {
     data class Pinned(val on: Boolean) : KeyboardAction
     data class Arranged(val arrangement: KeyArrangement) : KeyboardAction
     data class Resized(val widthDeg: Float) : KeyboardAction
+
+    /** Brought nearer or taken further away, now [distanceM] away: [nearness] of where it floats by itself. */
+    data class Distanced(val nearness: Float, val distanceM: Float) : KeyboardAction
 }
 
 /** Where the keyboard floats. */
@@ -248,6 +264,12 @@ object KeyboardDock {
     const val NEAREST_M = 0.45f
     const val FARTHEST_M = 2.5f
 
+    /** How near and how far it can be put by hand, and how far that is from where it floats by itself. */
+    const val HAND_NEAREST_M = 0.3f
+    const val HAND_FARTHEST_M = 6f
+    const val MIN_NEARNESS = 0.2f
+    const val MAX_NEARNESS = 6f
+
     /** With no window: this far below where the wearer looks, and this far away. */
     const val BELOW_GAZE_DEG = 10f
     const val ALONE_M = 1.25f
@@ -257,21 +279,26 @@ object KeyboardDock {
 
     private const val EDGE_DEG = 0.8f
 
-    /** Under [window], or in front of a gaze at ([gazeYaw], [gazePitch]) with none; kept inside [fixed] when given. */
-    fun place(window: SpacePanel?, gazeYaw: Float, gazePitch: Float, widthDeg: Float, heightDeg: Float, fixed: View?): KeyboardPlace {
+    private fun away(autoM: Float, nearness: Float): Float = (autoM * nearness).coerceIn(HAND_NEAREST_M, HAND_FARTHEST_M)
+
+    /**
+     * Under [window], or in front of a gaze at ([gazeYaw], [gazePitch]) with none; kept inside [fixed] when given. [nearness]
+     * is the wearer's own choice of distance, a share of the one it has by itself.
+     */
+    fun place(window: SpacePanel?, gazeYaw: Float, gazePitch: Float, widthDeg: Float, heightDeg: Float, fixed: View?, nearness: Float = 1f): KeyboardPlace {
         val free = if (window == null) {
-            KeyboardPlace(wrapDegrees(gazeYaw), (gazePitch - BELOW_GAZE_DEG).coerceAtLeast(MIN_PITCH_DEG), ALONE_M)
+            KeyboardPlace(wrapDegrees(gazeYaw), (gazePitch - BELOW_GAZE_DEG).coerceAtLeast(MIN_PITCH_DEG), away(ALONE_M, nearness))
         } else {
             val drop = (window.heightDeg / 2f + GAP_DEG + heightDeg / 2f).coerceAtMost(MAX_DROP_DEG)
-            KeyboardPlace(window.yawDeg, (window.pitchDeg - drop).coerceAtLeast(MIN_PITCH_DEG), (window.distanceM * NEARER).coerceIn(NEAREST_M, FARTHEST_M))
+            KeyboardPlace(window.yawDeg, (window.pitchDeg - drop).coerceAtLeast(MIN_PITCH_DEG), away((window.distanceM * NEARER).coerceIn(NEAREST_M, FARTHEST_M), nearness))
         }
         return if (fixed == null) free else inside(free, widthDeg, heightDeg, fixed)
     }
 
-    /** Along the bottom of the launcher, for its search. */
-    fun overLauncher(launcher: LauncherPlacement, heightDeg: Float, fixed: View?): KeyboardPlace {
+    /** Along the bottom of the launcher, for its search; never behind it. */
+    fun overLauncher(launcher: LauncherPlacement, heightDeg: Float, fixed: View?, nearness: Float = 1f): KeyboardPlace {
         val (_, h) = LauncherGrid.angularDeg(launcher.distanceM)
-        val at = KeyboardPlace(launcher.yawDeg, launcher.pitchDeg - h / 2f + heightDeg / 2f, launcher.distanceM * NEARER)
+        val at = KeyboardPlace(launcher.yawDeg, launcher.pitchDeg - h / 2f + heightDeg / 2f, launcher.distanceM * NEARER * nearness.coerceIn(MIN_NEARNESS, 1f))
         return if (fixed == null) at else inside(at, 0f, heightDeg, fixed)
     }
 
@@ -310,6 +337,19 @@ class SpaceKeyboard {
     var place = KeyboardPlace(0f, 0f, KeyboardDock.ALONE_M)
         private set
 
+    /** How near the wearer keeps it, as a share of the distance it takes by itself ([KeyboardDock]); it moves with its window. */
+    var nearness = 1f
+        set(v) { field = if (v.isFinite()) v.coerceIn(KeyboardDock.MIN_NEARNESS, KeyboardDock.MAX_NEARNESS) else 1f }
+
+    /** Over the launcher it is never behind it. */
+    private val applied: Float get() = if (forLauncher) nearness.coerceAtMost(1f) else nearness
+
+    /** The size and distance last told ([settle]), and its size in the room when a push or pull began. */
+    private var toldWidthDeg = DEFAULT_WIDTH_DEG
+    private var toldNearness = 1f
+    private var roomSize: Float? = null
+    private var roomMaxDeg = MAX_WIDTH_DEG
+
     /** Which accents the phone can type; none for a PC screen, where Alt would reach the PC. */
     var typeable: (Char) -> Boolean = { false }
 
@@ -346,6 +386,12 @@ class SpaceKeyboard {
         var dPitch = 0f
         var dWidth = 0f
         var moved = false
+
+        /** The pointer's last ray, to take hold again after a push or pull. */
+        var ray: Ray? = null
+
+        /** Closer (-1) or Further (1) under the press. */
+        var away = 0
     }
 
     private val holds = HashMap<Int, Hold>()
@@ -361,6 +407,8 @@ class SpaceKeyboard {
         place = at
         openedAtMs = nowMs
         lastFrameMs = Long.MIN_VALUE
+        toldWidthDeg = widthDeg
+        toldNearness = nearness
         letGo()
     }
 
@@ -376,6 +424,7 @@ class SpaceKeyboard {
         held.clear()
         caps = false
         accents = null
+        roomSize = null
     }
 
     fun panel(): SpacePanel = SpacePanel(PANEL_ID, "", "", "", place.yawDeg, place.pitchDeg, place.distanceM, widthDeg, heightDeg)
@@ -441,15 +490,77 @@ class SpaceKeyboard {
                 close()
                 listOf(KeyboardAction.Tick, KeyboardAction.Closed)
             }
+            KeyboardItem.Closer, KeyboardItem.Further -> {
+                hold.away = if (item == KeyboardItem.Further) 1 else -1
+                hold.nextMs = nowMs + STEP_HOLD_MS
+                away(place.distanceM * if (hold.away > 0) STEP else 1f / STEP)
+                listOf(KeyboardAction.Tick)
+            }
             KeyboardItem.Move, KeyboardItem.Resize -> {
-                aimOf(ray)?.let { (yaw, pitch) ->
-                    hold.dYaw = wrapDegrees(place.yawDeg - yaw)
-                    hold.dPitch = place.pitchDeg - pitch
-                    hold.dWidth = widthDeg - 2f * wrapDegrees(yaw - place.yawDeg)
-                }
+                grip(hold, ray)
                 listOf(KeyboardAction.Tick)
             }
         }
+    }
+
+    /** Takes hold of the card along [ray], where it is and as large as it is now. */
+    private fun grip(hold: Hold, ray: Ray) {
+        hold.ray = ray
+        val (yaw, pitch) = aimOf(ray) ?: return
+        hold.dYaw = wrapDegrees(place.yawDeg - yaw)
+        hold.dPitch = place.pitchDeg - pitch
+        hold.dWidth = widthDeg - 2f * wrapDegrees(yaw - place.yawDeg)
+    }
+
+    private fun gripAgain() = holds.values.forEach { h -> h.ray?.let { grip(h, it) } }
+
+    /** Whether a trackpad click along [ray] picks the card up: its header's bar and all round it, or its corner. */
+    fun handle(ray: Ray): Boolean {
+        val (x, y) = point(ray) ?: return false
+        val item = layout.at(x, y)?.item
+        return isOpen && (item == KeyboardItem.Move || item == KeyboardItem.Resize)
+    }
+
+    /** Pushed by [dy] pad units, up is further: the same feel as a window ([PadWindowMath.pushPull]). */
+    fun push(dy: Float) = away(PadWindowMath.pushPull(panel(), dy).distanceM)
+
+    /** One step of the trackpad's Further or Closer button. */
+    fun step(further: Boolean, step: Float) = away(com.hayeco.flipspaces.core.pointer.CoverWindowStep.distance(place.distanceM, further, step))
+
+    /**
+     * To [distanceM]. It keeps its size in the room, as a window does, so it looks larger as it comes nearer, but only up to
+     * [NEAR_WIDTH_DEG] unless it was wider: past that the outer keys would leave the glasses' view.
+     */
+    private fun away(distanceM: Float) {
+        if (!isOpen || !distanceM.isFinite()) return
+        val from = place.distanceM
+        val was = applied
+        nearness = was * distanceM.coerceIn(KeyboardDock.HAND_NEAREST_M, KeyboardDock.HAND_FARTHEST_M) / from
+        val to = from * applied / was
+        val size = roomSize ?: (tan(widthDeg * DEG / 2f) * from).also {
+            roomSize = it
+            roomMaxDeg = maxOf(widthDeg, NEAR_WIDTH_DEG)
+        }
+        widthDeg = (2f * atan(size / to) / DEG).coerceAtMost(roomMaxDeg)
+        place = place.copy(distanceM = to)
+        gripAgain()
+    }
+
+    /** Sized to [ratio] of what it is, by two fingers. */
+    fun scale(ratio: Float) {
+        if (!isOpen || !ratio.isFinite()) return
+        widthDeg *= ratio
+        roomSize = null
+        gripAgain()
+    }
+
+    /** After a gesture: the size and the distance to keep, when they changed. */
+    fun settle(): List<KeyboardAction> = buildList {
+        roomSize = null
+        if (widthDeg != toldWidthDeg) add(KeyboardAction.Resized(widthDeg))
+        if (nearness != toldNearness) add(KeyboardAction.Distanced(nearness, place.distanceM))
+        toldWidthDeg = widthDeg
+        toldNearness = nearness
     }
 
     /** The direction from the eyes to where [ray] meets the keyboard's distance. */
@@ -511,10 +622,11 @@ class SpaceKeyboard {
         accents?.takeIf { it.source == source }?.let { pick(it, ray) }
         val item = hold.zone.item
         if (item != KeyboardItem.Move && item != KeyboardItem.Resize) return emptyList()
+        hold.ray = ray
         val (yaw, pitch) = aimOf(ray) ?: return emptyList()
         if (item == KeyboardItem.Resize) {
+            roomSize = null
             widthDeg = 2f * wrapDegrees(yaw - place.yawDeg) + hold.dWidth
-            hold.moved = true
             return emptyList()
         }
         val to = place.copy(yawDeg = wrapDegrees(yaw + hold.dYaw), pitchDeg = (pitch + hold.dPitch).coerceIn(-PanelLimits.MAX_PITCH, PanelLimits.MAX_PITCH))
@@ -534,7 +646,7 @@ class SpaceKeyboard {
         if (strip != null) accents = null
         val item = hold.zone.item
         if (item is KeyboardItem.Key && item.key is SpaceKey.Mod && hold.used) held -= item.key.mod
-        if (item == KeyboardItem.Resize && hold.moved) return listOf(KeyboardAction.Resized(widthDeg))
+        if (item !is KeyboardItem.Key) return settle()
         val picked = strip?.picked
         return if (picked != null && !cancel) listOf(KeyboardAction.Tick, KeyboardAction.Replace(strip.chars[picked])) else emptyList()
     }
@@ -546,7 +658,9 @@ class SpaceKeyboard {
         lastFrameMs = nowMs
         if (dock != null && !pinned && !moving) glide(dock, dt)
         var out: MutableList<KeyboardAction>? = null
+        for (h in holds.values) if (h.away != 0 && nowMs >= h.nextMs) away(place.distanceM * exp(h.away * STEP_RATE * dt / 1000f))
         for ((source, h) in holds) {
+            if (h.away != 0) continue
             if (h.nextMs == 0L || nowMs < h.nextMs) continue
             val action = h.action
             val letter = h.letter
@@ -589,6 +703,15 @@ class SpaceKeyboard {
         const val HOLD_MS = 450L
         const val REPEAT_MS = 55L
         const val MOVE_DEG = 0.5f
+
+        /** Closer and Further: a press's step, then, held this long, on by this much a second (e to the power of it). */
+        const val STEP = 1.08f
+        const val STEP_HOLD_MS = 300L
+        const val STEP_RATE = 0.8f
+
+        /** Brought nearer it grows to this width, unless it was wider. */
+        const val NEAR_WIDTH_DEG = 46f
+        private const val DEG = (Math.PI / 180.0).toFloat()
         private const val GLIDE_MS = 90f
 
         fun heightDeg(widthDeg: Float): Float = widthDeg * KeyboardLayout.HEIGHT_PX / KeyboardLayout.WIDTH_PX

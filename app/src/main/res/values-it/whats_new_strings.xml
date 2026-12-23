@@ -69,7 +69,7 @@
     <string name="whats_new_new_look_body">Il Centro di controllo illumina ciò che è attivo, il launcher ha icone più grandi e il trackpad si accende vicino alle dita. Il menu del trackpad ha veri interruttori e immagini per ogni disposizione delle finestre.</string>
     <string name="whats_new_new_look_tried">Provato con XREAL Aura e un Galaxy Z Flip 7</string>
     <string name="whats_new_spatial_keyboard_title">Una tastiera nei tuoi occhiali</string>
-    <string name="whats_new_spatial_keyboard_body">Scrivi con il cursore, il mouse spaziale o le mani invece che sul telefono. Trascina l\'angolo per ridimensionarla. Attivala dal Centro di controllo o dal menu.</string>
+    <string name="whats_new_spatial_keyboard_body">Scrivi con il cursore, il mouse spaziale o le mani invece che sul telefono. Trascina l\'angolo per ridimensionarla. Attivala dal Centro di controllo o dal menu e tornerà ogni volta che tocchi un campo di testo.</string>
     <string name="whats_new_spatial_keyboard_tried">Suggerito da John Davis. Non ancora provato sugli occhiali.</string>
     <string name="whats_new_ai_3d_title">3D con IA per immagini e video piatti (sperimentale)</string>
     <string name="whats_new_ai_3d_body">Dà profondità a una finestra alla volta. Premi il pulsante IA sopra la finestra, con gli occhiali in 3D. Il telefono lavora molto e può scaldarsi.</string>
