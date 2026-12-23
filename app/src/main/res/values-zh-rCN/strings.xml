@@ -741,6 +741,7 @@
     <string name="home_logs_not_zipped">无法打包日志：%1$s</string>
     <string name="home_logs_not_attached">无法附加日志：%1$s</string>
     <string name="home_logs_no_email_app">未找到电子邮件应用。日志已保存为 %1$s。</string>
+    <string name="home_logs_which_email_app">选择用来发送日志的电子邮件应用</string>
     <string name="home_backup_cannot_open">无法打开该文件</string>
     <string name="home_backup_not_settings_file">这不是 Pocket XR 设置文件。</string>
     <string name="home_backup_newer_file">此文件来自更新版本的 Pocket XR。请先更新 Pocket XR。</string>

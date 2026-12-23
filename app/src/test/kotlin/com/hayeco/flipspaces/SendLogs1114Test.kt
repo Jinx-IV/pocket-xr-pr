@@ -1,7 +1,10 @@
 package com.hayeco.flipspaces
 
+import android.app.Activity
 import android.app.Application
+import android.content.ComponentName
 import android.content.Intent
+import android.content.IntentFilter
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import com.hayeco.flipspaces.core.LogBundle
@@ -16,13 +19,16 @@ import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowAlertDialog
 import org.robolectric.shadows.ShadowToast
 import java.io.File
 import java.util.zip.ZipInputStream
@@ -84,19 +90,76 @@ class SendLogs1114Test {
      * Not on a Windows host: androidx FileProvider matches its roots with "/", so it finds no root for a Windows path.
      */
     @Test
-    fun theEmailAppCanOpenTheZipThroughTheProvider() {
+    fun theOnlyEmailAppOpensWithTheZipThroughTheProvider() {
+        val gmail = emailApp("gmail")
+        // Takes files, opens no mailto: links: not an email app, so not asked about.
+        screen("drive", "Upload", sendFiles())
         assumeTrue("FileProvider needs \"/\" paths", File.separatorChar == '/')
         val (file, info) = SendLogs.build(app)
-        SendLogs.open(app, file, info)
+        SendLogs.open(activity(), file, info)
         val sent = shadowOf(app).nextStartedActivity
         assertNotNull("no email was opened: ${ShadowToast.getTextOfLatestToast()}", sent)
+        assertEquals(gmail, sent.component)
         val uri = sent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)!!
         assertEmail(sent, uri, info)
-        // Email apps first.
-        assertEquals(Intent.ACTION_SENDTO, sent.selector?.action)
-        assertEquals("mailto:", sent.selector?.data.toString())
         val entries = unzip(app.contentResolver.openInputStream(uri)!!.use { it.readBytes() })
         assertEquals("about.txt", entries.keys.last())
+    }
+
+    @Test
+    fun withTwoEmailAppsItAsksWhichAndOpensThatOne() {
+        emailApp("gmail")
+        emailApp("outlook")
+        // As Android: with no default chosen, mailto: resolves to its own "which app" screen.
+        shadowOf(app.packageManager).setShouldShowActivityChooser(true)
+        val (sent, info) = openEmail()
+        assertNull("opened $sent without asking", sent)
+        val dialog = ShadowAlertDialog.getLatestAlertDialog()
+        assertEquals(app.getString(R.string.home_logs_which_email_app), shadowOf(dialog).title)
+        assertEquals(2, dialog.listView.count)
+        shadowOf(dialog).clickOnItem(1)
+        val picked = shadowOf(app).nextStartedActivity
+        assertEquals("outlook", picked.component!!.packageName)
+        assertEmail(picked, picked.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)!!, info)
+    }
+
+    /** 1.6.19 (Crr66): the share sheet has Mike's address in its title and copied. */
+    @Test
+    fun withNoEmailAppTheShareSheetOpensWithTheAddress() {
+        screen("drive", "Upload", sendFiles())
+        val (sent, info) = openEmail()
+        assertEquals(Intent.ACTION_CHOOSER, sent!!.action)
+        assertEquals(app.getString(R.string.home_logs_send_to, LogBundle.EMAIL), sent.getStringExtra(Intent.EXTRA_TITLE))
+        val inner = sent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)!!
+        assertEmail(inner, inner.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)!!, info)
+    }
+
+    /**
+     * [SendLogs.openEmail] with a made-up zip address; what it started, if anything. (FileProvider remembers the first
+     * test's folder, so only one test here can go through it.)
+     */
+    private fun openEmail(): Pair<Intent?, LogBundle.Info> {
+        val info = SendLogs.build(app).second
+        SendLogs.openEmail(activity(), Uri.parse("content://${app.packageName}.reports/reports/logs.zip"), "logs.zip", info)
+        return shadowOf(app).nextStartedActivity to info
+    }
+
+    private fun activity(): Activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+
+    /** An email app as Gmail is: one screen for mailto: links, another for sending files. Returns the second. */
+    private fun emailApp(pkg: String): ComponentName {
+        screen(pkg, "Mailto", IntentFilter(Intent.ACTION_SENDTO).apply { addDataScheme("mailto") })
+        return screen(pkg, "Send", sendFiles())
+    }
+
+    private fun sendFiles() = IntentFilter(Intent.ACTION_SEND).apply { addDataType("*/*") }
+
+    private fun screen(pkg: String, name: String, filter: IntentFilter): ComponentName {
+        val pm = shadowOf(app.packageManager)
+        val component = ComponentName(pkg, "$pkg.$name")
+        pm.addActivityIfNotPresent(component).exported = true
+        pm.addIntentFilterForActivity(component, filter.apply { addCategory(Intent.CATEGORY_DEFAULT) })
+        return component
     }
 
     private fun assertEmail(sent: Intent, uri: Uri, info: LogBundle.Info) {

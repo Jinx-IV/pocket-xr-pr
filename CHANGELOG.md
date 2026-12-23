@@ -2,6 +2,13 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- **Send logs opens your email app again.** It now goes straight to your email app with the logs attached and Mike's
+  address filled in. With more than one email app it asks which to use. Before, it could open the share sheet even with
+  Gmail installed. The share sheet still opens on a phone with no email app. Found by Mike on a Galaxy Z Flip 7. Not tried
+  on a phone yet.
+
 ## 1.9.0: A keyboard in the glasses, AI 3D and new Settings screens
 
 - **A keyboard in your glasses.** A full keyboard that sits under the window you are typing into. Press its keys with the
