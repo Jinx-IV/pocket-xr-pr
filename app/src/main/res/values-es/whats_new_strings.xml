@@ -73,13 +73,13 @@
     <string name="whats_new_spatial_keyboard_tried">Sugerido por John Davis. Aún no probado en gafas.</string>
     <string name="whats_new_ai_3d_title">3D con IA para imágenes y vídeos planos (experimental)</string>
     <string name="whats_new_ai_3d_body">Da profundidad a una ventana cada vez. Pulsa el botón de IA sobre la ventana, con las gafas en 3D. El teléfono trabaja mucho y puede calentarse.</string>
-    <string name="whats_new_ai_3d_tried">Basado en el trabajo de MUYYUM. Probado con unas XREAL Aura y un Galaxy Z Flip 7, antes de añadir el botón de IA.</string>
+    <string name="whats_new_ai_3d_tried">Basado en el trabajo de MUYYUM. Probado con unas XREAL Aura y un Galaxy Z Flip 7.</string>
     <string name="whats_new_immersive_flat_title">Inmersivo puede quedarse plano</string>
     <string name="whats_new_immersive_flat_body">Activa Pantalla plana en Inmersivo en el menú y la ventana grande se abrirá siempre plana. El brillo a su alrededor también ha desaparecido.</string>
     <string name="whats_new_immersive_flat_tried">Sugerido por John Davis. Probado con unas XREAL Aura y un Galaxy Z Flip 7.</string>
     <string name="whats_new_settings_look_title">Todas las pantallas de Ajustes, renovadas</string>
     <string name="whats_new_settings_look_body">Los ajustes están ordenados en grupos cortos con el nuevo aspecto, y la pantalla de ventanas espaciales muestra el brillo de la ventana mientras lo cambias.</string>
-    <string name="whats_new_settings_look_tried">Aún no probado en un teléfono ni en gafas.</string>
+    <string name="whats_new_settings_look_tried">Probado con unas XREAL Aura y un Galaxy Z Flip 7</string>
     <string name="whats_new_wallpaper_load_title">Los fondos en movimiento exigen menos a los teléfonos lentos</string>
     <string name="whats_new_wallpaper_load_body">Un fondo demasiado pesado para tu teléfono ahora pasa a ser una imagen fija, para que las ventanas sigan fluidas. La pantalla de fondos te avisa.</string>
     <string name="whats_new_wallpaper_load_tried">Informado por Crr66 con un Galaxy S20. Aún no probado en ese teléfono.</string>

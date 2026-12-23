@@ -16,7 +16,7 @@ Each release lists what changed for people using Pocket XR. Versions follow [sem
 - **AI 3D (experimental).** Gives flat pictures and videos depth, one window at a time. Press the AI button above a
   window or turn it on in the Menu, with the glasses in 3D. It is off to start with and remembered for each app. It works
   the phone hard, so the phone can get warm. It doesn't work on the XREAL Aura's puck. Built on MUYYUM's work in their
-  fork of Pocket XR (Discussion #456). Tried on an XREAL Aura with a Galaxy Z Flip 7, before the AI button was added.
+  fork of Pocket XR (Discussion #456). Tried on an XREAL Aura with a Galaxy Z Flip 7.
 - **Immersive can stay flat.** Turn on Flat screen in Immersive in the Menu and the big window opens flat every time.
   Suggested by John Davis. Tried on an XREAL Aura with a Galaxy Z Flip 7.
 - **No glow round the Immersive window.** The coloured glow and the bright rim fade out as Immersive starts and come back
@@ -34,11 +34,11 @@ Each release lists what changed for people using Pocket XR. Versions follow [sem
 - **A better organised Settings list.** The one long list is now short groups: Your Space, Glasses, Steady mode,
   Controls, Help and App. At the top a picture of the glasses lights up when yours are plugged in, and anything that
   stops the Space from working, such as a helper that isn't set up, comes right under it with a button. Asked for by
-  Mike. Not tried on a phone yet.
+  Mike. Tried on an XREAL Aura with a Galaxy Z Flip 7.
 - **A new look for every Settings screen.** Spatial windows, Hands, Head tracking, Wallpaper, PC screens, PC wake relay and
   the Pocket XR helper now match the new Menu and Control Center. Spatial windows shows a small window with your glow and colour as you
   change them, and its settings are sorted into screen size, text and depth, window glow and hand pointer. Asked for by
-  Mike. Not tried on a phone yet.
+  Mike. Tried on an XREAL Aura with a Galaxy Z Flip 7.
 
 ## 1.8.0: Living wallpapers and a new look
 
