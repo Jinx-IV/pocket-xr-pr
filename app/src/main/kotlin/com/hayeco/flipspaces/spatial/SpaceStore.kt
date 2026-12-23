@@ -345,9 +345,9 @@ class SpaceStore(context: Context) {
         get() = com.hayeco.flipspaces.core.spatial.Ai3d.clampStrength(prefs.getInt(KEY_AI_3D_STRENGTH, com.hayeco.flipspaces.core.spatial.Ai3d.DEFAULT_STRENGTH))
         set(value) = prefs.edit().putInt(KEY_AI_3D_STRENGTH, com.hayeco.flipspaces.core.spatial.Ai3d.clampStrength(value)).apply()
 
-    /** AI 3D's model on the phone's processor instead of its graphics chip. */
+    /** AI 3D's model on the phone's processor, the default: it starts at once and lost no more frames than the graphics chip (Flip 7). */
     var ai3dProcessor: Boolean
-        get() = prefs.getBoolean(KEY_AI_3D_PROCESSOR, false)
+        get() = prefs.getBoolean(KEY_AI_3D_PROCESSOR, true)
         set(value) = prefs.edit().putBoolean(KEY_AI_3D_PROCESSOR, value).apply()
 
     /** 1.6.37: what is behind the windows ([com.hayeco.flipspaces.core.spatial.Wallpaper]), none until chosen. */

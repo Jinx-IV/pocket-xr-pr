@@ -78,7 +78,7 @@ data class SpaceSettings(
     /** AI 3D, experimental ([com.hayeco.flipspaces.core.spatial.Ai3d]), shown only in builds that carry its model. */
     val ai3d: Boolean = false,
     val ai3dStrength: Int = com.hayeco.flipspaces.core.spatial.Ai3d.DEFAULT_STRENGTH,
-    val ai3dProcessor: Boolean = false,
+    val ai3dProcessor: Boolean = true,
     // 1.6.75: the wallpaper left these settings for a screen of its own (WallpaperActivity), so a change there is never
     // written back over by this screen's older copy.
 )
@@ -335,8 +335,8 @@ private fun Ai3dChoice(settings: SpaceSettings, onChange: (SpaceSettings) -> Uni
         valueRange = 0f..(ai.strengthSteps - 1).toFloat(),
         steps = ai.strengthSteps - 2,
     )
-    Choice(stringResource(R.string.home_ai_3d_graphics), !settings.ai3dProcessor) { onChange(settings.copy(ai3dProcessor = false)) }
     Choice(stringResource(R.string.home_ai_3d_processor), settings.ai3dProcessor) { onChange(settings.copy(ai3dProcessor = true)) }
+    Choice(stringResource(R.string.home_ai_3d_graphics), !settings.ai3dProcessor) { onChange(settings.copy(ai3dProcessor = false)) }
 }
 
 /** 1.2.2: Window glow's slider stops between off and full, every 10 %. */
