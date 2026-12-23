@@ -75,6 +75,10 @@ data class SpaceSettings(
     val windowGlowColor: Int = com.hayeco.flipspaces.core.spatial.WindowGlow.DEFAULT_COLOR,
     /** Readability: every window's text 4/3 the size ([com.hayeco.flipspaces.core.spatial.Readability]), off by default. */
     val readability: Boolean = false,
+    /** AI 3D, experimental ([com.hayeco.flipspaces.core.spatial.Ai3d]), shown only in builds that carry its model. */
+    val ai3d: Boolean = false,
+    val ai3dStrength: Int = com.hayeco.flipspaces.core.spatial.Ai3d.DEFAULT_STRENGTH,
+    val ai3dProcessor: Boolean = true,
     // 1.6.75: the wallpaper left these settings for a screen of its own (WallpaperActivity), so a change there is never
     // written back over by this screen's older copy.
 )
@@ -292,6 +296,7 @@ private fun SettingsCard(settings: SpaceSettings, onChange: (SpaceSettings) -> U
                 onValueChange = { onChange(settings.copy(ipdMm = it)) },
                 valueRange = com.hayeco.flipspaces.core.spatial.StereoLayout.MIN_IPD_MM..com.hayeco.flipspaces.core.spatial.StereoLayout.MAX_IPD_MM,
             )
+            if (com.hayeco.flipspaces.spatial.Ai3dModel.present(LocalContext.current)) Ai3dChoice(settings, onChange)
             // 1.2.2 (a user: "reduce opacity or intensity of the blue drop shadow around the windows").
             Text(windowGlowLabel(settings.windowGlow, LocalContext.current), style = MaterialTheme.typography.bodyMedium)
             Slider(
@@ -314,6 +319,24 @@ private fun SettingsCard(settings: SpaceSettings, onChange: (SpaceSettings) -> U
             )
         }
     }
+}
+
+/** AI 3D: the switch, and while it is on its strength and which chip runs the model. */
+@Composable
+private fun Ai3dChoice(settings: SpaceSettings, onChange: (SpaceSettings) -> Unit) {
+    val ai = com.hayeco.flipspaces.core.spatial.Ai3d
+    Toggle(stringResource(R.string.home_ai_3d), settings.ai3d) { onChange(settings.copy(ai3d = it)) }
+    Text(stringResource(R.string.home_ai_3d_help), style = MaterialTheme.typography.bodySmall)
+    if (!settings.ai3d) return
+    Text(stringResource(R.string.home_ai_3d_strength, settings.ai3dStrength + 1, ai.strengthSteps), style = MaterialTheme.typography.bodyMedium)
+    Slider(
+        value = settings.ai3dStrength.toFloat(),
+        onValueChange = { onChange(settings.copy(ai3dStrength = ai.clampStrength(it.roundToInt()))) },
+        valueRange = 0f..(ai.strengthSteps - 1).toFloat(),
+        steps = ai.strengthSteps - 2,
+    )
+    Choice(stringResource(R.string.home_ai_3d_processor), settings.ai3dProcessor) { onChange(settings.copy(ai3dProcessor = true)) }
+    Choice(stringResource(R.string.home_ai_3d_graphics), !settings.ai3dProcessor) { onChange(settings.copy(ai3dProcessor = false)) }
 }
 
 /** 1.2.2: Window glow's slider stops between off and full, every 10 %. */

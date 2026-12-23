@@ -685,6 +685,16 @@
     <string name="home_screen_size_help" formatted="false">請設為與眼鏡本身的「顯示大小」(眼鏡選單中) 相同。如要完整視野，請在眼鏡和這裡都將顯示大小設為 100 %；130 % 比眼鏡面板更寬，邊緣會被裁切。只要「眼鏡畫面校正」開啟，就會從眼鏡本身的記錄讀取 3D 大小。</string>
     <string name="home_readability">易讀模式</string>
     <string name="home_readability_help">所有視窗中的文字更大（大三分之一），適用於 1080p 眼鏡。視窗大小不變；關閉後每個視窗恢復原狀。</string>
+    <string name="home_ai_3d">AI 3D（實驗性）</string>
+    <string name="home_ai_3d_help">讓你正在使用的視窗中的平面圖片和影片有立體感。請先開啟下方的 3D 和眼鏡本身的 3D 模式。它對手機負荷較大，手機可能發熱，耗電也會更快。已經是左右格式 3D 的視窗和電腦螢幕不會使用。只想在一個視窗中開啟時，請使用視窗上方的 AI 按鈕或選單。</string>
+    <string name="pad_ai_3d_in">%1$s 中的 AI 3D（實驗性）</string>
+    <string name="pad_ai_3d_subtitle">讓平面圖片和影片有立體感。手機負荷較大，可能發熱。</string>
+    <string name="space_ai_3d_on">AI 3D 已開啟（實驗性）</string>
+    <string name="space_ai_3d_off">AI 3D 已關閉</string>
+    <string name="space_ai_3d_needs_3d">AI 3D：眼鏡需要處於 3D 模式才能看到立體感</string>
+    <string name="home_ai_3d_strength">AI 3D 深度：%1$d / %2$d</string>
+    <string name="home_ai_3d_graphics">在圖形晶片上執行</string>
+    <string name="home_ai_3d_processor">在處理器上執行</string>
     <string name="home_stereo">3D：視窗呈現真實深度</string>
     <string name="home_stereo_help">開啟：每隻眼睛看到各自的畫面，視窗會位於各自的距離。關閉：兩眼看到相同的畫面，最穩定。啟動器中的 3D / 2D 按鈕也能切換。3D 眼距：%1$.0f mm</string>
     <string name="home_window_glow_percent">視窗光暈：%1$d %%</string>

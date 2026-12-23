@@ -12,6 +12,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.hayeco.flipspaces.core.LogBundle
 import com.hayeco.flipspaces.core.spatial.GlassesVendors
+import com.hayeco.flipspaces.spatial.Ai3dLog
 import com.hayeco.flipspaces.spatial.GlassesReportFile
 import com.hayeco.flipspaces.spatial.GlassesUsbList
 import com.hayeco.flipspaces.spatial.HeadDiagnosticsFile
@@ -123,6 +124,7 @@ object SendLogs {
         val extras = buildList {
             runCatching { GlassesReportFile.build(context).text() }.onSuccess { add("glasses-report.txt" to it) }
                 .onFailure { add("glasses-report.txt" to "not made: ${it.javaClass.simpleName}: ${it.message}") }
+            Ai3dLog.text(context)?.let { add("ai-3d.txt" to it) }
             // 1.6.11: the XREAL Air 2 Ultra's first two raw camera frames, when hand tracking ran with one lately.
             com.hayeco.flipspaces.hands.uvc.UltraFrameDump.recent(context, MOTION_MAX_AGE_MS).forEach { f ->
                 runCatching { f.readText() }.onSuccess { add("ultra-camera/${f.name}" to it) }

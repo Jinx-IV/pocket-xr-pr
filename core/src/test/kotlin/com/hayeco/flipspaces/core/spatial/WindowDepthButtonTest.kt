@@ -21,6 +21,7 @@ class WindowDepthButtonTest {
     @After
     fun clear() {
         WindowControls.depthShown = false
+        WindowControls.ai3dShown = false
     }
 
     @Test
@@ -91,6 +92,37 @@ class WindowDepthButtonTest {
         // Nothing else moves for it.
         val without = WindowControls.layout(app, depth = false)
         for (p in without.places) assertEquals(p, l.of(p.control))
+    }
+
+    @Test
+    fun theAiButtonIsRightOfBackOnlyWhereItCanRun() {
+        val ai = WindowControls.Control.AI_3D
+        val depth = WindowControls.Control.DEPTH
+        val without = WindowControls.layout(app, depth = true, ai3d = false)
+        assertFalse(without.places.any { it.control == ai })
+        assertFalse(WindowControls.layout(own, depth = true, ai3d = true).places.any { it.control == ai })
+        val l = WindowControls.layout(app, depth = true, ai3d = true)
+        assertTrue(l.of(ai).u0 > l.of(WindowControls.Control.BACK).u1)
+        assertTrue(l.of(depth).u0 > l.of(ai).u1)
+        assertTrue(l.of(depth).u1 < l.of(WindowControls.Control.MOVE).u0)
+        for (p in without.places) if (p.control != depth) assertEquals(p, l.of(p.control))
+        // In 2D too, at the same place: a second press after the switch to 3D is not one on the 3D button.
+        assertEquals(l.of(ai), WindowControls.layout(app, depth = false, ai3d = true).of(ai))
+        WindowControls.depthShown = true
+        WindowControls.ai3dShown = true
+        assertEquals(PanelZone.AI_3D, PanelHitTester.hit(rayTo(app, l.of(ai)), app)?.zone)
+    }
+
+    @Test
+    fun aWindowsOwnChoiceOfAi3dIsKept() {
+        val apps = Ai3dApps()
+        assertTrue(apps.isOn("a.b", everyWindow = true))
+        apps.set("a.b", false)
+        apps.set("c.d", true)
+        val again = Ai3dApps(apps.encode())
+        assertFalse(again.isOn("a.b", everyWindow = true))
+        assertTrue(again.isOn("c.d", everyWindow = false))
+        assertFalse(again.isOn("e.f", everyWindow = false))
     }
 
     @Test

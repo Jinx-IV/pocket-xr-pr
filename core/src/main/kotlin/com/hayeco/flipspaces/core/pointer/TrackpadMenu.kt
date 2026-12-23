@@ -60,6 +60,7 @@ object TrackpadMenu {
         TEXT_SIZE(Section.THIS_WINDOW),
         // 1.3.3: one tap to a common shape ([com.hayeco.flipspaces.core.spatial.WindowShape]).
         SHAPE(Section.THIS_WINDOW),
+        AI_3D(Section.THIS_WINDOW),
         SIDE_BY_SIDE(Section.THIS_WINDOW),
         // Unreleased (discussion 303): half or full side by side, while the window shows Side by side 3D.
         SIDE_BY_SIDE_FORMAT(Section.THIS_WINDOW),
@@ -137,6 +138,7 @@ object TrackpadMenu {
         val controllerMode: GameControllerMode = GameControllerMode.OFF,
         val textSizeShown: Boolean = false,
         val shapeShown: Boolean = false,
+        val ai3dShown: Boolean = false,
         val sideBySideShown: Boolean = false,
         val sideBySideOn: Boolean = false,
         val swipeScrollShown: Boolean = false,
@@ -171,6 +173,7 @@ object TrackpadMenu {
         Item.WALLPAPER -> true
         Item.TEXT_SIZE -> s.textSizeShown
         Item.SHAPE -> s.shapeShown
+        Item.AI_3D -> s.ai3dShown
         Item.SIDE_BY_SIDE -> s.sideBySideShown
         Item.SIDE_BY_SIDE_FORMAT, Item.SIDE_BY_SIDE_FLAT -> s.sideBySideShown && s.sideBySideOn
         Item.SWIPE_SCROLL -> s.swipeScrollShown

@@ -703,6 +703,16 @@
     <string name="home_screen_size_help" formatted="false">Pon aquí el mismo valor que Display size en las gafas (en su menú). Para la vista completa, pon Display size al 100 % en las gafas y aquí; 130 % es más ancho que sus paneles y corta los bordes. El tamaño en 3D se lee del propio registro de las gafas siempre que Warp de las gafas lo tenga activado.</string>
     <string name="home_readability">Legibilidad</string>
     <string name="home_readability_help">Texto más grande en cada ventana (un tercio más), para gafas de 1080p. Las ventanas mantienen su tamaño; al apagarlo, cada ventana vuelve a estar como antes.</string>
+    <string name="home_ai_3d">3D con IA (experimental)</string>
+    <string name="home_ai_3d_help">Da profundidad a las imágenes y vídeos planos de la ventana que estás usando. Activa antes el 3D más abajo y el modo 3D de las gafas. Exige mucho al teléfono, que puede calentarse y gastar más batería. No se usa en ventanas que ya están en 3D lado a lado ni en pantallas de PC. Para activarlo solo en una ventana, usa el botón AI encima de ella o el menú.</string>
+    <string name="pad_ai_3d_in">3D con IA en %1$s (experimental)</string>
+    <string name="pad_ai_3d_subtitle">Da profundidad a imágenes y vídeos planos. El teléfono trabaja mucho y puede calentarse.</string>
+    <string name="space_ai_3d_on">3D con IA activado (experimental)</string>
+    <string name="space_ai_3d_off">3D con IA desactivado</string>
+    <string name="space_ai_3d_needs_3d">3D con IA: las gafas deben estar en 3D para ver la profundidad</string>
+    <string name="home_ai_3d_strength">Profundidad del 3D con IA: %1$d de %2$d</string>
+    <string name="home_ai_3d_graphics">Ejecutar en el chip gráfico</string>
+    <string name="home_ai_3d_processor">Ejecutar en el procesador</string>
     <string name="home_stereo">3D: ventanas a profundidad real</string>
     <string name="home_stereo_help">Activado: cada ojo recibe su propia imagen, así que las ventanas quedan a su distancia. Desactivado: la misma imagen en ambos ojos, lo más estable. El botón 3D / 2D del lanzador también lo cambia. Distancia entre ojos para 3D: %1$.0f mm</string>
     <string name="home_window_glow_percent">Brillo de ventana: %1$d %%</string>

@@ -112,6 +112,106 @@ void main() {
 }
 """
 
+    /*
+     * AI 3D ([com.hayeco.flipspaces.core.spatial.Ai3d]): the picture shifted sideways for this eye by its depth map
+     * ([uDepth], 8 bits, 1 near; [uDepthPrev] fades into it by [uWarp].w). A ray steps from near to far ([uWarp].x steps)
+     * until it meets the map, then three halvings settle where. [uWarp].y is the shift at full depth in picture widths,
+     * [uWarp].z the eye (left -1, right 1), [uConv] the depth that stays on the window, [uCrop] where the picture sits in
+     * the map, and [uMotion] how far the picture has moved since each map's own ([DepthMotion]). The shift runs out at the
+     * window's sides, so nothing outside the picture is ever asked for. After MUYYUM's fork (Discussion 456, GPLv3).
+     *
+     * These are programs of their own, made when AI 3D is first drawn: the windows' own shaders are untouched by it. The
+     * taps take [vUv]'s own footprint: the shifted place jumps at an edge, and its footprint there would smear.
+     */
+    private const val WARP = """
+uniform sampler2D uDepth;
+uniform sampler2D uDepthPrev;
+uniform sampler2D uMotion;
+uniform vec4 uWarp;
+uniform vec4 uCrop;
+uniform float uConv;
+float depthAt(vec2 uv, vec4 moved) {
+    vec2 at = mix(uCrop.xy, uCrop.zw, uv);
+    float d = texture(uDepth, at - moved.xy).r;
+    return uWarp.w < 1.0 ? mix(texture(uDepthPrev, at - moved.zw).r, d, uWarp.w) : d;
+}
+float shiftAt(float z, float hold) {
+    return clamp((z - uConv) * 1.65, -0.95, 0.90) * uWarp.y * hold;
+}
+vec2 warped(vec2 uv) {
+    vec4 moved = texture(uMotion, mix(uCrop.xy, uCrop.zw, uv));
+    float hold = clamp(min(uv.x, 1.0 - uv.x) / clamp(uWarp.y * 0.85, 0.015, 0.045), 0.0, 1.0);
+    int steps = int(uWarp.x + 0.5);
+    float stride = 1.0 / float(steps - 1);
+    float above = 1.0;
+    float aboveDepth = 0.0;
+    float z = 1.0;
+    float found = -1.0;
+    for (int i = 0; i < steps; i++) {
+        z = 1.0 - float(i) * stride;
+        float d = depthAt(vec2(clamp(uv.x + uWarp.z * shiftAt(z, hold), 0.0, 1.0), uv.y), moved);
+        if (d >= z) {
+            if (i == 0) {
+                found = z;
+            } else {
+                float lo = z;
+                float hi = above;
+                for (int b = 0; b < 3; b++) {
+                    float mid = 0.5 * (lo + hi);
+                    float dm = depthAt(vec2(clamp(uv.x + uWarp.z * shiftAt(mid, hold), 0.0, 1.0), uv.y), moved);
+                    if (dm >= mid) lo = mid; else hi = mid;
+                }
+                // A big jump is the side of something near, met from behind: what is there was never in the picture, so the
+                // last of the background beside it is drawn on.
+                found = d - aboveDepth >= 0.22 ? hi : 0.5 * (lo + hi);
+            }
+            break;
+        }
+        above = z;
+        aboveDepth = d;
+    }
+    if (found < 0.0) found = aboveDepth;
+    return vec2(clamp(uv.x + uWarp.z * shiftAt(found, hold), 0.0, 1.0), uv.y);
+}
+"""
+
+    private const val FRAG_2D_FOOTPRINT_WARP = """#version 300 es
+precision highp float;
+uniform sampler2D uSampler;
+uniform vec4 uTint;
+in vec2 vUv;
+in vec2 vLocal;
+out vec4 outColor;
+$ROUND
+$WARP
+void main() {
+    vec2 dx = dFdx(vUv);
+    vec2 dy = dFdy(vUv);
+    vec2 uv = warped(vUv);
+    vec4 c = textureGrad(uSampler, uv + dx * -0.375 + dy * 0.125, dx, dy)
+        + textureGrad(uSampler, uv + dx * 0.125 + dy * 0.375, dx, dy)
+        + textureGrad(uSampler, uv + dx * 0.375 + dy * -0.125, dx, dy)
+        + textureGrad(uSampler, uv + dx * -0.125 + dy * -0.375, dx, dy);
+    outColor = shaped(c * 0.25 * uTint, vLocal);
+}
+"""
+
+    private const val FRAG_2D_WARP = """#version 300 es
+precision highp float;
+uniform sampler2D uSampler;
+uniform vec4 uTint;
+in vec2 vUv;
+in vec2 vLocal;
+out vec4 outColor;
+$ROUND
+$WARP
+void main() {
+    vec2 dx = dFdx(vUv);
+    vec2 dy = dFdy(vUv);
+    outColor = shaped(textureGrad(uSampler, warped(vUv), dx, dy) * uTint, vLocal);
+}
+"""
+
     private const val FRAG_OES = """#version 300 es
 #extension GL_OES_EGL_image_external_essl3 : require
 precision mediump float;
@@ -243,6 +343,38 @@ void main() {
         val halo = GLES30.glGetUniformLocation(id, "uHalo")
     }
 
+    /** AI 3D's two programs ([WARP]): the window's own with the shift by depth. */
+    class WarpProgram(id: Int) {
+        val program = Program(id)
+        private val depth = GLES30.glGetUniformLocation(id, "uDepth")
+        private val previous = GLES30.glGetUniformLocation(id, "uDepthPrev")
+        private val motion = GLES30.glGetUniformLocation(id, "uMotion")
+        private val warp = GLES30.glGetUniformLocation(id, "uWarp")
+        private val crop = GLES30.glGetUniformLocation(id, "uCrop")
+        private val conv = GLES30.glGetUniformLocation(id, "uConv")
+
+        /** The next draw is shifted by [d] for [eye] (left -1, right 1); call with the program in use. Leaves unit 0 active. */
+        fun apply(d: WindowDepth.Shown, eye: Float, strength: Float, steps: Int) {
+            GLES30.glUniform4f(warp, steps.toFloat(), strength, eye, d.mix)
+            GLES30.glUniform4f(crop, d.crop[0], d.crop[1], d.crop[2], d.crop[3])
+            GLES30.glUniform1f(conv, d.screenDepth)
+            for ((unit, at, texture) in arrayOf(Triple(1, depth, d.map), Triple(2, previous, d.previous), Triple(3, motion, d.motion))) {
+                GLES30.glActiveTexture(GLES30.GL_TEXTURE0 + unit)
+                GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture)
+                GLES30.glUniform1i(at, unit)
+            }
+            GLES30.glActiveTexture(GLES30.GL_TEXTURE0)
+        }
+    }
+
+    private var flatWarp: WarpProgram? = null
+    private var footprintWarp: WarpProgram? = null
+
+    /** AI 3D's program, made the first time it is asked for in this GL context; throws where the driver refuses it. */
+    fun warp(footprint: Boolean): WarpProgram =
+        if (footprint) footprintWarp ?: WarpProgram(link(VERTEX, FRAG_2D_FOOTPRINT_WARP)).also { footprintWarp = it }
+        else flatWarp ?: WarpProgram(link(VERTEX, FRAG_2D_WARP)).also { flatWarp = it }
+
     /**
      * 0.5.20: rounds the next shape's corners by [radiusM] for a rectangle [widthM] by [heightM] (call after [applyRow]).
      * 0.5.69: any units, the same for all three (the launcher's are dp); the radius is kept within half the shorter side.
@@ -342,6 +474,8 @@ void main() {
         flat = Program(link(VERTEX, FRAG_2D))
         color = Program(link(VERTEX, FRAG_COLOR))
         footprint = Program(link(VERTEX, FRAG_2D_FOOTPRINT))
+        flatWarp = null
+        footprintWarp = null
         // 0.5.13: the quad in 8 strips, so the per-row blend follows the screen.
         val verts = com.hayeco.flipspaces.core.spatial.RowScan.mesh()
         quadVertices = verts.size / 2
@@ -441,7 +575,7 @@ internal class IconTexture(private val size: Int = 128) {
      * screen with a play triangle in it, a check at its lower right when on, a circle slash when off; the
      * unavailable one (an app that asks for landscape) is the on look, dimmed by the caller.
      */
-    enum class Icon { BACK, REFRESH, RESET, CLOSE, BROAD_ON, BROAD_OFF, FIT_ON, FIT_OFF, IMMERSIVE_ON, IMMERSIVE_OFF, SWITCH, LOCK, FULL_SCREEN, DEPTH_ON, DEPTH_OFF }
+    enum class Icon { BACK, REFRESH, RESET, CLOSE, BROAD_ON, BROAD_OFF, FIT_ON, FIT_OFF, IMMERSIVE_ON, IMMERSIVE_OFF, SWITCH, LOCK, FULL_SCREEN, DEPTH_ON, DEPTH_OFF, AI_ON, AI_OFF }
 
     var id = 0
         private set
@@ -608,11 +742,21 @@ internal class IconTexture(private val size: Int = 128) {
                 fill.color = if (icon == Icon.IMMERSIVE_ON) background or 0xFF000000.toInt() else foreground
                 canvas.drawPath(play, fill)
             }
-            Icon.DEPTH_ON, Icon.DEPTH_OFF -> {
+            Icon.DEPTH_ON, Icon.DEPTH_OFF, Icon.AI_ON, Icon.AI_OFF -> {
                 // Unreleased (discussion 303): 3D, written with strokes: a "3" of two bowls and a "D". On, it is cut out
                 // of a filled rounded tag, as Fit video and Immersive fill theirs.
                 stroke.strokeWidth = s * 0.06f
-                val glyph = android.graphics.Path().apply {
+                val ai = icon == Icon.AI_ON || icon == Icon.AI_OFF
+                val glyph = if (ai) android.graphics.Path().apply {
+                    // AI 3D's own: an A and an I.
+                    moveTo(s * 0.27f, s * 0.67f)
+                    lineTo(s * 0.42f, s * 0.33f)
+                    lineTo(s * 0.57f, s * 0.67f)
+                    moveTo(s * 0.33f, s * 0.555f)
+                    lineTo(s * 0.51f, s * 0.555f)
+                    moveTo(s * 0.71f, s * 0.33f)
+                    lineTo(s * 0.71f, s * 0.67f)
+                } else android.graphics.Path().apply {
                     // The 3: two bowls open to the left, meeting at the middle.
                     arcTo(android.graphics.RectF(s * 0.25f, s * 0.33f, s * 0.47f, s * 0.5f), -160f, 250f, true)
                     arcTo(android.graphics.RectF(s * 0.25f, s * 0.5f, s * 0.47f, s * 0.67f), -90f, 250f, true)
@@ -624,7 +768,7 @@ internal class IconTexture(private val size: Int = 128) {
                     arcTo(android.graphics.RectF(s * 0.5f, s * 0.33f, s * 0.77f, s * 0.67f), -90f, 180f, false)
                     lineTo(s * 0.54f, s * 0.67f)
                 }
-                if (icon == Icon.DEPTH_ON) {
+                if (icon == Icon.DEPTH_ON || icon == Icon.AI_ON) {
                     fill.color = foreground
                     canvas.drawRoundRect(android.graphics.RectF(s * 0.16f, s * 0.24f, s * 0.84f, s * 0.76f), s * 0.1f, s * 0.1f, fill)
                     stroke.xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR)

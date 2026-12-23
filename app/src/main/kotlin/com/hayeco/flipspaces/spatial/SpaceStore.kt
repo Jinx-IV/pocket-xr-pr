@@ -116,6 +116,7 @@ class SpaceStore(context: Context) {
         e.remove(KEY_VIEW).remove(KEY_IPD).remove(KEY_HANDS_STEER).remove(KEY_PLAIN_DISPLAY)
             .remove(KEY_SEE_THROUGH).remove(KEY_DEX_FULL_SCREEN).remove(KEY_WINDOW_GLOW)
             .remove(KEY_WINDOW_GLOW_COLOR).remove(KEY_READABILITY)
+            .remove(KEY_AI_3D).remove(KEY_AI_3D_APPS).remove(KEY_AI_3D_STRENGTH).remove(KEY_AI_3D_PROCESSOR)
             .remove(KEY_WALLPAPER).remove(KEY_WALLPAPER_BRIGHTNESS).remove(KEY_WALLPAPER_PICTURE_DEG).remove(KEY_WALLPAPER_TURN_DEG)
             .remove(KEY_WALLPAPER_MOTION).remove(KEY_WALLPAPER_DARKEN).remove("wallpaper_brightness").apply()
     }
@@ -333,6 +334,29 @@ class SpaceStore(context: Context) {
     var readability: Boolean
         get() = prefs.getBoolean(KEY_READABILITY, false)
         set(value) = prefs.edit().putBoolean(KEY_READABILITY, value).apply()
+
+    /** AI 3D, experimental ([com.hayeco.flipspaces.core.spatial.Ai3d]): off unless switched on, and only in builds with its model. */
+    var ai3d: Boolean
+        get() = prefs.getBoolean(KEY_AI_3D, false)
+        set(value) {
+            // Changed for every window, so what single windows were set to is over.
+            if (value != ai3d) prefs.edit().putBoolean(KEY_AI_3D, value).remove(KEY_AI_3D_APPS).apply()
+        }
+
+    /** The apps with AI 3D set on their own window ([com.hayeco.flipspaces.core.spatial.Ai3dApps]). */
+    var ai3dApps: String?
+        get() = prefs.getString(KEY_AI_3D_APPS, null)
+        set(value) = prefs.edit().putString(KEY_AI_3D_APPS, value).apply()
+
+    /** AI 3D's depth, a step of [com.hayeco.flipspaces.core.spatial.Ai3d.strength]. */
+    var ai3dStrength: Int
+        get() = com.hayeco.flipspaces.core.spatial.Ai3d.clampStrength(prefs.getInt(KEY_AI_3D_STRENGTH, com.hayeco.flipspaces.core.spatial.Ai3d.DEFAULT_STRENGTH))
+        set(value) = prefs.edit().putInt(KEY_AI_3D_STRENGTH, com.hayeco.flipspaces.core.spatial.Ai3d.clampStrength(value)).apply()
+
+    /** AI 3D's model on the phone's processor, the default: it starts at once and lost no more frames than the graphics chip (Flip 7). */
+    var ai3dProcessor: Boolean
+        get() = prefs.getBoolean(KEY_AI_3D_PROCESSOR, true)
+        set(value) = prefs.edit().putBoolean(KEY_AI_3D_PROCESSOR, value).apply()
 
     /** 1.6.37: what is behind the windows ([com.hayeco.flipspaces.core.spatial.Wallpaper]), none until chosen. */
     var wallpaper: com.hayeco.flipspaces.core.spatial.Wallpaper.Settings
@@ -1054,6 +1078,10 @@ class SpaceStore(context: Context) {
         private const val KEY_WINDOW_GLOW = "window_glow_122"
         private const val KEY_WINDOW_GLOW_COLOR = "window_glow_color_122"
         private const val KEY_READABILITY = "readability"
+        private const val KEY_AI_3D = "ai_3d"
+        private const val KEY_AI_3D_APPS = "ai_3d_apps"
+        private const val KEY_AI_3D_STRENGTH = "ai_3d_strength"
+        private const val KEY_AI_3D_PROCESSOR = "ai_3d_processor"
         private const val KEY_WALLPAPER = "wallpaper"
         // Unreleased: a new key, so everyone starts at the new full brightness (the old default, 70, was saved as chosen).
         private const val KEY_WALLPAPER_BRIGHTNESS = "wallpaper_brightness_2"

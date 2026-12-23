@@ -685,6 +685,16 @@
     <string name="home_screen_size_help" formatted="false">グラス本体の「表示サイズ」（グラスのメニュー）に合わせてください。全体を表示するには、グラスとここの両方で表示サイズを 100 % にします。130 % はグラスのパネルより広く、端が切れます。3D のサイズは、グラスのワープがオンのときにグラスのログから読み取ります。</string>
     <string name="home_readability">読みやすさ</string>
     <string name="home_readability_help">すべてのウィンドウの文字を大きくします（3分の1大きく）。1080pのグラス向け。ウィンドウのサイズは変わらず、オフにすると各ウィンドウは元に戻ります。</string>
+    <string name="home_ai_3d">AI 3D（試験中）</string>
+    <string name="home_ai_3d_help">使用中のウィンドウの平面の画像や動画に奥行きを付けます。先に下の3Dとグラス本体の3Dモードをオンにしてください。スマートフォンに大きな負荷がかかるため、熱くなったり電池の減りが早くなったりすることがあります。すでにサイドバイサイド3DのウィンドウとPC画面には使われません。1つのウィンドウだけでオンにするには、ウィンドウの上の AI ボタンかメニューを使ってください。</string>
+    <string name="pad_ai_3d_in">%1$s で AI 3D（試験中）</string>
+    <string name="pad_ai_3d_subtitle">平面の画像や動画に奥行きを付けます。スマートフォンに負荷がかかり、熱くなることがあります。</string>
+    <string name="space_ai_3d_on">AI 3D オン（試験中）</string>
+    <string name="space_ai_3d_off">AI 3D オフ</string>
+    <string name="space_ai_3d_needs_3d">AI 3D：奥行きを見るにはグラスを3Dにしてください</string>
+    <string name="home_ai_3d_strength">AI 3Dの奥行き: %1$d / %2$d</string>
+    <string name="home_ai_3d_graphics">グラフィックチップで実行</string>
+    <string name="home_ai_3d_processor">プロセッサで実行</string>
     <string name="home_stereo">3D: ウィンドウを実際の奥行きで表示</string>
     <string name="home_stereo_help">オン: 左右の目に別々の映像を表示し、ウィンドウが本来の距離に見えます。オフ: 両目に同じ映像を表示し、最も安定します。ランチャーの 3D / 2D ボタンでも切り替えられます。3D の目の間隔: %1$.0f mm</string>
     <string name="home_window_glow_percent">ウィンドウの光: %1$d %%</string>

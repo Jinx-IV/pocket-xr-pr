@@ -157,6 +157,16 @@ class SendLogs1114Test {
     }
 
     /** The folder [SendLogs] reads when the app's own log writer has not started (as here). */
+    @Test
+    fun ai3dsOwnLogGoesAlongOnceItHasRun() {
+        assertFalse("ai-3d.txt" in unzip(SendLogs.build(app).first.readBytes()).keys)
+        com.hayeco.flipspaces.spatial.Ai3dLog.i(app, "processor; 6.3 maps a second")
+        val entries = unzip(SendLogs.build(app).first.readBytes())
+        val text = entries["ai-3d.txt"]!!
+        assertTrue(text, text.startsWith("AI 3D when these logs were sent: ") && text.contains("---- Pocket XR ") && text.contains("processor; 6.3 maps a second"))
+        assertTrue(entries["about.txt"]!!.contains("ai-3d.txt"))
+    }
+
     private fun logDir(): File = (app.getExternalFilesDir("logs") ?: File(app.filesDir, "logs")).apply { mkdirs() }
 
     private fun unzip(bytes: ByteArray): LinkedHashMap<String, String> {

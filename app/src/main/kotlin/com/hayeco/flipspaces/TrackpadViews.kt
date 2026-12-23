@@ -725,6 +725,10 @@ interface PadHost {
     /** 1.2.3 (issue 58): the focused window's label and whether its app shows Side by side 3D, or null with none focused. */
     fun focusedSideBySide(): Pair<String, Boolean>?
 
+    /** The focused window's label and whether its app shows AI 3D; null when there is none or this build cannot. */
+    fun focusedAi3d(): Pair<String, Boolean>?
+    fun ai3dChosen(on: Boolean)
+
     /** 1.3.3: the focused window's name and shape, for the Shape row; null without one. */
     fun focusedShape(): Pair<String, Float>?
 
@@ -2436,7 +2440,7 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
     /** What the open Menu's This window and Arrange were built from ([refreshDrawerForFocus]). */
     private var builtFor: Any? = null
 
-    private fun focusInputs(): Any = listOf(host.focusedTextSize(), host.focusedSideBySide(), host.focusedSwipeScroll(), host.windowCount(), host.textSizeBusy())
+    private fun focusInputs(): Any = listOf(host.focusedTextSize(), host.focusedAi3d(), host.focusedSideBySide(), host.focusedSwipeScroll(), host.windowCount(), host.textSizeBusy())
 
     /**
      * 1.2.6 (Mike: the Menu "has become congested and feels like too much"): built from [TrackpadMenu], which picks the
@@ -2559,6 +2563,7 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
             controllerMode = host.controllerMode(),
             textSizeShown = host.focusedTextSize() != null,
             shapeShown = host.focusedShape() != null,
+            ai3dShown = host.focusedAi3d() != null,
             sideBySideShown = sideBySide != null,
             sideBySideOn = sideBySide?.second == true,
             swipeScrollShown = host.focusedSwipeScroll() != null,
@@ -2705,6 +2710,12 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
                 })
             }.orEmpty()
             MenuItem.TEXT_SIZE -> host.focusedTextSize()?.let { (label, percent) -> listOf(textSizeRow(label, percent, host.textSizeBusy()).apply { tag = MENU_TEXT_SIZE }) }.orEmpty()
+            MenuItem.AI_3D -> host.focusedAi3d()?.let { (label, on) ->
+                listOf(row(R.drawable.ic_cover_view, c.getString(R.string.pad_ai_3d_in, label), tick = on, subtitle = c.getString(R.string.pad_ai_3d_subtitle)) {
+                    closeDrawer()
+                    host.ai3dChosen(!on)
+                })
+            }.orEmpty()
             // 1.2.3 (issue 58): Side by side 3D for the focused window's app.
             MenuItem.SIDE_BY_SIDE -> host.focusedSideBySide()?.let { (label, on) ->
                 listOf(row(R.drawable.ic_cover_view, c.getString(R.string.pad_side_by_side_in, label), tick = on, subtitle = c.getString(R.string.pad_side_by_side_subtitle)) {

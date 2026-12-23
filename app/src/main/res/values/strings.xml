@@ -888,6 +888,16 @@
     <string name="home_screen_size_help" formatted="false">Set these to the glasses\' own Display size (their menu). For the full view set Display size to 100 % on the glasses and here; 130 % is wider than their panels and cuts the edges. The 3D size is read from the glasses\' own log whenever Glasses warp has it on.</string>
     <string name="home_readability">Readability</string>
     <string name="home_readability_help">Larger text in every window (a third bigger), for 1080p glasses. The windows keep their size; turning it off puts every window back as it was.</string>
+    <string name="home_ai_3d">AI 3D (experimental)</string>
+    <string name="home_ai_3d_help">Gives flat pictures and videos depth in the window you are using. Turn on 3D below and the glasses\' own 3D mode first. It works the phone hard, so it can get warm and drain faster. Not used for windows already in side by side 3D or for PC screens. To turn it on for one window only, use the AI button above that window or the Menu.</string>
+    <string name="pad_ai_3d_in">AI 3D in %1$s (experimental)</string>
+    <string name="pad_ai_3d_subtitle">Gives flat pictures and videos depth. The phone works hard and can get warm.</string>
+    <string name="space_ai_3d_on">AI 3D on (experimental)</string>
+    <string name="space_ai_3d_off">AI 3D off</string>
+    <string name="space_ai_3d_needs_3d">AI 3D: the glasses need to be in 3D to see depth</string>
+    <string name="home_ai_3d_strength">AI 3D depth: %1$d of %2$d</string>
+    <string name="home_ai_3d_graphics">Run it on the graphics chip</string>
+    <string name="home_ai_3d_processor">Run it on the processor</string>
     <string name="home_stereo">3D: windows at real depth</string>
     <!-- %1$.0f: eye distance in millimetres -->
     <string name="home_stereo_help">On: each eye gets its own picture, so windows sit at their distance. Off: the same picture in both eyes, the steadiest. The 3D / 2D button in the launcher switches it too. Eye distance for 3D: %1$.0f mm</string>
