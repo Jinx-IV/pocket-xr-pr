@@ -30,6 +30,17 @@ class HeadUsbAskTest {
         assertEquals(HeadUsbAsk.MAX_ASKS, asked)
     }
 
+    @Test fun theUsersTapAsksAtOnceAndStartsTheCountOver() {
+        val ask = HeadUsbAsk()
+        assertFalse(ask.spent)
+        (0L..60_000L step 1_000).forEach { ask.due(glasses, true, it) }
+        assertTrue(ask.spent)
+        ask.askAgain(70_000)
+        assertFalse(ask.spent)
+        assertTrue(ask.due(glasses, false, 70_000))
+        assertEquals(1, ask.asks)
+    }
+
     @Test fun aReplugUnderTheSameNameStartsOver() {
         val ask = HeadUsbAsk()
         (0L..60_000L step 1_000).forEach { ask.due(glasses, true, it) }

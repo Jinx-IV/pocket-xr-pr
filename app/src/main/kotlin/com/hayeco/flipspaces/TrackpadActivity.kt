@@ -552,6 +552,9 @@ open class TrackpadActivity : Activity(), PadHost {
         main.removeCallbacks(ticker)
         main.post(ticker)
         offerShizuku()
+        // Unreleased: Shizuku's note, without which no window opens, is not covered by the USB one.
+        val shell = com.hayeco.flipspaces.platform.ShizukuBridge.status(this) == com.hayeco.flipspaces.core.ShizukuStatus.READY
+        usbOfferFromMs = SystemClock.uptimeMillis() + if (shell) 0L else 16_000L
     }
 
     /**
@@ -590,8 +593,30 @@ open class TrackpadActivity : Activity(), PadHost {
         }
     }
 
+    /** Unreleased: this spell of missing USB access was offered here; the note comes back when the trackpad does. */
+    private var usbOffered = false
+    private var usbOfferFromMs = 0L
+
+    /**
+     * Unreleased (a Flip 6 tester, XBX A01+: Android's USB prompt was missed and head tracking stayed off until a replug):
+     * once Pocket XR has stopped asking on its own, the trackpad offers the prompt at one tap.
+     */
+    private fun offerUsbAccess() {
+        if (!com.hayeco.flipspaces.spatial.HeadTracker.usbAsksSpent.value) {
+            usbOffered = false
+            return
+        }
+        if (usbOffered || SystemClock.uptimeMillis() < usbOfferFromMs) return
+        usbOffered = true
+        Log.i(TAG, "head tracking still has no USB access: the trackpad offers Android's prompt again")
+        screen.showAction(getString(R.string.pad_usb_needed), getString(R.string.head_allow_usb), millis = 20_000L) {
+            com.hayeco.flipspaces.spatial.HeadTracker.askUsbAgain("the trackpad's note")
+        }
+    }
+
     override fun onPause() {
         resumed = false
+        usbOffered = false
         com.hayeco.flipspaces.pointer.PointerSetupNeed.trackpadInFront = false
         // 1.2.3 (issue 59): the Game controller lets go too (touches lifted, the gamepad centred), via releaseGameKeys.
         // 1.2.3 (issue 59): a game key held as the trackpad goes is let go, so the game is not left holding it.
@@ -897,6 +922,7 @@ open class TrackpadActivity : Activity(), PadHost {
 
         private fun tick() {
             val now = SystemClock.uptimeMillis()
+            offerUsbAccess()
             // 0.5.37: the Control Center's requests from the glasses, then this trackpad's state for it to show.
             while (true) {
                 when (val r = SpaceSession.padRequests.poll() ?: break) {

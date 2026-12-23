@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unreleased: the trackpad's note and the head tracking screen's button when the glasses' USB access is missing. -->
+<resources>
+    <string name="pad_usb_needed">머리 추적을 사용하려면 안경에 대한 USB 액세스가 필요해요.</string>
+    <string name="head_allow_usb">USB 액세스 허용</string>
+</resources>

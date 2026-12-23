@@ -227,6 +227,9 @@ object CoverTrackpad {
         return if (glasses != null && glasses >= 0) phone + glasses else phone
     }
 
+    /** Unreleased: the phone's own screens, the cover included, on or off; the main screen alone when they cannot be read. */
+    fun phoneScreenIds(): List<Int> = phoneScreens().map { it.displayId }.ifEmpty { listOf(Display.DEFAULT_DISPLAY) }
+
     private fun phoneScreens(): List<PhoneScreen> {
         val dm = appContext?.getSystemService(DisplayManager::class.java) ?: return emptyList()
         val glasses = GlassesAutoOpen.glassesDisplayId()

@@ -122,7 +122,7 @@ fun HeadTrackingScreen(
                 ButtonPair {
                     if (ok) LitButton(stringResource(R.string.head_recentre), Modifier.weight(1f).fillMaxHeight(), onClick = onRecentre)
                     if (ok) GlassButton(stringResource(R.string.head_try_again), Modifier.weight(1f).fillMaxHeight(), onClick = onRetry)
-                    else LitButton(stringResource(R.string.head_try_again), Modifier.weight(1f).fillMaxHeight(), onClick = onRetry)
+                    else LitButton(stringResource(if (status is HeadTrackingStatus.UsbPermission) R.string.head_allow_usb else R.string.head_try_again), Modifier.weight(1f).fillMaxHeight(), onClick = onRetry)
                 }
             }
         }

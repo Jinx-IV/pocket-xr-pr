@@ -588,7 +588,7 @@ object GlassesAutoOpen {
         // Unreleased (Presentation mode): the shell starts the Space on the phone's screen, drawing on the glasses.
         if (surface == GlassesSurface.SPACE && SpaceActivity.runningOn(display.id) == null && AppLauncher.presentsSpace(context, display.id, refused = false)) {
             Thread {
-                val r = ShizukuBridge.shell(PresentedSpace.shellCommand(display.id, space, SpaceActivity.EXTRA_PRESENT_ON))
+                val r = ShizukuBridge.shell(PresentedSpace.shellCommand(display.id, space, SpaceActivity.EXTRA_PRESENT_ON, PresentedSpace.phoneScreen(CoverTrackpad.reading().inUseDisplayId)))
                 val outcome = if (PlugInCheck.shellStarted(r.exitCode, r.output)) PresentedSpace.line(display.id, "started by the shell")
                 else "Presentation mode: the shell could not start the Space on the phone (am: ${r.exitCode}, ${r.output.trim().ifEmpty { "no output" }})"
                 main.post { ModeLog.decided(where, choice, outcome) }
