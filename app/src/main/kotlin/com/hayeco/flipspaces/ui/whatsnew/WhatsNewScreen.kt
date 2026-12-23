@@ -96,6 +96,13 @@ internal class NoteWords(val title: String, val body: String, val tried: String)
 @Composable
 internal fun words(topic: WhatsNew.Topic): NoteWords {
     val (t, b, r) = when (topic) {
+        WhatsNew.Topic.SPATIAL_KEYBOARD -> Triple(R.string.whats_new_spatial_keyboard_title, R.string.whats_new_spatial_keyboard_body, R.string.whats_new_spatial_keyboard_tried)
+        WhatsNew.Topic.AI_3D -> Triple(R.string.whats_new_ai_3d_title, R.string.whats_new_ai_3d_body, R.string.whats_new_ai_3d_tried)
+        WhatsNew.Topic.IMMERSIVE_FLAT -> Triple(R.string.whats_new_immersive_flat_title, R.string.whats_new_immersive_flat_body, R.string.whats_new_immersive_flat_tried)
+        WhatsNew.Topic.SETTINGS_LOOK -> Triple(R.string.whats_new_settings_look_title, R.string.whats_new_settings_look_body, R.string.whats_new_settings_look_tried)
+        WhatsNew.Topic.WALLPAPER_LOAD -> Triple(R.string.whats_new_wallpaper_load_title, R.string.whats_new_wallpaper_load_body, R.string.whats_new_wallpaper_load_tried)
+        WhatsNew.Topic.MIRROR_FULL_SCREEN -> Triple(R.string.whats_new_mirror_full_screen_title, R.string.whats_new_mirror_full_screen_body, R.string.whats_new_mirror_full_screen_tried)
+        WhatsNew.Topic.FOLDED_FLIP -> Triple(R.string.whats_new_folded_flip_title, R.string.whats_new_folded_flip_body, R.string.whats_new_folded_flip_tried)
         WhatsNew.Topic.LIVING_WALLPAPERS -> Triple(R.string.whats_new_living_wallpapers_title, R.string.whats_new_living_wallpapers_body, R.string.whats_new_living_wallpapers_tried)
         WhatsNew.Topic.NEW_LOOK -> Triple(R.string.whats_new_new_look_title, R.string.whats_new_new_look_body, R.string.whats_new_new_look_tried)
         WhatsNew.Topic.RECALIBRATE_GLASSES -> Triple(R.string.whats_new_recalibrate_glasses_title, R.string.whats_new_recalibrate_glasses_body, R.string.whats_new_recalibrate_glasses_tried)

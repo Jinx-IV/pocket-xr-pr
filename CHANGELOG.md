@@ -2,8 +2,30 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 1.9.0: A keyboard in the glasses, AI 3D and new Settings screens
 
+- **A keyboard in your glasses.** A full keyboard that sits under the window you are typing into. Press its keys with the
+  cursor, the Spatial Mouse or a pinch, hold a letter for accents, and drag its corner to resize it. It is off until you
+  turn it on with the keyboard button in the Control Center or in the Menu, and the phone's keyboard stays away while it
+  is open. It types Latin letters only for now. Suggested by John Davis. Not tried on glasses yet.
+- **AI 3D (experimental).** Gives flat pictures and videos depth, one window at a time. Press the AI button above a
+  window or turn it on in the Menu, with the glasses in 3D. It is off to start with and remembered for each app. It works
+  the phone hard, so the phone can get warm. It doesn't work on the XREAL Aura's puck. Built on MUYYUM's work in their
+  fork of Pocket XR (Discussion #456). Tried on an XREAL Aura with a Galaxy Z Flip 7, before the AI button was added.
+- **Immersive can stay flat.** Turn on Flat screen in Immersive in the Menu and the big window opens flat every time.
+  Suggested by John Davis. Not tried on glasses yet.
+- **No glow round the Immersive window.** The coloured glow and the bright rim fade out as Immersive starts and come back
+  when you leave. Asked for by Mike. Tried on an XREAL Aura with a Galaxy Z Flip 7.
+- **Moving wallpapers go easy on slower phones.** A wallpaper that is too heavy for the phone now becomes a still
+  picture, and the Wallpaper screen says so. Reported by Crr66 on a Galaxy S20. Not tried on that phone yet.
+- **Full screen on phones that only mirror to the glasses.** Full screen now keeps the app's window open and fills your
+  view with it, where before the app closed. Pocket XR also says when its helper needs starting instead of showing an
+  Android error, and the main screen no longer offers switches that do nothing on these phones. Found in Anton
+  Kravchenko's logs from a vivo V2562 with XREAL One Pro+ glasses. Not tried on a phone or glasses yet.
+- **Folded Flip phones stay in the Space.** On a folded phone that only mirrors to the glasses, opening an app no longer
+  sends the glasses back to mirroring, and apps that open on the phone are moved into their window. On these phones
+  pressing Home now leaves the Space on the glasses, and closing the Space ends it. If head tracking still needs USB
+  access, there is now a button for it. Reported by a Galaxy Z Flip 6 tester. Not tried on that phone yet.
 - **A better organised Settings list.** The one long list is now short groups: Your Space, Glasses, Steady mode,
   Controls, Help and App. At the top a picture of the glasses lights up when yours are plugged in, and anything that
   stops the Space from working, such as a helper that isn't set up, comes right under it with a button. Asked for by
@@ -18,15 +40,17 @@ Each release lists what changed for people using Pocket XR. Versions follow [sem
 - **Wallpapers that move and surround you.** The five built-in wallpapers have been redrawn, with drifting clouds, a
   living aurora, more depth and a sharper horizon. There are three new ones: Above the clouds, Moonlit sea and Silk. A
   wallpaper holds still if the phone gets very hot, and Motion on the Wallpaper screen turns the movement off. They use
-  more graphics memory than before. Asked for by Mike. Not tried on a phone or glasses yet, so how smooth they are and
-  how warm the phone gets are still to be found out.
+  more graphics memory than before. Asked for by Mike. Tried for a few minutes on an
+  XREAL Aura with a Galaxy Z Flip 7.
 - **A new look for the Control Center and the app launcher.** The Control Center lights up what is on and shows a
   picture of each window layout, with a bigger clock and one large cursor speed slider. The launcher has a large clock,
-  bigger icons and labels, and clearer page dots and arrows. Asked for by Mike. Not tried on a phone or glasses yet.
+  bigger icons and labels, and clearer page dots and arrows. Asked for by Mike. Tried on an XREAL Aura with a
+  Galaxy Z Flip 7.
 - **A new look for the trackpad and its Menu.** The trackpad's dots light up near your fingers, and the window keys sit
   together in one bar. The Menu has a status line at the top, round quick buttons, real switches instead of ON and OFF,
   and pictures for the window layouts. Pocket mode has moved up next to Control Center. On the cover screen the Spatial
-  Mouse button no longer covers the Keyboard key. Asked for by Mike. Not tried on a phone or glasses yet.
+  Mouse button no longer covers the Keyboard key. Asked for by Mike. Tried on an XREAL Aura with a
+  Galaxy Z Flip 7.
 
 ## 1.7.8: Recalibrate glasses on demand, per-pair VITURE calibration, and steadier mouse capture
 

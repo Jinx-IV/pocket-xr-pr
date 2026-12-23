@@ -14,6 +14,15 @@ object WhatsNew {
 
     /** One change people would notice. The app keys its words and its icon on the name. */
     enum class Topic {
+        // 1.9.0
+        SPATIAL_KEYBOARD,
+        AI_3D,
+        IMMERSIVE_FLAT,
+        SETTINGS_LOOK,
+        WALLPAPER_LOAD,
+        MIRROR_FULL_SCREEN,
+        FOLDED_FLIP,
+
         // 1.8.0
         LIVING_WALLPAPERS,
         NEW_LOOK,
@@ -65,10 +74,23 @@ object WhatsNew {
      */
     val RELEASES: List<Release> = listOf(
         Release(
+            "1.9.0",
+            listOf(
+                Note(Topic.SPATIAL_KEYBOARD, Kind.NEW, Tried.NOT_YET),
+                Note(Topic.AI_3D, Kind.NEW, Tried.ON_GLASSES),
+                Note(Topic.IMMERSIVE_FLAT, Kind.NEW, Tried.NOT_YET),
+                Note(Topic.SETTINGS_LOOK, Kind.BETTER, Tried.NOT_YET),
+                Note(Topic.WALLPAPER_LOAD, Kind.FIXED, Tried.NOT_YET),
+                Note(Topic.MIRROR_FULL_SCREEN, Kind.FIXED, Tried.NOT_YET),
+                Note(Topic.FOLDED_FLIP, Kind.FIXED, Tried.NOT_YET),
+            ),
+            headline = Topic.SPATIAL_KEYBOARD,
+        ),
+        Release(
             "1.8.0",
             listOf(
-                Note(Topic.LIVING_WALLPAPERS, Kind.NEW, Tried.NOT_YET),
-                Note(Topic.NEW_LOOK, Kind.BETTER, Tried.NOT_YET),
+                Note(Topic.LIVING_WALLPAPERS, Kind.NEW, Tried.ON_GLASSES),
+                Note(Topic.NEW_LOOK, Kind.BETTER, Tried.ON_GLASSES),
             ),
             headline = Topic.LIVING_WALLPAPERS,
         ),
