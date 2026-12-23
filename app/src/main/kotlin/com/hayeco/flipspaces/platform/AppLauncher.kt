@@ -116,14 +116,20 @@ object AppLauncher {
     /**
      * Unreleased (Presentation mode): the Space opened on the phone's own screen, drawing on [glassesId] in a
      * Presentation ([SpaceActivity.EXTRA_PRESENT_ON]). A Space already presented comes to the front with its trackpad.
+     * On the screen in use, which is the cover of a folded phone ([PresentedSpace.phoneScreen]), then the main screen if
+     * Android refuses it there.
      */
     fun openPresented(context: Context, glassesId: Int, why: String): LaunchFailure? {
         val intent = Intent(context, SpaceActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             .putExtra(SpaceActivity.EXTRA_PRESENT_ON, glassesId)
-        val options = ActivityOptions.makeBasic().setLaunchDisplayId(android.view.Display.DEFAULT_DISPLAY)
-        val failure = start(context, intent, options)
-        if (failure == null) Log.i(TAG, PresentedSpace.line(glassesId, why)) else Log.w(TAG, "Presentation mode: the Space would not open on the phone for display $glassesId ($why): ${failure.message}")
+        val phone = PresentedSpace.phoneScreen(com.hayeco.flipspaces.CoverTrackpad.reading().inUseDisplayId)
+        var failure = start(context, intent, ActivityOptions.makeBasic().setLaunchDisplayId(phone))
+        if (failure != null && phone != android.view.Display.DEFAULT_DISPLAY) {
+            Log.w(TAG, "Presentation mode: the Space would not open on the phone's display $phone (${failure.message}); the main screen instead")
+            failure = start(context, intent, ActivityOptions.makeBasic().setLaunchDisplayId(android.view.Display.DEFAULT_DISPLAY))
+        }
+        if (failure == null) Log.i(TAG, PresentedSpace.line(glassesId, why) + "; phone display $phone") else Log.w(TAG, "Presentation mode: the Space would not open on the phone for display $glassesId ($why): ${failure.message}")
         return failure
     }
 

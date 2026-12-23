@@ -197,6 +197,8 @@ class HeadTrackingActivity : ComponentActivity() {
                     },
                     onSendLogs = { SendLogs.send(this, this) },
                     onRetry = {
+                        // Unreleased: waiting for USB access, the button asks for it.
+                        if (HeadTracker.status.value is com.hayeco.flipspaces.core.spatial.HeadTrackingStatus.UsbPermission) HeadTracker.askUsbAgain("the head tracking screen")
                         HeadTracker.release()
                         HeadTracker.acquire(this)
                         // 0.5.6: with the Space also holding the tracker it keeps running; try now, backoff reset.

@@ -980,7 +980,7 @@ class SpaceActivity : Activity() {
         // update, for one). The Space is single task, so the plug-in check's start for a Presentation came here instead
         // of opening a new one, and the display kept mirroring: it is made again, presented.
         val presentOn = intent.getIntExtra(EXTRA_PRESENT_ON, PresentedSpace.NONE)
-        if (presentOn >= 0 && presentOn != presentedOn && display?.displayId == Display.DEFAULT_DISPLAY) {
+        if (presentOn >= 0 && presentOn != presentedOn && display?.displayId in com.hayeco.flipspaces.CoverTrackpad.phoneScreenIds()) {
             Log.i(MODE_TAG, "the Space on the phone's screen (${if (presented) "presented on $presentedOn" else "not presented"}) is made again, presented on display $presentOn")
             setIntent(intent)
             presentedOn = presentOn
@@ -995,9 +995,55 @@ class SpaceActivity : Activity() {
         if (forcePresentation) main.post { checkSurface("asked for by a debug command") }
     }
 
+    /** Unreleased: between Android's start and stop of this activity. */
+    private var started = false
+
+    /** Unreleased: the Space draws and tracks the head ([startSpace], [stopSpace]). */
+    private var spaceRuns = false
+
+    /** Unreleased: a presented Space with another app over it on the phone stops and starts with the phone's screen. */
+    private val screenWatch = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: android.content.Context, intent: Intent) =
+            syncSpace(if (intent.action == Intent.ACTION_SCREEN_ON) "the phone's screen came on" else "the phone's screen went off")
+    }
+    private var watchingScreen = false
+
+    private fun watchScreen(on: Boolean) {
+        if (on == watchingScreen) return
+        watchingScreen = on
+        if (on) {
+            val filter = android.content.IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF) }
+            androidx.core.content.ContextCompat.registerReceiver(this, screenWatch, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+        } else {
+            runCatching { unregisterReceiver(screenWatch) }
+        }
+    }
+
+    /** Starts or stops the Space as [PresentedSpace.runs] says. Main thread. */
+    private fun syncSpace(why: String) {
+        val runs = PresentedSpace.runs(
+            started = started,
+            presented = presented && presentation != null && protectedOver == null,
+            screenOn = getSystemService(PowerManager::class.java)?.isInteractive != false,
+            glassesThere = getSystemService(DisplayManager::class.java)?.getDisplay(presentedOn) != null,
+            keptAwake = com.hayeco.flipspaces.GlassesReadyService.inForeground,
+            closing = isFinishing || isDestroyed || com.hayeco.flipspaces.AppExit.exited,
+        )
+        if (presented) Log.i(MODE_TAG, "Presentation mode: $why; the Space ${if (runs) (if (started) "runs" else "keeps running on the glasses behind the phone's app") else "stops and the glasses go back to the phone's picture"}")
+        if (runs == spaceRuns) return
+        if (runs) startSpace() else stopSpace()
+    }
+
     override fun onStart() {
         super.onStart()
         current = java.lang.ref.WeakReference(this)
+        started = true
+        if (presented) watchScreen(true)
+        syncSpace("started on the phone")
+    }
+
+    private fun startSpace() {
+        spaceRuns = true
         presentation?.let { runCatching { it.show() } }
         view.onResume()
         // 0.5.13: the display delay saved for these glasses (EDID name and product id).
@@ -1138,6 +1184,13 @@ class SpaceActivity : Activity() {
     }
 
     override fun onStop() {
+        started = false
+        syncSpace("something else is in front on the phone")
+        super.onStop()
+    }
+
+    private fun stopSpace() {
+        spaceRuns = false
         // 0.5.18: stopped by something coming over it (vc38: wm_stop_activity 0.5 s after the start).
         covered("was stopped")
         PanelHost.onReady -= holdOnGlasses
@@ -1164,7 +1217,6 @@ class SpaceActivity : Activity() {
         vsync?.stop()
         vsync = null
         view.onPause()
-        super.onStop()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -1177,7 +1229,7 @@ class SpaceActivity : Activity() {
 
     /** Full screen on the glasses or DeX display: maximize a freeform window and hide the bars. */
     private fun fillDisplay() {
-        DesktopWindow.fill(this, immersive = true, maximize = !maximizeRequested)
+        DesktopWindow.fill(this, immersive = true, maximize = !maximizeRequested && !presented)
         maximizeRequested = true
         reportDisplaySize()
     }
@@ -1776,6 +1828,9 @@ class SpaceActivity : Activity() {
     }
 
     override fun onDestroy() {
+        // Unreleased: a presented Space still running behind another app got no stop of its own.
+        watchScreen(false)
+        if (spaceRuns) stopSpace()
         main.removeCallbacks(protectedCheck)
         protectedOver = null
         SpaceSession.protectedOver = null

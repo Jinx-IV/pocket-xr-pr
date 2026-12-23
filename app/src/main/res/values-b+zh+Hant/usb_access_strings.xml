@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unreleased: the trackpad's note and the head tracking screen's button when the glasses' USB access is missing. -->
+<resources>
+    <string name="pad_usb_needed">頭部追蹤需要眼鏡的 USB 存取權限。</string>
+    <string name="head_allow_usb">允許 USB 存取</string>
+</resources>

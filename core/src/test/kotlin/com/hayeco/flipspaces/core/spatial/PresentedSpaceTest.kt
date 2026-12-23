@@ -38,6 +38,31 @@ class PresentedSpaceTest {
         assertTrue(SpaceUnplug.closeOnRemoved(7, 7))
     }
 
+    private fun runs(started: Boolean = false, presented: Boolean = true, screenOn: Boolean = true, glassesThere: Boolean = true, keptAwake: Boolean = true, closing: Boolean = false) =
+        PresentedSpace.runs(started, presented, screenOn, glassesThere, keptAwake, closing)
+
+    @Test
+    fun aPresentedSpaceKeepsRunningBehindAnotherAppOnThePhone() {
+        assertTrue(runs())
+        assertTrue(runs(started = true, screenOn = false))
+        assertFalse(runs(screenOn = false))
+        assertFalse(runs(glassesThere = false))
+        assertFalse("a frozen process would leave a stuck picture", runs(keptAwake = false))
+        assertFalse(runs(closing = true))
+        // A Space on the glasses' own display stops with its activity, as before.
+        assertFalse(runs(presented = false))
+        assertTrue(runs(started = true, presented = false))
+    }
+
+    @Test
+    fun aFoldedPhoneOpensThePresentedSpaceOnItsCover() {
+        assertEquals(1, PresentedSpace.phoneScreen(1))
+        assertEquals(0, PresentedSpace.phoneScreen(0))
+        assertEquals(0, PresentedSpace.phoneScreen(null))
+        val cmd = PresentedSpace.shellCommand(12, "pkg/.spatial.SpaceActivity", "present_on", PresentedSpace.phoneScreen(1))
+        assertEquals("1", cmd[cmd.indexOf("--display") + 1])
+    }
+
     @Test
     fun theShellStartsAPresentedSpaceOnThePhoneWithTheGlassesInItsExtra() {
         val cmd = PresentedSpace.shellCommand(12, "pkg/.spatial.SpaceActivity", "present_on")

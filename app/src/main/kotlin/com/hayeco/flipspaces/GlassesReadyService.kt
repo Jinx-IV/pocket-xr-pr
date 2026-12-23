@@ -50,6 +50,7 @@ class GlassesReadyService : Service() {
             startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
             Log.i(TAG, "glasses ready service in the foreground; display events reach the plug-in watcher")
             noteRunning(this, true)
+            inForeground = true
         } catch (e: RuntimeException) {
             // ForegroundServiceStartNotAllowedException, or a SecurityException for a missing permission.
             Log.w(TAG, "glasses ready service not in the foreground: ${e.javaClass.simpleName}: ${e.message}")
@@ -61,6 +62,7 @@ class GlassesReadyService : Service() {
 
     /** Exit, the switch off or a refused start: the service is no longer running, so an update starts nothing ([AfterUpdate]). */
     override fun onDestroy() {
+        inForeground = false
         noteRunning(this, false)
         super.onDestroy()
     }
@@ -100,6 +102,10 @@ class GlassesReadyService : Service() {
         private const val TAG = "FlipSpaces/Mode"
         private const val CHANNEL = "glasses_ready"
         private const val NOTIFICATION_ID = 8
+        /** Unreleased: in the foreground now, so Android does not freeze Pocket XR with nothing of it in front. */
+        @Volatile var inForeground = false
+            private set
+
         private const val ACTION_EXIT = "com.hayeco.flipspaces.EXIT"
 
         /** 1.1.10: Exit Pocket XR, for a notification action ([AppExit]). */

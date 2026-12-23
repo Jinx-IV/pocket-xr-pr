@@ -4289,7 +4289,8 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         if (strayPending || PanelHost.state.value != PanelHost.State.Ready) return
         strayPending = true
         strayCheckedMs = SystemClock.uptimeMillis()
-        PanelHost.rootTasks(com.hayeco.flipspaces.core.spatial.LaunchDisplay.PHONE_DISPLAY) { phone ->
+        // Unreleased: the cover screen too, where a folded Flip opens what an app starts.
+        PanelHost.phoneTasks { phone ->
             onGl {
                 strayPending = false
                 if (phone == null) return@onGl

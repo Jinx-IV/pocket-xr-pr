@@ -145,7 +145,7 @@ fun HeadTrackingScreen(
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(onClick = onRecentre, enabled = ok) { Text(stringResource(R.string.head_recentre)) }
-                            OutlinedButton(onClick = onRetry) { Text(stringResource(R.string.head_try_again)) }
+                            OutlinedButton(onClick = onRetry) { Text(stringResource(if (status is HeadTrackingStatus.UsbPermission) R.string.head_allow_usb else R.string.head_try_again)) }
                         }
                         FilterChip(selected = taps, onClick = { onTaps(!taps) }, label = { Text(stringResource(R.string.head_taps)) })
                         Text(stringResource(R.string.head_taps_help), style = MaterialTheme.typography.bodySmall)

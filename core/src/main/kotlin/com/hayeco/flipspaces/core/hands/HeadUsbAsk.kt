@@ -6,7 +6,8 @@ package com.hayeco.flipspaces.core.hands
  * that prompt, or XREAL's own app, opened by the same plug-in, sent the phone home and closed it; either way nobody saw
  * it, and the head was not followed until the next plug-in. Now it waits for the plug-in to settle, and asks again when
  * the trackpad is in front without access given: the prompt comes up over the trackpad, so it is then closed or under it.
- * At most [MAX_ASKS] times a plug-in, so a "no" is taken in the end.
+ * At most [MAX_ASKS] times a plug-in, so a "no" is taken in the end. After that only the user asks again ([askAgain],
+ * the trackpad's Allow USB access; a Flip 6 tester saw no prompt and had only a replug left).
  *
  * Times are on one clock (uptime), milliseconds. One thread.
  */
@@ -36,6 +37,15 @@ class HeadUsbAsk {
             askedAtMs = nowMs
         }
         return due
+    }
+
+    /** Every ask of this plug-in went unanswered or was refused: only the user's own tap asks again. */
+    val spent: Boolean get() = device != null && asks >= MAX_ASKS
+
+    /** The user asked for the prompt: the next [due] says yes at once, and the count starts over. */
+    fun askAgain(nowMs: Long) {
+        asks = 0
+        seenAtMs = nowMs - SETTLE_MS
     }
 
     /** The glasses left USB: the next plug-in starts over, even under the same device name. */

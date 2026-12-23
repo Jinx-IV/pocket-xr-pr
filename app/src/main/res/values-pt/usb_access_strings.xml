@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unreleased: the trackpad's note and the head tracking screen's button when the glasses' USB access is missing. -->
+<resources>
+    <string name="pad_usb_needed">O rastreamento de cabeça precisa de acesso USB aos seus óculos.</string>
+    <string name="head_allow_usb">Permitir acesso USB</string>
+</resources>
