@@ -5310,6 +5310,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         ai3d = store.ai3d && Ai3dModel.present(context)
         ai3dStrength = com.hayeco.flipspaces.core.spatial.Ai3d.strength(store.ai3dStrength)
         ai3dGraphics = !store.ai3dProcessor
+        if (ai3d) com.hayeco.flipspaces.Log.i("PocketXR/Ai3d", "depth step ${store.ai3dStrength + 1}, ${if (ai3dGraphics) "graphics chip" else "processor"} asked for")
     }
 
     /**
@@ -5328,7 +5329,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
     /** AI 3D: the program that draws window [id]'s picture with depth, ready but for the picture itself, or null. */
     private fun depthProgram(id: Int, footprint: Boolean): GlKit.Program? {
         if (!ai3d || ai3dRefused || eyeOffset.x == 0f || eyes.size != 2 || ultrawide) return null
-        val shown = windowDepth.shown(id) ?: return null
+        val shown = windowDepth.shown(id)?.takeIf { it.rise > 0f } ?: return null
         val warp = try {
             GlKit.warp(footprint)
         } catch (e: IllegalStateException) {
@@ -5338,7 +5339,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         }
         GLES30.glUseProgram(warp.program.id)
         val steps = com.hayeco.flipspaces.core.spatial.Ai3d.steps(thermalStatus, late.budget.missShare)
-        warp.apply(shown, if (eyeOffset.x < 0f) -1f else 1f, ai3dStrength, steps)
+        warp.apply(shown, if (eyeOffset.x < 0f) -1f else 1f, ai3dStrength * shown.rise, steps)
         return warp.program
     }
 

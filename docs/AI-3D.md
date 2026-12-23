@@ -4,8 +4,12 @@ Shows the flat picture in the focused window with depth. Off by default, and onl
 an ordinary build has neither the model nor the setting. Tried once, on 23 Dec 2026, on a Galaxy Z Flip 7 with
 the XREAL Aura (test build ai3dtest1): the model ran on the graphics chip (about 6 maps a second, 2.8 % of the Space's
 frames missed) and on the processor (0.8 % missed), but the picture kept adjusting and smeared, and was uncomfortable to
-watch. `DepthSteady`, the map before keeping its own motion, and a smaller shift came after that and **have not been tried
-on glasses**.
+watch. With `DepthSteady`, the map before keeping its own motion, and a smaller shift (ai3dtest2, same day and devices)
+there was no smearing and it was much better, but the picture was sometimes seen to turn 3D when a new scene started. Both
+chips made about 6 maps a second; the Space missed 1.4 % of its frames with the graphics chip, 1.8 % with the processor
+and 0.7 % with AI 3D off, over about two minutes each and not with the same heat or touches, so neither chip is shown to
+be better. Depth easing in at a new scene and the speed hint for tidying maps came after that and **have not been tried on
+glasses**.
 
 The idea, the shader and most of the numbers are MUYYUM's, from their fork of Pocket XR
 ([Discussion 456](https://github.com/pocket-xr/pocket-xr/discussions/456), GPLv3 like Pocket XR).
@@ -23,6 +27,8 @@ The idea, the shader and most of the numbers are MUYYUM's, from their fork of Po
 2. A thread of its own runs Depth-Anything-V2-Small at 224 x 126 (`Ai3dModel`, LiteRT) holds its guesses
    steady from one to the next (`DepthSteady`) and cleans the map up (`DepthRefine`). On the graphics chip it asks for low priority. If the chip refuses the model, the processor runs it.
 3. `DepthMotion` follows the picture between maps, so an edge keeps its depth while it moves.
+   It also sees a scene cut, within a frame or two. The new scene is then flat until its own first map is in, and its
+   depth grows over a second (`Ai3d.rise`), so an old scene's depth is not left on a new one.
 4. The window's shader (`GlKit`, `WARP`) shifts the picture for each eye. It is a program of its own, made when first
    needed. The windows' ordinary shaders are the same as without AI 3D.
 

@@ -1,6 +1,7 @@
 package com.hayeco.flipspaces.core.spatial
 
 import kotlin.math.abs
+import kotlin.math.sqrt
 
 /**
  * AI 3D's motion field: how far each block of the picture has moved since the shown depth map's own picture, so the map can
@@ -29,6 +30,13 @@ class DepthMotion {
     var change = 1f
         private set
 
+    /** The last sample is another scene than the one before, see [sceneChanged]. */
+    var cut = false
+        private set
+    private val changed = BooleanArray(BLOCKS)
+    private var lost = 0L
+    private var changedSad = 0
+
     /** The mean sideways move now, pixels of the sample. */
     val meanShift: Float get() = shiftX.sumOf { abs(it).toDouble() }.toFloat() / BLOCKS
 
@@ -36,6 +44,7 @@ class DepthMotion {
     fun reset() {
         have = false
         change = 1f
+        cut = false
         for (a in arrayOf(totalX, totalY, shiftX, shiftY, olderShiftX, olderShiftY)) a.fill(0f)
         baseX = FloatArray(BLOCKS)
         baseY = FloatArray(BLOCKS)
@@ -73,8 +82,12 @@ class DepthMotion {
             return false
         }
         change = diff.toFloat() / (W * H * 255f)
+        cut = false
         if (change < NO_CHANGE) return false
+        lost = 0L
+        changedSad = (spread(null) * BLOCK_CHANGED).toInt().coerceIn(3, 8) * TAPS
         for (by in 0 until ROWS) for (bx in 0 until COLS) match(bx, by)
+        cut = sceneChanged()
         shifts()
         return true
     }
@@ -100,6 +113,8 @@ class DepthMotion {
             }
         }
         val i = by * COLS + bx
+        changed[i] = sad(x0, y0, 0, 0) > changedSad
+        if (changed[i]) lost += bestSad
         val rx = totalX[i] - baseX[i]
         val ry = totalY[i] - baseY[i]
         if (bestSad <= SAD_OK) {
@@ -110,6 +125,65 @@ class DepthMotion {
             totalX[i] = baseX[i] + rx * 0.85f
             totalY[i] = baseY[i] + ry * 0.85f
         }
+    }
+
+    /**
+     * A cut changes the whole of the video's rectangle at once (the page round it may stay), into something that is not
+     * found nearby in the picture before and is lit differently. Fast movement does one or two of these, not all.
+     */
+    private fun sceneChanged(): Boolean {
+        var n = 0
+        var left = COLS
+        var right = -1
+        var top = ROWS
+        var bottom = -1
+        for (i in 0 until BLOCKS) if (changed[i]) {
+            n++
+            left = minOf(left, i % COLS)
+            right = maxOf(right, i % COLS)
+            top = minOf(top, i / COLS)
+            bottom = maxOf(bottom, i / COLS)
+        }
+        if (n < BLOCKS * CUT_SHARE || n < (right - left + 1) * (bottom - top + 1) * CUT_FILL) return false
+        if (lost.toFloat() / (n * TAPS) < CUT_LOST * maxOf(spread(changed), 6f)) return false
+        return relit(n * CELL * CELL) > CUT_RELIT
+    }
+
+    /** The brightness's standard deviation over both samples, 0 to 255, of the blocks in [only] or of them all. */
+    private fun spread(only: BooleanArray?): Float {
+        var n = 0
+        var sum = 0L
+        var squares = 0L
+        for (i in 0 until W * H) {
+            if (only != null && !only[i / W / CELL * COLS + i % W / CELL]) continue
+            val a = luma[i].toInt() and 0xFF
+            val b = before[i].toInt() and 0xFF
+            n += 2
+            sum += a + b
+            squares += a * a + b * b
+        }
+        if (n == 0) return 0f
+        val mean = sum.toDouble() / n
+        return sqrt(maxOf(squares.toDouble() / n - mean * mean, 0.0)).toFloat()
+    }
+
+    /** The share of the changed blocks' [n] pixels that would have to change brightness to light the one like the other. */
+    private fun relit(n: Int): Float {
+        var low = 255
+        var high = 0
+        for (i in 0 until W * H) if (changed[i / W / CELL * COLS + i % W / CELL]) {
+            val a = luma[i].toInt() and 0xFF
+            val b = before[i].toInt() and 0xFF
+            low = minOf(low, a, b)
+            high = maxOf(high, a, b)
+        }
+        val more = IntArray(BINS)
+        val span = high - low + 1
+        for (i in 0 until W * H) if (changed[i / W / CELL * COLS + i % W / CELL]) {
+            more[((luma[i].toInt() and 0xFF) - low) * BINS / span]++
+            more[((before[i].toInt() and 0xFF) - low) * BINS / span]--
+        }
+        return more.sumOf { abs(it) } / 2f / n
     }
 
     private fun sad(x0: Int, y0: Int, dx: Int, dy: Int): Int {
@@ -178,7 +252,18 @@ class DepthMotion {
         const val BLOCKS = COLS * ROWS
         const val SEARCH = 7
         private const val TAP = 3
-        private const val SAD_OK = 18 * 9
+        private const val TAPS = 9
+        private const val SAD_OK = 18 * TAPS
+
+        /** A block has changed when its pixels did by this share of the picture's spread; a dark film changes by less. */
+        private const val BLOCK_CHANGED = 0.12f
+
+        // What makes a cut, from three clips with five cuts and fast riding in them, full window, small in a page and dark.
+        private const val CUT_SHARE = 0.15f
+        private const val CUT_FILL = 0.78f
+        private const val CUT_LOST = 0.25f
+        private const val CUT_RELIT = 0.15f
+        private const val BINS = 16
         private const val MAX_SHIFT = 48f
 
         /** A picture changed less than this has not moved. */

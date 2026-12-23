@@ -2,6 +2,9 @@ package com.hayeco.flipspaces.spatial
 
 import android.content.Context
 import android.opengl.GLES30
+import android.os.Build
+import android.os.PerformanceHintManager
+import android.os.Process
 import android.os.SystemClock
 import com.hayeco.flipspaces.Log
 import com.hayeco.flipspaces.core.spatial.Ai3d
@@ -23,10 +26,10 @@ import java.util.concurrent.ArrayBlockingQueue
  */
 internal class WindowDepth(private val context: Context) {
     /** What the shader needs to shift one window's picture. */
-    class Shown(val map: Int, val previous: Int, val mix: Float, val motion: Int, val screenDepth: Float, val crop: FloatArray)
+    class Shown(val map: Int, val previous: Int, val mix: Float, val motion: Int, val screenDepth: Float, val crop: FloatArray, val rise: Float)
 
-    private class Request(val panelId: Int, val rgba: ByteArray, val crop: FloatArray, val mark: Pair<FloatArray, FloatArray>)
-    private class Result(val panelId: Int, val map: ByteArray, val cut: Boolean, val screenDepth: Float, val crop: FloatArray, val mark: Pair<FloatArray, FloatArray>)
+    private class Request(val panelId: Int, val scene: Int, val rgba: ByteArray, val crop: FloatArray, val mark: Pair<FloatArray, FloatArray>)
+    private class Result(val panelId: Int, val scene: Int, val map: ByteArray, val screenDepth: Float, val crop: FloatArray, val mark: Pair<FloatArray, FloatArray>)
 
     // ---- between the two threads ----
     private val queue = ArrayBlockingQueue<Request>(1)
@@ -49,6 +52,11 @@ internal class WindowDepth(private val context: Context) {
 
     /** The moves up to the picture a map was asked for, null until that frame's own motion sample is in. */
     private var pendingMark: Pair<FloatArray, FloatArray>? = null
+    private var pendingScene = 0
+
+    /** Counts the scenes, each window's first one too: a map is only shown on the scene it was made from. */
+    private var scene = 0
+    private var risingFromMs = 0L
     private var askedAtMs = 0L
     private var changedAtMs = 0L
     private var uploaded: Result? = null
@@ -89,12 +97,7 @@ internal class WindowDepth(private val context: Context) {
             motion.reset()
             motionRead.drop()
             mapRead.drop()
-            slot = -1
-            previous = -1
-            shown = null
-            uploaded = null
-            intervalMs = 0L
-            askedAtMs = 0L
+            newScene()
             changedAtMs = nowMs
         }
         // The motion first: the map's picture was drawn in the same frame as a motion sample, and its moves are counted to there.
@@ -104,23 +107,28 @@ internal class WindowDepth(private val context: Context) {
             moved = motion.sample(motionBytes)
             motionUs = (System.nanoTime() - t0) / 1_000L
             if (motion.change >= DepthMotion.NO_CHANGE) changedAtMs = nowMs
+            if (motion.cut) newScene()
         }
         if (!motionRead.pending && mapRead.pending) {
-            val mark = pendingMark ?: motion.mark().also { pendingMark = it }
+            val mark = pendingMark ?: motion.mark().also {
+                pendingMark = it
+                pendingScene = scene
+            }
             val rgba = ByteArray(Ai3d.MODEL_W * Ai3d.MODEL_H * 4)
             if (mapRead.take(rgba) != null) {
                 queue.poll()
-                queue.offer(Request(panelId, rgba, pendingCrop, mark))
+                queue.offer(Request(panelId, pendingScene, rgba, pendingCrop, mark))
             }
         }
-        latest?.takeIf { it.panelId == panelId && it !== uploaded }?.let {
+        latest?.takeIf { it.panelId == panelId && it.scene == scene && it !== uploaded }?.let {
             putMap(it, nowMs)
             moved = true
         }
         if (moved) putMotion()
         val period = Ai3d.periodMs(thermal, missShare, nowMs - changedAtMs)
         note(worker, thermal, missShare, period, nowMs)
-        val wantMap = period != null && !busy && !mapRead.pending && queue.isEmpty() && nowMs - askedAtMs >= period
+        // A new scene's picture is fetched while the model is still on the old one's, so it is next.
+        val wantMap = period != null && (!busy || uploaded == null) && !mapRead.pending && queue.isEmpty() && nowMs - askedAtMs >= period
         val wantMotion = fresh && !motionRead.pending
         if ((wantMap && !motionRead.pending) || wantMotion) {
             val crop = Ai3d.fitInside(texW, texH)
@@ -138,8 +146,20 @@ internal class WindowDepth(private val context: Context) {
         shown = if (slot < 0 || r == null) null else Shown(
             maps[slot], if (previous >= 0) maps[previous] else maps[slot],
             if (previous >= 0) Ai3d.mix(nowMs - shownAtMs, fadeMs, intervalMs) else 1f,
-            motionTex, r.screenDepth, r.crop,
+            motionTex, r.screenDepth, r.crop, Ai3d.rise(nowMs - risingFromMs),
         )
+    }
+
+    /** Another picture altogether: flat until it has a map of its own, which is asked for at once. */
+    private fun newScene() {
+        scene++
+        queue.poll()
+        slot = -1
+        previous = -1
+        shown = null
+        uploaded = null
+        intervalMs = 0L
+        askedAtMs = 0L
     }
 
     /** The map to draw window [panelId] with, null while there is none for it. */
@@ -174,6 +194,7 @@ internal class WindowDepth(private val context: Context) {
     }
 
     private fun putMap(r: Result, nowMs: Long) {
+        if (uploaded == null) risingFromMs = nowMs
         val to = if (slot == 0) 1 else 0
         GLES30.glActiveTexture(GLES30.GL_TEXTURE0)
         GLES30.glPixelStorei(GLES30.GL_UNPACK_ALIGNMENT, 1)
@@ -189,7 +210,7 @@ internal class WindowDepth(private val context: Context) {
         slot = to
         if (uploaded != null) intervalMs = (nowMs - shownAtMs).let { if (intervalMs <= 0L) it else (intervalMs * 3 + it) / 4 }
         shownAtMs = nowMs
-        fadeMs = if (r.cut) Ai3d.CUT_FADE_MS else Ai3d.FADE_MS
+        fadeMs = Ai3d.FADE_MS
         uploaded = r
         motion.show(r.mark)
     }
@@ -384,8 +405,22 @@ internal class WindowDepth(private val context: Context) {
             Log.i(TAG, "the model runs on the ${it.engine}, loaded in ${it.loadMs} ms")
         }
 
+        /**
+         * While the graphics chip has the model the processor's cores slow down, and tidying the map took 39 ms instead of 10
+         * (Flip 7, 23 Dec 2026). This tells the phone how long it should take. Null where the phone has no such hints.
+         */
+        private fun hints(): PerformanceHintManager.Session? {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
+            val session = runCatching {
+                context.getSystemService(PerformanceHintManager::class.java)?.createHintSession(intArrayOf(Process.myTid()), REFINE_NS)
+            }.getOrNull()
+            Log.i(TAG, if (session != null) "speed hints on for the map's tidying" else "no speed hints on this phone")
+            return session
+        }
+
         override fun run() {
             var model: Ai3dModel? = null
+            var hints: PerformanceHintManager.Session? = null
             try {
                 model = try {
                     open(graphics)
@@ -395,11 +430,12 @@ internal class WindowDepth(private val context: Context) {
                     open(false)
                 }
                 var onGraphics = graphics && model.engine == "graphics chip"
+                if (onGraphics) hints = hints()
                 val steady = DepthSteady(Ai3d.MODEL_W, Ai3d.MODEL_H)
                 val refine = DepthRefine(Ai3d.MODEL_W, Ai3d.MODEL_H)
                 val rgb = IntArray(Ai3d.MODEL_W * Ai3d.MODEL_H)
                 var last: ByteArray? = null
-                var lastPanel = -1
+                var lastScene = -1
                 var depth = 0.5f
                 while (!stopped) {
                     val r = queue.take()
@@ -419,14 +455,18 @@ internal class WindowDepth(private val context: Context) {
                             continue
                         }
                         val t1 = SystemClock.uptimeMillis()
-                        if (r.panelId != lastPanel) {
+                        val tidyFrom = System.nanoTime()
+                        if (r.scene != lastScene) {
                             steady.reset()
                             last = null
-                            lastPanel = r.panelId
+                            lastScene = r.scene
                         }
                         val held = steady.next(raw, rgb)
                         if (steady.cut) refine.reset()
                         val map = refine.map(held, rgb, r.crop)
+                        if (onGraphics && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            runCatching { hints?.reportActualWorkDuration(System.nanoTime() - tidyFrom) }
+                        }
                         count(map != null, t1 - t0, SystemClock.uptimeMillis() - t1)
                         if (map == null) continue
                         val before = last
@@ -436,7 +476,7 @@ internal class WindowDepth(private val context: Context) {
                         depth = if (cut) now else depth + slide
                         moves(cut, if (cut || before == null) 0f else Ai3d.difference(map, before), slide)
                         last = map
-                        if (!stopped) latest = Result(r.panelId, flipped(map), cut, depth, r.crop, r.mark)
+                        if (!stopped) latest = Result(r.panelId, r.scene, flipped(map), depth, r.crop, r.mark)
                     } finally {
                         if (!stopped) busy = false
                     }
@@ -448,6 +488,7 @@ internal class WindowDepth(private val context: Context) {
                 synchronized(this) { engine = "stopped: ${t.message}" }
                 Log.w(TAG, "AI 3D cannot run on this phone: ${t.javaClass.simpleName}: ${t.message}")
             } finally {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) runCatching { hints?.close() }
                 model?.close()
             }
         }
@@ -455,6 +496,7 @@ internal class WindowDepth(private val context: Context) {
 
     companion object {
         private const val TAG = "PocketXR/Ai3d"
+        private const val REFINE_NS = 10_000_000L
         private const val W = Ai3d.MODEL_W * 2
         private const val H = Ai3d.MODEL_H * 2
 

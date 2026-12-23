@@ -140,6 +140,22 @@ class Ai3dTest {
     /** A model's guess of the near square: [scale] and [offset] are its own, different each time. */
     private fun scene(scale: Float, offset: Float) = FloatArray(w * h) { (if (inSquare(it)) 6f else 2f) * scale + offset }
 
+    @Test
+    fun aCutIsNotMovement() {
+        val m = DepthMotion()
+        m.sample(picture(0))
+        m.sample(picture(4))
+        assertFalse("moved, all of it found again", m.cut)
+        val next = picture(4000).also { p -> for (i in p.indices) p[i] = ((p[i].toInt() and 0xFF) / 3).toByte() }
+        m.sample(next)
+        assertTrue(m.cut)
+        m.sample(next)
+        assertFalse("the new scene goes on", m.cut)
+        assertEquals(0f, Ai3d.rise(0), 0f)
+        assertTrue(Ai3d.rise(100) < 0.05f)
+        assertEquals(1f, Ai3d.rise(Ai3d.RISE_MS), 0f)
+    }
+
     private fun inSquare(i: Int) = i % w in 80 until 144 && i / w in 40 until 86
 
     /** A random pattern, moved [by] pixels to the right. */

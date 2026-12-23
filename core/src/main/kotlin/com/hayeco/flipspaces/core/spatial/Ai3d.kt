@@ -35,9 +35,20 @@ object Ai3d {
     /** A picture unchanged for this long keeps the map it has. */
     const val STILL_MS = 1_200L
 
-    /** A new map fades in over this long, and faster at a scene cut. */
+    /** A new map fades in over this long. */
     const val FADE_MS = 180L
-    const val CUT_FADE_MS = 60L
+
+    /**
+     * A new scene is flat until its own first map is in, about a quarter of a second, and its depth then grows over this
+     * long. Shown at once, the picture was seen to turn 3D after each cut (Mike, 23 Dec 2026).
+     */
+    const val RISE_MS = 1_000L
+
+    /** How much of the depth a scene has, 0 to 1, [sinceMs] after its first map; slow to start and to finish. */
+    fun rise(sinceMs: Long): Float {
+        val x = (sinceMs.toFloat() / RISE_MS).coerceIn(0f, 1f)
+        return x * x * (3f - 2f * x)
+    }
 
     /** How far the depth on the window's surface eases to the newest map's: quicker, the whole picture is seen to slide. */
     const val SCREEN_LEAN = 0.03f
