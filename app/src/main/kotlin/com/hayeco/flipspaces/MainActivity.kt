@@ -130,6 +130,9 @@ class MainActivity : ComponentActivity() {
                 val assessment = remember(connected, hosting, resumes) {
                     connected?.let { SpacesLauncher.assess(this, it.display) }
                 }
+                val presents = remember(connected?.display?.id, assessment?.mode) {
+                    connected != null && SpaceRouting.onlyPresents(this, connected.display.id)
+                }
                 val settingsTarget = remember(resumes) { SettingsShortcuts.best(this) }
                 // Unreleased (Mike's Flip 7 on 1.6.87, 13 Dec 2026: Start on the helper screen started the helper, but the
                 // Space only opened after the phone was locked and unlocked): the surface was worked out once per resume, so
@@ -181,6 +184,7 @@ class MainActivity : ComponentActivity() {
                 PhoneScreen(
                     glasses = glasses,
                     hosting = assessment,
+                    presents = presents,
                     settingsTarget = settingsTarget,
                     apps = AppCatalog.prepare(allApps, packageName, query),
                     query = query,
@@ -315,6 +319,8 @@ class MainActivity : ComponentActivity() {
      */
     private fun openHome(connected: GlassesState.Connected, where: String): String? {
         val error = SpaceRouting.openOnGlasses(this, connected.display, where) ?: return null
+        // Unreleased: where the Space is presented, the answer says what it needs; the basic surface would only be in its way.
+        if (SpaceRouting.onlyPresents(this, connected.display.id)) return error
         val display = monitor.display(connected.display.id) ?: return error
         dismissPresentation()
         presentation = try {

@@ -105,6 +105,8 @@ fun PhoneScreen(
     onOpenWhatsNew: () -> Unit = {},
     onOpenPcScreens: () -> Unit = {},
     onOpenWallpaper: () -> Unit = {},
+    /** The Space is drawn on these mirrored glasses from the phone ([com.hayeco.flipspaces.core.spatial.PresentedSpace]). */
+    presents: Boolean = false,
 ) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(message) {
@@ -225,7 +227,9 @@ fun PhoneScreen(
             }
             banner?.let { b -> item { FlatBannerCard(b, onFix) } }
             item { GlassesCard(glasses, hosting) }
-            if (hosting?.mode == ContentMode.MIRROR) {
+            // Unreleased (a vivo V2562, 23 Dec 2026: Turn on pressed three times for settings the phone refuses): not where
+            // the Space is presented on the mirrored glasses, which needs none of them.
+            if (hosting?.mode == ContentMode.MIRROR && !presents) {
                 item { MirrorCard(hosting, settingsTarget, onOpenSettings, onRetry) }
             }
             // 1.6.70 (an XREAL 1S on a Beam Pro lost the Beam Pro's own casting after Turn on with Shizuku): while desktop

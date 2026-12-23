@@ -5,4 +5,6 @@
     <string name="presented_phone_body">Este teléfono solo duplica su pantalla en las gafas, así que Pocket XR dibuja el Space allí desde el teléfono. Mantén Pocket XR abierto en el teléfono: el trackpad controla el Space.</string>
     <string name="presented_open_trackpad">Abrir trackpad</string>
     <string name="presented_close_space">Cerrar el Space</string>
+    <string name="space_full_screen_presented">Este teléfono no puede abrir apps a pantalla completa en las gafas, así que la ventana llena tu vista. Pulsa Inmersivo para volver.</string>
+    <string name="space_protected_presented">%1$s solo se ve en negro aquí, probablemente porque su vídeo está protegido. Este teléfono no puede mostrar vídeo protegido en las gafas. Toca para ocultar este aviso.</string>
 </resources>

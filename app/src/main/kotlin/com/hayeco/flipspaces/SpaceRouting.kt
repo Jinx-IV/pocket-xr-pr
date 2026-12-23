@@ -17,6 +17,7 @@ import com.hayeco.flipspaces.core.spatial.GlassesSurface
 import com.hayeco.flipspaces.core.spatial.LaunchSource
 import com.hayeco.flipspaces.core.spatial.MirrorOnlyNotice
 import com.hayeco.flipspaces.core.spatial.ModeChoice
+import com.hayeco.flipspaces.core.spatial.PresentedSpace
 import com.hayeco.flipspaces.core.spatial.SpaceRouter
 import com.hayeco.flipspaces.core.spatial.SpatialModeChooser
 import com.hayeco.flipspaces.platform.AppLauncher
@@ -40,6 +41,13 @@ object SpaceRouting {
 
     private fun spaceRunning(displayId: Int): Boolean =
         SpaceActivity.runningOn(displayId) != null || SpaceSession.state.value.running
+
+    /**
+     * The glasses on display [displayId] only mirror this phone and the Space is drawn there from the phone
+     * ([PresentedSpace]). Not with DeX installed: turning DeX on gives a real screen, so its advice stays.
+     */
+    fun onlyPresents(context: Context, displayId: Int): Boolean =
+        !com.hayeco.flipspaces.platform.WindowingProbe.dexInstalled(context) && AppLauncher.presentsSpace(context, displayId, refused = false)
 
     /**
      * Puts Pocket XR on the glasses: the Space, or in flat mode the DeX home with the banner.
@@ -69,7 +77,14 @@ object SpaceRouting {
                 SpacesLauncher.openHome(caller, display)
                     ?: caller.getString(R.string.home_space_refused_flat_home, failure.message)
             }
-            GlassesSurface.FLAT_HOME -> SpacesLauncher.openHome(caller, display)
+            GlassesSurface.FLAT_HOME -> {
+                // Unreleased (a vivo V2562, 23 Dec 2026): a phone that only mirrors refuses the flat home too, and its raw
+                // "Permission Denial" was all the user saw. The Space opens by itself once the helper runs.
+                val instead = PresentedSpace.insteadOfFlatHome(onlyPresents(caller, display.id), SpacesState.banner.value)
+                if (instead == null) return SpacesLauncher.openHome(caller, display)
+                ModeLog.decided("$where, display ${display.id}", choice, "flat home not tried: the glasses only mirror; said what the Space needs instead")
+                instead
+            }
         }
     }
 

@@ -45,6 +45,7 @@ import com.hayeco.flipspaces.core.spatial.PanelZone
 import com.hayeco.flipspaces.core.Look
 import com.hayeco.flipspaces.core.LookTween
 import com.hayeco.flipspaces.core.spatial.PointerSettings
+import com.hayeco.flipspaces.core.spatial.PresentedSpace
 import com.hayeco.flipspaces.core.spatial.ProtectedOffer
 import com.hayeco.flipspaces.core.spatial.Quat
 import com.hayeco.flipspaces.core.spatial.SpaceAction
@@ -4513,6 +4514,12 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             say(str(R.string.space_full_screen_own_window), 4_000L)
             return
         }
+        if (fullScreenPlace(asked = true) == PresentedSpace.FullScreen.FILL_VIEW) {
+            Log.i(PANEL_TAG, "panel $id ${app.label}: Full screen pressed, but Android opens no app on glasses this phone only mirrors to; the window stays and fills the view")
+            if (!immersive.active) immersivePressed(id)
+            say(str(R.string.space_full_screen_presented), 5_000L)
+            return
+        }
         Log.i(PANEL_TAG, "panel $id ${app.label}: Full screen pressed: the app moves full screen onto the glasses' own display, still running; Home puts it back in a window")
         // Bridge test 11: the window stays until the app's task has moved out of it ([startProtected]).
         SpaceSession.fullScreenFromWindow[app.packageName] = app
@@ -4525,8 +4532,26 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         openProtectedFullScreen(app, "its Full screen button", fromWindow = p)
     }
 
+    /** Presentation mode: no app opens on the glasses' own display, so a black window has nowhere to go. */
+    private fun cannotOpenFullScreen(): Boolean = fullScreenPlace(asked = false) != PresentedSpace.FullScreen.ON_GLASSES
+
+    /** Where an app sent full screen goes; [asked] by its own Full screen button ([PresentedSpace.fullScreen]). */
+    private fun fullScreenPlace(asked: Boolean): PresentedSpace.FullScreen =
+        PresentedSpace.fullScreen((context as? SpaceActivity)?.presented == true, asked)
+
+    /** The offer on a black window: open it full screen, or in Presentation mode, where nothing can, only the reason. */
+    private fun protectedOffer(label: String, secure: Boolean): String =
+        if (cannotOpenFullScreen()) str(R.string.space_protected_presented, label)
+        else ProtectedOffer.message(label, secure)
+
     /** Opens a protected panel's app as a DeX window on the glasses and drops the panel. */
     private fun openInDex(p: PanelGl) {
+        if (cannotOpenFullScreen()) {
+            Log.i(PANEL_TAG, "panel ${p.panel.id} ${p.panel.label}: black (protected content), and Android opens no app on glasses this phone only mirrors to; the window stays")
+            p.offer = null
+            p.offerDismissed = true
+            return
+        }
         val activity = context as? android.app.Activity ?: return
         val app = AppEntry(p.panel.label, p.panel.packageName, p.panel.activityName)
         val display = spaceDisplayId
@@ -4929,7 +4954,8 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
      */
     private fun addApp(app: AppEntry, inFrontOfGaze: Boolean, at: Pair<Float, Float>? = null) {
         // 1.6.16: an app that protects its video opens full screen on the glasses, not in a window it would turn black.
-        if (protectedApps.isProtected(app.packageName) && com.hayeco.flipspaces.pcscreen.PcScreenSlots.slotOf(app.activityName) < 0) {
+        // Unreleased: not in Presentation mode, where Android opens no app on the glasses' display; there it gets a window.
+        if (!cannotOpenFullScreen() && protectedApps.isProtected(app.packageName) && com.hayeco.flipspaces.pcscreen.PcScreenSlots.slotOf(app.activityName) < 0) {
             launcher.clearSearch()
             openProtectedFullScreen(app, "opened from the launcher")
             return
@@ -5733,15 +5759,15 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                 PanelHost.secure(d) { packages ->
                     if (p.panel.packageName !in packages || p.offerDismissed) return@secure
                     Log.i(PANEL_TAG, "panel ${p.panel.id} $label: FLAG_SECURE window on display $d; offering a DeX window")
-                    p.offer = ProtectedOffer.message(label, secure = true)
-                    problem = str(R.string.space_problem_protects, label)
+                    p.offer = protectedOffer(label, secure = true)
+                    problem = if (cannotOpenFullScreen()) str(R.string.space_protected_presented, label) else str(R.string.space_problem_protects, label)
                 }
             }
         }
         if (now && !was && p.offer == null) {
             Log.i(PANEL_TAG, "panel ${p.panel.id} $label: black for ${p.black.blackForMs} ms while drawing; offering a DeX window")
-            p.offer = ProtectedOffer.message(label, secure = false)
-            problem = str(R.string.space_problem_looks_protected, label)
+            p.offer = protectedOffer(label, secure = false)
+            problem = if (cannotOpenFullScreen()) str(R.string.space_protected_presented, label) else str(R.string.space_problem_looks_protected, label)
         } else if (!p.black.blackLongEnough && p.offer != null) {
             p.offer = null
         }
