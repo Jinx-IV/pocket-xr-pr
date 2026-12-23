@@ -69,7 +69,7 @@
     <string name="whats_new_new_look_body">Le Centre de contrôle éclaire ce qui est activé, le lanceur a des icônes plus grandes et le trackpad s\'illumine près de vos doigts. Le menu du trackpad a de vrais interrupteurs et des images pour chaque disposition de fenêtres.</string>
     <string name="whats_new_new_look_tried">Essayé sur des XREAL Aura avec un Galaxy Z Flip 7</string>
     <string name="whats_new_spatial_keyboard_title">Un clavier dans vos lunettes</string>
-    <string name="whats_new_spatial_keyboard_body">Tapez avec le curseur, la souris spatiale ou vos mains plutôt que sur le téléphone. Tirez son coin pour changer sa taille. Activez-le depuis le Centre de contrôle ou le menu.</string>
+    <string name="whats_new_spatial_keyboard_body">Tapez avec le curseur, la souris spatiale ou vos mains plutôt que sur le téléphone. Tirez son coin pour changer sa taille. Activez-le depuis le Centre de contrôle ou le menu : il revient dès que vous touchez un champ de texte.</string>
     <string name="whats_new_spatial_keyboard_tried">Proposé par John Davis. Pas encore testé sur lunettes.</string>
     <string name="whats_new_ai_3d_title">3D par IA pour les images et vidéos plates (expérimental)</string>
     <string name="whats_new_ai_3d_body">Donne du relief à une fenêtre à la fois. Appuyez sur le bouton IA au-dessus de la fenêtre, avec les lunettes en 3D. Le téléphone travaille beaucoup et peut chauffer.</string>

@@ -69,7 +69,7 @@
     <string name="whats_new_new_look_body">제어 센터는 켜진 항목을 밝게 표시하고, 런처 아이콘은 더 커졌으며, 트랙패드는 손가락 근처에서 빛납니다. 트랙패드 메뉴에는 실제 스위치와 창 배치별 그림이 생겼습니다.</string>
     <string name="whats_new_new_look_tried">XREAL Aura와 Galaxy Z Flip 7에서 시험했습니다</string>
     <string name="whats_new_spatial_keyboard_title">안경 속 키보드</string>
-    <string name="whats_new_spatial_keyboard_body">휴대폰 대신 커서, 공간 마우스 또는 손으로 입력하세요. 모서리를 끌면 크기가 바뀝니다. 제어 센터나 메뉴에서 켤 수 있습니다.</string>
+    <string name="whats_new_spatial_keyboard_body">휴대폰 대신 커서, 공간 마우스 또는 손으로 입력하세요. 모서리를 끌면 크기가 바뀝니다. 제어 센터나 메뉴에서 켜 두면 입력란을 탭할 때마다 다시 나타납니다.</string>
     <string name="whats_new_spatial_keyboard_tried">John Davis 님의 제안. 아직 안경에서 시험하지 않았습니다.</string>
     <string name="whats_new_ai_3d_title">평면 사진과 동영상을 위한 AI 3D(실험적)</string>
     <string name="whats_new_ai_3d_body">한 번에 창 하나에 깊이를 더합니다. 안경을 3D로 두고 창 위의 AI 버튼을 누르세요. 휴대폰이 많은 일을 하므로 따뜻해질 수 있습니다.</string>

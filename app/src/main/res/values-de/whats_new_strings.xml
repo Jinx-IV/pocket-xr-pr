@@ -69,7 +69,7 @@
     <string name="whats_new_new_look_body">Das Kontrollzentrum hebt hervor, was eingeschaltet ist, der Launcher hat größere Symbole, und das Trackpad leuchtet bei deinen Fingern. Das Menü des Trackpads hat echte Schalter und Bilder für jede Fensteranordnung.</string>
     <string name="whats_new_new_look_tried">Getestet mit einer XREAL Aura und einem Galaxy Z Flip 7</string>
     <string name="whats_new_spatial_keyboard_title">Eine Tastatur in deiner Brille</string>
-    <string name="whats_new_spatial_keyboard_body">Tippe mit dem Cursor, der Raummaus oder den Händen statt auf dem Handy. Zieh an der Ecke, um die Größe zu ändern. Einschalten kannst du sie im Kontrollzentrum oder im Menü.</string>
+    <string name="whats_new_spatial_keyboard_body">Tippe mit dem Cursor, der Raummaus oder den Händen statt auf dem Handy. Zieh an der Ecke, um die Größe zu ändern. Schalte sie im Kontrollzentrum oder im Menü ein, dann kommt sie bei jedem Tippen auf ein Textfeld wieder.</string>
     <string name="whats_new_spatial_keyboard_tried">Vorgeschlagen von John Davis. Noch nicht mit Brille getestet.</string>
     <string name="whats_new_ai_3d_title">KI-3D für flache Bilder und Videos (experimentell)</string>
     <string name="whats_new_ai_3d_body">Gibt jeweils einem Fenster Tiefe. Drücke die KI-Taste über dem Fenster, während die Brille in 3D ist. Das Handy arbeitet dabei schwer und kann warm werden.</string>

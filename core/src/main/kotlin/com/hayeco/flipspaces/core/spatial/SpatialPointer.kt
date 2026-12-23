@@ -50,6 +50,9 @@ sealed interface SpaceAction {
      */
     data class Launcher(val input: LauncherInput, val hand: HandSide? = null) : SpaceAction
 
+    /** Unreleased (the spatial keyboard): the trackpad pushes, pulls or sizes the card it carries, or steps the one under it. */
+    data class Card(val input: CardInput) : SpaceAction
+
     /** The pointer over a panel's content without pressing (0.4.1): mouse hover in its app. */
     data class Hover(val panelId: Int, val phase: HoverPhase, val u: Float, val v: Float) : SpaceAction
 
@@ -331,6 +334,29 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
     /** A press the [pressFilter] took. 0.5.25: its moves and release go to the launcher ([SpaceAction.Launcher]). */
     private data object Claim : Grab
 
+    /**
+     * Unreleased (Mike, 23 Dec 2026, the spatial keyboard: "it doesnt select the move bar unless i hold press it and i still
+     * cant move it closer or further"): a card the trackpad carries, as [Holding] is for a window: picked up by a click on
+     * its bar or corner ([carryHandle]), taken along by the cursor until a tap drops it, pushed and sized by two fingers or
+     * the strip. The card itself moves and sizes ([SpaceAction.Launcher]'s moves, [SpaceAction.Card]).
+     */
+    private class Carrying(val sinceFrame: Int, val sinceMs: Long) : Grab {
+        /** The press that picked it up is still down: its release drops unless it was a click. */
+        var pickPress = true
+        var pickMoved = 0f
+        var pressMs: Long? = null
+        var pressMoved = 0f
+
+        /** Two fingers: their travel, the decision (true: push and pull, false: size), the spread last seen. */
+        var twoAx = 0f
+        var twoAy = 0f
+        var twoBx = 0f
+        var twoBy = 0f
+        var twoPush: Boolean? = null
+        var twoSpread = 0f
+        var stripDy = 0f
+    }
+
     /** 0.5.25: a two finger swipe or wheel over the open launcher, which pages it. */
     private data object LauncherScroll : Grab
 
@@ -409,6 +435,18 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
      * open, wherever the ray is. Windows held from the trackpad are let go then ([dropHoldsUnderLauncher]).
      */
     var launcherOpen: (() -> Boolean)? = null
+
+    /** Unreleased: true along a ray on the spatial keyboard's bar or corner: a trackpad click there picks it up ([Carrying]). */
+    var carryHandle: ((Ray) -> Boolean)? = null
+
+    /** Unreleased: true along a ray on the spatial keyboard: the Further and Closer buttons step it, not a window. */
+    var onCard: ((Ray) -> Boolean)? = null
+
+    /** Unreleased: whether the card carried is still there and shown; the trackpad lets go of one that went away. */
+    var cardThere: (() -> Boolean)? = null
+
+    /** Unreleased: the trackpad carries the spatial keyboard. */
+    val carrying: Boolean get() = main.grab is Carrying
 
     /** The panel and zone under the main ray at the last update, for drawing the hover state. */
     val hover: PanelHit? get() = main.hover
@@ -766,6 +804,7 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
         lastFrameMs = clockMs
         coastFrame(dtS, out)
         throwFrame(out)
+        (main.grab as? Carrying)?.let { if (frames - it.sinceFrame > 1 && cardThere?.invoke() == false) release(main, layout, out, cancel = true) }
         // 0.5.86: no fit to show with nothing held.
         if (main.grab !is Holding) fitPreview = null
         (main.grab as? Holding)?.let { g ->
@@ -826,7 +865,7 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
             lockedNotice(out, kind.label)
             return out
         }
-        if (main.grab is Holding) release(main, layout, out, cancel = false)
+        if (main.grab is Holding || main.grab is Carrying) release(main, layout, out, cancel = false)
         val l = latest(layout, out)
         val headYaw = Angles.of(lastHead.forward).yawDeg
         val targets = ArrangeLayouts.place(kind, l.panels, headYaw, mainId)
@@ -1189,6 +1228,11 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
                     g.pressMoved = 0f
                     return
                 }
+                (a.grab as? Carrying)?.let { g ->
+                    g.pressMs = clockMs
+                    g.pressMoved = 0f
+                    return
+                }
                 // A press lands exactly where it was aimed (the lock), never on an eased aim.
                 signal.at?.let { if (settings.handsSteer) aimAt(a, it.x, it.y, signal.timeMs, headAt, origin, dir, held = true) }
                 a.interp.snap(clockMs)
@@ -1199,6 +1243,10 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
             is PointerSignal.Up -> {
                 (a.grab as? Holding)?.let { g ->
                     holdUp(a, g, layout, out)
+                    return
+                }
+                (a.grab as? Carrying)?.let { g ->
+                    carryUp(a, g, layout, out)
                     return
                 }
                 // 0.5.11: a hand's scroll ends where it is going, with its speed, so the app flings;
@@ -1229,7 +1277,7 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
             }
             PointerSignal.SecondaryTap -> {
                 // 0.5.17: no right click on a held window.
-                if (main.grab is Holding) return
+                if (main.grab is Holding || main.grab is Carrying) return
                 release(main, layout, out, cancel = true)
                 // 0.5.25: on the open launcher a right click is its long press menu.
                 val r = ray(main, head)
@@ -1257,6 +1305,7 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
 
     private fun pad(s: PadSignal, head: Quat, layout: SpaceLayout, out: MutableList<SpaceAction>) {
         val held = main.grab as? Holding
+        (main.grab as? Carrying)?.let { if (carrySignal(it, s, layout, out)) return }
         when (s) {
             is PadSignal.Move -> {
                 if (held != null) return holdMove(held, s, layout, out)
@@ -1322,6 +1371,72 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
             is PadSignal.Window -> window(s, held, head, layout, out)
             is PadSignal.Curve -> curveSlide(s, held, head, layout, out)
         }
+    }
+
+    /** Unreleased: the trackpad's gestures while it carries the spatial keyboard, as [holdMove] and [holdTwo] are for a window. */
+    private fun carrySignal(g: Carrying, s: PadSignal, layout: SpaceLayout, out: MutableList<SpaceAction>): Boolean {
+        when (s) {
+            is PadSignal.Move -> {
+                val step = kotlin.math.hypot(s.dx, s.dy)
+                if (g.pickPress) g.pickMoved += step
+                if (g.pressMs != null) g.pressMoved += step
+                // The cursor carries it. In Spatial Mouse the phone does, and a swipe pushes it or sizes it.
+                if (padMode != PadMode.SPATIAL_MOUSE) return false
+                if (clockMs - g.sinceMs < PadWindowMath.MOUSE_IGNORE_MS) return true
+                out += SpaceAction.Card(if (PadWindowMath.mouseSwipeIsDepth(s.dx, s.dy)) CardInput.Push(s.dy) else CardInput.Scale(1f + PadWindowMath.mouseScaleStep(s.dx)))
+            }
+            is PadSignal.TwoFinger -> when (s.phase) {
+                Phase.BEGIN -> {
+                    g.twoAx = 0f; g.twoAy = 0f; g.twoBx = 0f; g.twoBy = 0f
+                    g.twoPush = null
+                    g.twoSpread = s.spread
+                }
+                Phase.UPDATE -> {
+                    g.twoAx += s.ax; g.twoAy += s.ay; g.twoBx += s.bx; g.twoBy += s.by
+                    if (g.twoPush == null) g.twoPush = PadWindowMath.sameWay(g.twoAx, g.twoAy, g.twoBx, g.twoBy)
+                    when (g.twoPush) {
+                        true -> out += SpaceAction.Card(CardInput.Push((s.ay + s.by) / 2f))
+                        false -> {
+                            out += SpaceAction.Card(CardInput.Scale(s.spread.coerceAtLeast(1e-3f) / g.twoSpread.coerceAtLeast(1e-3f)))
+                            g.twoSpread = s.spread
+                        }
+                        null -> Unit
+                    }
+                }
+                Phase.END -> g.twoPush = null
+            }
+            is PadSignal.Scroll -> if (s.strip) {
+                if (s.phase == Phase.BEGIN) g.stripDy = 0f
+                val dy = s.dy - g.stripDy
+                g.stripDy = s.dy
+                if (dy != 0f) out += SpaceAction.Card(CardInput.Push(dy))
+            }
+            is PadSignal.Pinch, is PadSignal.Curve -> Unit
+            is PadSignal.Window -> when (s.action) {
+                WindowAction.FURTHER, WindowAction.CLOSER -> out += SpaceAction.Card(CardInput.Step(s.action == WindowAction.FURTHER, s.step))
+                // Move or Resize pressed again drops it, as a window.
+                WindowAction.MOVE, WindowAction.RESIZE -> release(main, layout, out, cancel = false)
+                else -> Unit
+            }
+            is PadSignal.Home -> {
+                if (s.event == HomeEvent.PRESS || s.event == HomeEvent.RELEASE) release(main, layout, out, cancel = false)
+                return false
+            }
+            else -> return false
+        }
+        return true
+    }
+
+    /** The release of a press while the keyboard is carried, by the same rules as a window's ([holdUp]). */
+    private fun carryUp(a: Aim, g: Carrying, layout: SpaceLayout, out: MutableList<SpaceAction>) {
+        if (g.pickPress) {
+            g.pickPress = false
+            if (clockMs - g.sinceMs >= PadWindowMath.DROP_TAP_MS || g.pickMoved > PadWindowMath.DROP_MOVE) release(a, layout, out, cancel = false)
+            return
+        }
+        val pressed = g.pressMs ?: return
+        g.pressMs = null
+        if (PadWindowMath.dropsOnTap(clockMs - pressed, g.pressMoved, frames - g.sinceFrame)) release(a, layout, out, cancel = false)
     }
 
     /** 0.5.17 cover screen: true while the held window is held to resize, so one finger resizes and pushes ([WindowAction.RESIZE]). */
@@ -1410,6 +1525,11 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
      * the cursor, by [CoverWindowStep] without picking it up.
      */
     private fun window(s: PadSignal.Window, held: Holding?, head: Quat, layout: SpaceLayout, out: MutableList<SpaceAction>) {
+        // Unreleased: Further and Closer with the cursor on the spatial keyboard are for it.
+        if (held == null && (s.action == WindowAction.FURTHER || s.action == WindowAction.CLOSER) && onCard?.invoke(ray(main, head)) == true) {
+            out += SpaceAction.Card(CardInput.Step(s.action == WindowAction.FURTHER, s.step))
+            return
+        }
         // 1.1.15: Lock screens: the window buttons pick nothing up and step nothing.
         if (windowsLocked) return lockedNotice(out, "${s.action.name.lowercase()} window button")
         when (s.action) {
@@ -2076,7 +2196,13 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
 
     private fun press(a: Aim, ray: Ray, head: Quat, layout: SpaceLayout, out: MutableList<SpaceAction>, pad: Boolean = false) {
         if (pressFilter?.invoke(ray) == true) {
-            a.grab = Claim
+            a.grab = if (pad && a === main && carryHandle?.invoke(ray) == true) {
+                out += SpaceAction.Haptic(PadHaptic.PICKUP)
+                out += SpaceAction.Note("the spatial keyboard picked up from the trackpad")
+                Carrying(frames, clockMs)
+            } else {
+                Claim
+            }
             a.hover = null
             out += SpaceAction.Claimed(ray, a.hand)
             return
@@ -2376,7 +2502,7 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
                 if (delta != 0f) out += SpaceAction.TurnView(delta * HAND_TURN_GAIN)
             }
             // 0.5.25: a press the launcher took follows its ray (a drag pages it, a hold is its long press).
-            Claim -> {
+            Claim, is Carrying -> {
                 a.hover = panelHit(ray, layout)
                 out += SpaceAction.Launcher(LauncherInput.Move(ray), a.hand)
             }
@@ -2578,6 +2704,10 @@ class SpatialPointer(var frustum: ViewFrustum, settings: PointerSettings = Point
             is Zooming -> out += SpaceAction.Zoom(g.panelId, g.u, g.v, g.factor, Phase.END)
             // 0.5.25: the launcher's press ends: a tap, the end of a drag, or nothing after its long press.
             Claim -> out += SpaceAction.Launcher(LauncherInput.Release(cancel), a.hand)
+            is Carrying -> {
+                out += SpaceAction.Launcher(LauncherInput.Release(cancel), a.hand)
+                out += SpaceAction.Note("the spatial keyboard let go from the trackpad after ${clockMs - g.sinceMs} ms${if (cancel) " (cancelled)" else ""}")
+            }
             is Turning, is Wheeling, LauncherScroll, Button, null -> Unit
         }
         a.grab = null
@@ -2828,3 +2958,15 @@ private const val HAND_TURN_SLOP_DEG = 2.0f
 
 /** Unreleased (John Davis): degrees the view turns per degree a pinched hand drags sideways over empty space. */
 private const val HAND_TURN_GAIN = 2.0f
+
+/** Unreleased: what the trackpad does to the spatial keyboard besides moving it ([SpaceAction.Card]). */
+sealed interface CardInput {
+    /** Pushed by [dy] pad units (up is further), as a held window. */
+    data class Push(val dy: Float) : CardInput
+
+    /** Sized to [ratio] of what it is. */
+    data class Scale(val ratio: Float) : CardInput
+
+    /** One [step] of the Further or Closer button. */
+    data class Step(val further: Boolean, val step: Float) : CardInput
+}

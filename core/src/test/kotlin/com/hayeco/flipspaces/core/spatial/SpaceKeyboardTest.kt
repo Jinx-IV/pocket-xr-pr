@@ -242,4 +242,71 @@ class SpaceKeyboardTest {
         assertEquals(listOf(KeyboardAction.Arranged(KeyArrangement.QWERTZ)), k.tap(key(SpaceKey.Arrangement)))
         assertEquals("zy", k.type("zy"))
     }
+
+    // Unreleased (Mike, 23 Dec 2026: "i cant move the keyboard close or further to me").
+
+    @Test
+    fun theButtonsByTheBarBringItNearerAndTakeItAwayOnAndOnWhileHeld() {
+        val k = keyboard()
+        val out = k.tap(KeyboardItem.Closer)
+        val near = k.place.distanceM
+        assertEquals(1.3f / SpaceKeyboard.STEP, near, 0.001f)
+        assertEquals(near, out.filterIsInstance<KeyboardAction.Distanced>().single().distanceM, 0.001f)
+        assertFalse("its distance is not a pin", k.pinned)
+        k.down(0, k.ray(KeyboardItem.Further), 1_000L)
+        val first = k.place.distanceM
+        for (t in 1_000L..2_500L step 16L) k.frame(t, null)
+        assertTrue("$first to ${k.place.distanceM}", k.place.distanceM > first * 1.5f)
+        k.up(0, false)
+        val at = k.place.distanceM
+        for (t in 2_500L..3_000L step 16L) k.frame(t, null)
+        assertEquals(at, k.place.distanceM, 0.001f)
+    }
+
+    @Test
+    fun itKeepsItsSizeInTheRoomAndStaysWithinReachAndView() {
+        val k = keyboard()
+        val width = k.panel().widthM
+        k.step(true, 4f)
+        assertEquals(width, k.panel().widthM, 0.02f)
+        k.settle()
+        repeat(60) { k.step(false, 4f) }
+        assertEquals(KeyboardDock.HAND_NEAREST_M, k.place.distanceM, 0.01f)
+        assertTrue("${k.widthDeg}", k.widthDeg <= SpaceKeyboard.NEAR_WIDTH_DEG)
+        repeat(120) { k.step(true, 4f) }
+        assertTrue("${k.place.distanceM}", k.place.distanceM <= KeyboardDock.HAND_FARTHEST_M + 0.01f && k.place.distanceM > 3f)
+        assertTrue(k.widthDeg >= SpaceKeyboard.MIN_WIDTH_DEG)
+    }
+
+    @Test
+    fun theChosenDistanceGoesWithItsWindowAndIsKept() {
+        val k = keyboard()
+        val window = SpacePanel(1, "Chrome", "com.android.chrome", "Main", yawDeg = 0f, pitchDeg = 0f, distanceM = 2f)
+        fun dock(w: SpacePanel) = KeyboardDock.place(w, 0f, 0f, k.widthDeg, k.heightDeg, null, k.nearness)
+        k.open(dock(window), 0L)
+        k.step(false, 4f)
+        val near = k.place.distanceM
+        assertTrue(near < 1.7f)
+        // It stays: its own place is that far away now.
+        for (t in 16L..2_000L step 16L) k.frame(t, dock(window))
+        assertEquals(near, k.place.distanceM, 0.02f)
+        val kept = k.settle().filterIsInstance<KeyboardAction.Distanced>().single().nearness
+        k.close()
+        k.nearness = kept
+        k.open(dock(window), 5_000L)
+        assertEquals(near, k.place.distanceM, 0.02f)
+        assertTrue("nothing new to keep", k.settle().isEmpty())
+    }
+
+    @Test
+    fun overTheLauncherItIsNeverBehindIt() {
+        val k = SpaceKeyboard().apply {
+            nearness = 3f
+            open(KeyboardPlace(0f, -10f, 1f), 0L, forLauncher = true)
+        }
+        k.step(true, 4f)
+        assertEquals(1f, k.place.distanceM, 0.001f)
+        k.step(false, 4f)
+        assertTrue("${k.place.distanceM}", k.place.distanceM < 0.99f)
+    }
 }

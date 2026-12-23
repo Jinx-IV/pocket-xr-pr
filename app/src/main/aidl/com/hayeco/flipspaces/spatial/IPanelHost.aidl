@@ -230,4 +230,11 @@ interface IPanelHost {
      * else why not.
      */
     String phoneKeyboard(int displayId, boolean on) = 48;
+
+    /**
+     * Unreleased (the spatial keyboard): whether an app on [displayId] asked for a keyboard since [sinceMs] (uptime), from
+     * `dumpsys input_method`: a name of TextFieldProbe.Answer, else why it can't be told. Nothing of the field's text or
+     * hint leaves the service.
+     */
+    String textField(int displayId, long sinceMs) = 49;
 }

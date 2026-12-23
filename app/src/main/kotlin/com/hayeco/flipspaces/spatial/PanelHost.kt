@@ -81,7 +81,8 @@ object PanelHost {
     // 1.2.3: 17, the virtual gamepad (gamepadOpen, gamepadInput, gamepadClose) and injectTouches (issue 59).
     // 1.6.45: 18, removeTasks; and every service started since 1.2.3 had kept 17 though 1.6.16 to 1.6.44 added calls.
     // Bridge test 11: 19, launchFullScreen.
-    private const val SERVICE_VERSION = 19
+    // Unreleased: 20, phoneKeyboard and textField (the spatial keyboard).
+    private const val SERVICE_VERSION = 20
 
     /**
      * 0.5.52: window displays on the shell's virtual device (Developer: "Windows stay awake when the phone sleeps (test)"),
@@ -615,6 +616,17 @@ object PanelHost {
             val h = host ?: return@execute
             val err = runCatching { h.phoneKeyboard(displayId, on) }.getOrElse { "${it.javaClass.simpleName}: ${it.message}" }
             if (err != null) Log.w(PANEL_TAG, "display $displayId: $err")
+        }
+    }
+
+    /** Unreleased: whether an app on [displayId] asked for a keyboard since [sinceMs] (uptime; [IPanelHost.textField]). */
+    fun textField(displayId: Int, sinceMs: Long, done: (String) -> Unit) {
+        val service = host
+        reads.execute {
+            val reply = service?.let { h ->
+                runCatching { h.textField(displayId, sinceMs) }.getOrElse { "${it.javaClass.simpleName}: ${it.message}" }
+            } ?: "the panel service is not connected"
+            done(reply)
         }
     }
 

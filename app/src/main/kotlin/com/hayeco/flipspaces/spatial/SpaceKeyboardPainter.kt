@@ -116,7 +116,7 @@ internal object SpaceKeyboardPainter {
         fill.color = if (ready) Look.ACCENT else white(0.35f)
         c.drawCircle(dot, cy, 7f, fill)
         val left = dot + 26f
-        fitted(c, title, left, cy, 28f, white(if (ready) 0.92f else 0.7f), mid - GRAB_W / 2f - 36f - left)
+        fitted(c, title, left, cy, 28f, white(if (ready) 0.92f else 0.7f), l.zone(KeyboardItem.Closer).left - 24f - left)
         fill.color = white(0.42f)
         c.drawRoundRect(RectF(mid - GRAB_W / 2f, cy - 4.5f, mid + GRAB_W / 2f, cy + 4.5f), 4.5f, 4.5f, fill)
         for (z in l.header) {
@@ -135,6 +135,9 @@ internal object SpaceKeyboardPainter {
                     c.drawLine(z.cx + k, z.cy - k, z.cx - k, z.cy + k, stroke)
                 }
                 KeyboardItem.Pin -> pin(c, z.cx, z.cy, on)
+                // The trackpad's own pictures for the same two things.
+                KeyboardItem.Closer -> icon(c, R.drawable.ic_cover_closer, z.cx, z.cy)
+                KeyboardItem.Further -> icon(c, R.drawable.ic_cover_further, z.cx, z.cy)
                 else -> phone(c, z.cx, z.cy)
             }
         }
@@ -149,6 +152,13 @@ internal object SpaceKeyboardPainter {
         strip.chars.forEachIndexed { i, ch ->
             centred(c, ch.toString(), (i + 0.5f) * KeyboardLayout.ACCENT_W, r.centerY(), 46f, INK, KeyboardLayout.ACCENT_W)
         }
+    }
+
+    private fun icon(c: Canvas, id: Int, x: Float, y: Float) {
+        val d = FlipSpacesApp.app.getDrawable(id)?.mutate() ?: return
+        d.setTint(INK)
+        d.setBounds((x - 21f).toInt(), (y - 21f).toInt(), (x + 21f).toInt(), (y + 21f).toInt())
+        d.draw(c)
     }
 
     private fun label(c: Canvas, r: RectF, s: String) = centred(c, s, r.centerX(), r.centerY(), 25f, white(0.86f), r.width() - 16f)
@@ -230,6 +240,6 @@ internal object SpaceKeyboardPainter {
         else -> FlipSpacesApp.text(R.string.space_kb_no_window)
     }
 
-    private const val GRAB_W = 190f
+    private const val GRAB_W = KeyboardLayout.BAR_W
     const val ACCENT_RADIUS = 28f
 }
