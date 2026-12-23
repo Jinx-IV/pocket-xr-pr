@@ -223,4 +223,11 @@ interface IPanelHost {
      * Null when started, else why not.
      */
     String launchFullScreen(int displayId, String packageName, String activityName) = 47;
+
+    /**
+     * Unreleased (the spatial keyboard): whether a text field on [displayId] brings up the phone's keyboard, on the phone
+     * ([on], as every window's display starts), or none at all, while the keyboard in the glasses is up. Null when done,
+     * else why not.
+     */
+    String phoneKeyboard(int displayId, boolean on) = 48;
 }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_kb_typing_into">%1$s に入力中</string>
+    <string name="space_kb_no_window">ウィンドウをクリックすると入力できます</string>
+    <string name="space_kb_search">アプリを検索中</string>
+    <string name="space_kb_phone">スマホのキーボードに戻りました。コントロールセンターからまた開けます。</string>
+    <string name="spatial_keyboard_label">空間キーボード</string>
+    <string name="spatial_keyboard_subtitle">スマホではなく、グラスの中でカーソルや手を使って入力します</string>
+</resources>

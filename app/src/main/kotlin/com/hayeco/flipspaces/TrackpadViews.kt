@@ -971,6 +971,10 @@ interface PadHost {
     fun headScrollOn(): Boolean = false
     fun headScrollChosen(on: Boolean) {}
 
+    /** Unreleased (John Davis): the spatial keyboard instead of the phone's, from the Menu. */
+    fun spatialKeyboardOn(): Boolean = false
+    fun spatialKeyboardChosen(on: Boolean) {}
+
     /** 0.5.37: window snapping, a new instance for a running app, and the window presets. */
     fun snapWindowsOn(): Boolean
     fun snapWindowsChosen(on: Boolean)
@@ -2755,6 +2759,14 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
                 val on = host.headScrollOn()
                 listOf(row(R.drawable.ic_scroll_right, c.getString(R.string.pad_head_scroll), tick = on, subtitle = c.getString(R.string.pad_head_scroll_subtitle)) {
                     host.headScrollChosen(!on)
+                    buildDrawer()
+                })
+            }
+            // Unreleased (John Davis: "accessible via a toggle ( traditional or AR keyboard )").
+            MenuItem.SPATIAL_KEYBOARD -> {
+                val on = host.spatialKeyboardOn()
+                listOf(row(R.drawable.ic_cover_keyboard, com.hayeco.flipspaces.core.spatial.SpaceKeyboard.LABEL, tick = on, subtitle = com.hayeco.flipspaces.core.spatial.SpaceKeyboard.SUBTITLE) {
+                    host.spatialKeyboardChosen(!on)
                     buildDrawer()
                 })
             }

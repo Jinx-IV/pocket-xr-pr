@@ -1828,7 +1828,10 @@ open class TrackpadActivity : Activity(), PadHost {
                 com.hayeco.flipspaces.spatial.GlassesDisplayControl.userSteady(this, !steadyOn(), "the trackpad")
                 screen.refreshCover()
             }
-            CoverButton.KEYBOARD -> if (!down) screen.showText(true)
+            // Unreleased (John Davis): the keyboard in the glasses when that is the one chosen, else the phone's.
+            CoverButton.KEYBOARD -> if (!down) {
+                if (spatialKeyboardOn()) SpaceSession.send(SpaceCommand.ToggleKeyboard) else screen.showText(true)
+            }
             CoverButton.MOVE -> if (down) submit(PadSignal.Window(WindowAction.MOVE))
             CoverButton.RESIZE -> if (down) submit(PadSignal.Window(WindowAction.RESIZE))
             CoverButton.FURTHER, CoverButton.CLOSER -> {
@@ -2007,6 +2010,16 @@ open class TrackpadActivity : Activity(), PadHost {
         Log.i(TAG, "Lock screens: ${if (on) "on" else "off"} (the trackpad)")
         if (on) buzz(PadHaptic.COVER_BUTTON)
         screen.showToast(getString(if (on) R.string.pad_screens_locked else R.string.pad_screens_unlocked))
+    }
+
+    override fun spatialKeyboardOn(): Boolean = com.hayeco.flipspaces.spatial.SpaceStore(this).spatialKeyboard
+
+    override fun spatialKeyboardChosen(on: Boolean) {
+        com.hayeco.flipspaces.spatial.SpaceStore(this).spatialKeyboard = on
+        Log.i(TAG, "keyboard: ${if (on) "in the glasses" else "the phone's"} (the Menu)")
+        buzz(PadHaptic.MODE)
+        // It shows at once, so the switch says what it does.
+        if (SpaceSession.active) SpaceSession.send(SpaceCommand.ShowKeyboard(on))
     }
 
     override fun snapWindowsOn(): Boolean = com.hayeco.flipspaces.spatial.SpaceStore(this).snapWindows

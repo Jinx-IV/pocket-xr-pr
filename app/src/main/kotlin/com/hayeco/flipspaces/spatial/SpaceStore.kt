@@ -774,7 +774,7 @@ class SpaceStore(context: Context) {
     /** 0.5.37 (Mike: the "Open a new instance if the app is already running" switch in the Menu): off by default. */
     /** 0.5.101: the trackpad Menu's switches kept here (new instance, snap, cursor follows head, keep screen on) to their defaults. */
     fun resetTrackpadSettings() {
-        prefs.edit().remove(KEY_NEW_INSTANCE).remove(KEY_SNAP_WINDOWS).remove(KEY_CURSOR_FOLLOWS_HEAD).remove(KEY_TRACKPAD_KEEPS_SCREEN_ON).apply()
+        prefs.edit().remove(KEY_NEW_INSTANCE).remove(KEY_SNAP_WINDOWS).remove(KEY_CURSOR_FOLLOWS_HEAD).remove(KEY_TRACKPAD_KEEPS_SCREEN_ON).remove(KEY_SPATIAL_KEYBOARD).apply()
     }
 
     var newInstance: Boolean
@@ -796,6 +796,26 @@ class SpaceStore(context: Context) {
     var headScroll: Boolean
         get() = prefs.getBoolean(KEY_HEAD_SCROLL, false)
         set(value) = prefs.edit().putBoolean(KEY_HEAD_SCROLL, value).apply()
+
+    /**
+     * Unreleased (John Davis: a toggle, "traditional or AR keyboard"): the Keyboard button and the launcher's search open
+     * the spatial keyboard in the glasses ([com.hayeco.flipspaces.core.spatial.SpaceKeyboard]) instead of the phone's. Off
+     * by default.
+     */
+    var spatialKeyboard: Boolean
+        get() = prefs.getBoolean(KEY_SPATIAL_KEYBOARD, false)
+        set(value) = prefs.edit().putBoolean(KEY_SPATIAL_KEYBOARD, value).apply()
+
+    /** The size the spatial keyboard was last given, degrees wide. */
+    var spatialKeyboardWidthDeg: Float
+        get() = prefs.getFloat(KEY_SPATIAL_KEYBOARD_WIDTH, com.hayeco.flipspaces.core.spatial.SpaceKeyboard.DEFAULT_WIDTH_DEG)
+        set(value) = prefs.edit().putFloat(KEY_SPATIAL_KEYBOARD_WIDTH, value).apply()
+
+    /** Where its letters are: chosen with its globe key, else as the phone's language has them. */
+    var spatialKeyboardArrangement: com.hayeco.flipspaces.core.spatial.KeyArrangement
+        get() = com.hayeco.flipspaces.core.spatial.KeyArrangement.of(prefs.getString(KEY_SPATIAL_KEYBOARD_ARRANGEMENT, null))
+            ?: java.util.Locale.getDefault().let { com.hayeco.flipspaces.core.spatial.KeyArrangement.forLocale(it.language, it.country) }
+        set(value) = prefs.edit().putString(KEY_SPATIAL_KEYBOARD_ARRANGEMENT, value.name).apply()
 
     /** 0.5.37 (Mike: snap a dragged window to the one it nears, with a setting to turn it off): on by default. */
     var snapWindows: Boolean
@@ -979,6 +999,9 @@ class SpaceStore(context: Context) {
         private const val KEY_TRACKPAD_KEEPS_SCREEN_ON = "trackpad_keeps_screen_on_0551"
         private const val KEY_PANELS_ON_VIRTUAL_DEVICE = "panels_on_virtual_device_0552"
         private const val KEY_GLASSES_SET_FRAME_CLOCK = "glasses_set_frame_clock_0554"
+        private const val KEY_SPATIAL_KEYBOARD = "spatial_keyboard"
+        private const val KEY_SPATIAL_KEYBOARD_WIDTH = "spatial_keyboard_width"
+        private const val KEY_SPATIAL_KEYBOARD_ARRANGEMENT = "spatial_keyboard_arrangement"
         private const val KEY_SNAP_WINDOWS = "snap_windows_0537"
         private const val KEY_HEAD_SCROLL = "head_scroll_146"
         private const val KEY_NEW_INSTANCE = "new_instance_0537"

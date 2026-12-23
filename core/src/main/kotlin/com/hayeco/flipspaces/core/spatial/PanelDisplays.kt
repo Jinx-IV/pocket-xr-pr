@@ -45,6 +45,9 @@ object PanelDisplays {
     /** `WindowManager.DISPLAY_IME_POLICY_FALLBACK_DISPLAY`: the keyboard shows on the phone. */
     const val IME_POLICY_FALLBACK_DISPLAY = 1
 
+    /** `WindowManager.DISPLAY_IME_POLICY_HIDE`: no keyboard shows, while the spatial keyboard is up. */
+    const val IME_POLICY_HIDE = 2
+
     /** Flags for a panel display on Android [sdk]; trusted flags only exist from 13 (33). */
     fun flags(sdk: Int): Int {
         var f = FLAG_PUBLIC or FLAG_OWN_CONTENT_ONLY or FLAG_SUPPORTS_TOUCH or FLAG_DESTROY_CONTENT_ON_REMOVAL
