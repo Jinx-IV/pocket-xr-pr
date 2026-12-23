@@ -47,12 +47,15 @@ has. At severe heat the window goes flat until the phone cools.
 
 ## Making a build with it
 
-Put the model at `app/src/ai3d/assets/ai3d/dav2s_224x126_fp32.tflite` (97 MB, never committed) and build as usual. The
-build then also takes LiteRT's GPU runner. The file tried here is the fork's, SHA-256
-`c92ed8c1abdee828d0020b4457add8af024150e7e723c8047480c8902ed0cd95`. Google Play builds never take it.
+Put the model at `app/src/ai3d/assets/ai3d/dav2s_224x126_fp16.tflite` (49 MB, never committed) and build as usual, for
+GitHub or Google Play. The build then also takes LiteRT's GPU runner. `tools/ai3d-model.py half` makes the file, and
+checks its SHA-256 (`4ac66ef67f48098cac87592ce8bb9accc89f7d3b45925e97bf5442a8932e8032`), from the 97 MB one in MUYYUM's
+fork (SHA-256 `c92ed8c1abdee828d0020b4457add8af024150e7e723c8047480c8902ed0cd95`), which the test builds ai3dtest1 to 3
+used. The large weights are kept as 16 bit numbers, and LiteRT turns them back to 32 bit when it loads them.
 
-Before a release carries the model, make our own copy from the official Depth-Anything-V2-Small weights, or compare the
-fork's with them. That has not been done.
+On a PC the two gave the same depth for three pictures, the same three darkened, and black, white and noise: at most
+0.9 % of the picture's depth range apart, 0.24 % or less on average, at about the same speed (34 and 32 ms). The 49 MB
+file has not been run on a phone.
 
 ## Logs from users
 

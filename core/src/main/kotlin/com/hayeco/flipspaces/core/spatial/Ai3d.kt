@@ -18,7 +18,7 @@ object Ai3d {
     const val MODEL_H = 126
 
     /** The model's file, in the app's assets only in builds made with it (docs/AI-3D.md). */
-    const val MODEL_FILE = "ai3d/dav2s_224x126_fp32.tflite"
+    const val MODEL_FILE = "ai3d/dav2s_224x126_fp16.tflite"
 
     /** The shift at full depth for each eye, as a share of the picture's width. The first test build's
      * middle step was 0.018: a smaller shift leaves less to make up behind a near edge, which is what smears. */
