@@ -1,0 +1,47 @@
+# AI 3D (experimental)
+
+Shows the flat picture in the focused window with depth. Off by default, and only in builds that carry its depth model:
+an ordinary build has neither the model nor the setting. **Not tried on a phone or on glasses yet.**
+
+The idea, the shader and most of the numbers are MUYYUM's, from their fork of Pocket XR
+([Discussion 456](https://github.com/pocket-xr/pocket-xr/discussions/456), GPLv3 like Pocket XR).
+
+## Where it works
+
+- On a phone running the Space, with the Space in side by side 3D (the 3D setting on, and the glasses in their own 3D
+  mode). It does not switch the glasses itself.
+- The focused window only. Not a window already showing Side by side 3D, nor a PC screen's stream.
+- Not on the XREAL Aura's puck: Android XR draws the windows there, not Pocket XR.
+
+## How it works
+
+1. `WindowDepth` draws the window's picture small and reads it back without waiting for the GPU (a fence, polled).
+2. A thread of its own runs Depth-Anything-V2-Small at 224 x 126 (`Ai3dModel`, LiteRT) and cleans the map up
+   (`DepthRefine`). On the graphics chip it asks for low priority. If the chip refuses the model, the processor runs it.
+3. `DepthMotion` follows the picture between maps, so an edge keeps its depth while it moves.
+4. The window's shader (`GlKit`, `WARP`) shifts the picture for each eye. It is a program of its own, made when first
+   needed. The windows' ordinary shaders are the same as without AI 3D.
+
+`Ai3d` holds the numbers. A map is made every 100 ms at most: half as often when the Space misses more than 1 frame in
+60, a quarter as often from 1 in 10, and half as often again when the phone is warm. A still picture keeps the map it
+has. At severe heat the window goes flat until the phone cools.
+
+## Making a build with it
+
+Put the model at `app/src/ai3d/assets/ai3d/dav2s_224x126_fp32.tflite` (97 MB, never committed) and build as usual. The
+build then also takes LiteRT's GPU runner. The file tried here is the fork's, SHA-256
+`c92ed8c1abdee828d0020b4457add8af024150e7e723c8047480c8902ed0cd95`. Google Play builds never take it.
+
+Before a release carries the model, make our own copy from the official Depth-Anything-V2-Small weights, or compare the
+fork's with them. That has not been done.
+
+## What to check on a phone
+
+The `PocketXR/Ai3d` log line, every 5 s, says which chip runs the model, maps a second, the model's time and the share of
+frames the Space misses. Compare with AI 3D off, same video, same windows:
+
+- Does the model load on the graphics chip at all? It has not been shown to on an Exynos.
+- Frames missed on the graphics chip, and on the processor. A hand model on the graphics chip cost 15 to 20 % of the
+  Space's frames on phones (`HAND-TRACKING.md`), so expect this to be the hard part.
+- Heat after 15 minutes, and battery used.
+- Edges, faces, subtitles, scene cuts and scrolling text on the glasses.

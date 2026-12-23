@@ -897,6 +897,8 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         lateWarp.reset()
         // 0.5.61: and the edge fade's program.
         edgeFadeGl.forget()
+        windowDepth.forget()
+        readAi3d()
         GlKit.init()
         // 1.6.37: the wallpaper's programs, and its picture uploaded again on the first frame.
         wallpaperGl.init()
@@ -1583,6 +1585,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         // Unreleased: the wallpaper's baking for this frame, here so it is done before the late pose; held still while the
         // phone is hot enough for the windows' copies to be capped, as a moving sky is the first thing to give up.
         wallpaperGl.prepare(moving = thermalStatus < ThermalGuard.SEVERE)
+        prepareDepth(nowMs)
         gpuTimer.end()
         // 0.5.18: and submitted before the sleep: 0.5.17 recorded them here but the GPU only got them
         // with the eye passes after the pose was taken, so the clear's wait for the window buffer and
@@ -4877,6 +4880,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                     windowGlowPercent = store.windowGlowPercent
                     windowGlowColor = store.windowGlowColor
                     readabilityChanged(store.readability)
+                    readAi3d()
                     // 1.6.37: the wallpaper, made again off this thread if it changed.
                     requestWallpaper(store.wallpaper)
                     // 1.6.20: Windows in the Space (the phone's settings).
@@ -5202,6 +5206,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         snapshot.stop()
         PlayingMedia.stop()
         watchdog?.stop()
+        windowDepth.stop()
         watchdog = null
         // The displays are released first, so nothing is left rendering into the panel frames.
         frames?.shutdown()
@@ -5294,6 +5299,49 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         perf.panel(panel.id, System.nanoTime() - t0, p.freshThisFrame)
     }
 
+    /** AI 3D ([com.hayeco.flipspaces.core.spatial.Ai3d]): the focused window's depth, and what the phone's settings ask of it. */
+    private val windowDepth = WindowDepth(context)
+    private var ai3d = false
+    private var ai3dStrength = 0f
+    private var ai3dGraphics = true
+    private var ai3dRefused = false
+
+    private fun readAi3d() {
+        ai3d = store.ai3d && Ai3dModel.present(context)
+        ai3dStrength = com.hayeco.flipspaces.core.spatial.Ai3d.strength(store.ai3dStrength)
+        ai3dGraphics = !store.ai3dProcessor
+    }
+
+    /**
+     * AI 3D: the focused window's depth map brought up to date, with the windows' copies. Only a flat picture of an app's own
+     * has one, while the Space is in side by side 3D: not a window already showing side by side 3D, nor a PC's stream.
+     */
+    private fun prepareDepth(nowMs: Long) {
+        if (!ai3d || ai3dRefused) return windowDepth.stop()
+        val p = if (eyes.size == 2 && !ultrawide) focusedPanelId?.let { panels[it] } else null
+        // The model stays loaded for a window that will be back: another in front, or the Space in 2D for a moment.
+        if (p == null || !p.hasFrame || p.streamLive || p.drawn.copies == 0 || p.src.released || sideBySide.isOn(p.panel.packageName)) return
+        val t = p.drawn.texture
+        windowDepth.update(p.panel.id, t.id, t.width, t.height, p.freshThisFrame, ai3dGraphics, thermalStatus, late.budget.missShare, nowMs)
+    }
+
+    /** AI 3D: the program that draws window [id]'s picture with depth, ready but for the picture itself, or null. */
+    private fun depthProgram(id: Int, footprint: Boolean): GlKit.Program? {
+        if (!ai3d || ai3dRefused || eyeOffset.x == 0f || eyes.size != 2 || ultrawide) return null
+        val shown = windowDepth.shown(id) ?: return null
+        val warp = try {
+            GlKit.warp(footprint)
+        } catch (e: IllegalStateException) {
+            ai3dRefused = true
+            Log.w(tag, "AI 3D is off: the GPU refused its shader: ${e.message}")
+            return null
+        }
+        GLES30.glUseProgram(warp.program.id)
+        val steps = com.hayeco.flipspaces.core.spatial.Ai3d.steps(thermalStatus, late.budget.missShare)
+        warp.apply(shown, if (eyeOffset.x < 0f) -1f else 1f, ai3dStrength, steps)
+        return warp.program
+    }
+
     private fun drawPanel(placed: SpacePanel, eyeViewProj: Mat4, nowMs: Long) {
         // 0.5.25 (Mike: the Android XR launcher): a window launched from the launcher fades and grows in, and
         // every window ghosts while the launcher is open ([windowLook]).
@@ -5379,7 +5427,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                     drawOn(PanelCurve.rect(panel, box[0] + 0.01f, box[1] + 0.01f, box[0] + 0.45f, box[1] + 0.07f), viewProj, p.statsTex.id, windowAlpha)
                 }
             } else {
-                drawOn(body, viewProj, d.texture.id, a, matrixFor(d), footprint = !mips && store.footprintFilter, round = bodyRounding(panel, p, windowAlpha))
+                drawOn(body, viewProj, d.texture.id, a, matrixFor(d), footprint = !mips && store.footprintFilter, round = bodyRounding(panel, p, windowAlpha), depthOf = panel.id.takeUnless { sbs })
             }
             if (firstEye) checkProtected(p, nowMs)
             p.offer?.takeIf { card == null }?.let { offer ->
@@ -6442,8 +6490,8 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
     private fun drawLabel(texture: Int, mvp: Mat4, alpha: Float) = drawTexture(texture, mvp, alpha, GlKit.FLIP_Y)
 
     /** 0.5.13: [footprint] draws through the four-tap footprint filter (panel pictures at about 1.4 texels a pixel). */
-    private fun drawTexture(texture: Int, mvp: Mat4, alpha: Float, texMatrix: FloatArray, footprint: Boolean = false, shape: PanelCurve.Rect? = null, round: Rounding? = null) {
-        val prog = if (footprint) GlKit.footprint else GlKit.flat
+    private fun drawTexture(texture: Int, mvp: Mat4, alpha: Float, texMatrix: FloatArray, footprint: Boolean = false, shape: PanelCurve.Rect? = null, round: Rounding? = null, depthOf: Int? = null) {
+        val prog = depthOf?.let { depthProgram(it, footprint) } ?: if (footprint) GlKit.footprint else GlKit.flat
         GLES30.glUseProgram(prog.id)
         GlKit.applyRow(prog, rowFix)
         round?.let {
@@ -6476,8 +6524,8 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
     }
 
     /** 0.5.19: a window's rectangle ([PanelCurve.rect]), on its curve when it is curved: a label or picture. */
-    private fun drawOn(r: PanelCurve.Rect, viewProj: Mat4, texture: Int, alpha: Float, texMatrix: FloatArray = GlKit.FLIP_Y, footprint: Boolean = false, round: Rounding? = null) =
-        drawTexture(texture, viewProj * r.model, alpha, texMatrix, footprint, r, round)
+    private fun drawOn(r: PanelCurve.Rect, viewProj: Mat4, texture: Int, alpha: Float, texMatrix: FloatArray = GlKit.FLIP_Y, footprint: Boolean = false, round: Rounding? = null, depthOf: Int? = null) =
+        drawTexture(texture, viewProj * r.model, alpha, texMatrix, footprint, r, round, depthOf)
 
     /** 0.5.19: a window's rectangle in one colour, on its curve. */
     private fun colorOn(r: PanelCurve.Rect, viewProj: Mat4, rgba: FloatArray, round: Rounding? = null) = drawColor(viewProj * r.model, rgba, circle = false, shape = r, round = round)

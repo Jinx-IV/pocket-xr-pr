@@ -692,6 +692,11 @@
     <string name="home_screen_size_help" formatted="false">Stell diese Werte auf die Display size der Brille (in ihrem Menü). Für die volle Ansicht stell Display size auf der Brille und hier auf 100 %; 130 % ist breiter als ihre Panels und schneidet die Ränder ab. Die 3D-Größe wird aus dem eigenen Log der Brille gelesen, sobald Brillen-Warp es eingeschaltet hat.</string>
     <string name="home_readability">Lesbarkeit</string>
     <string name="home_readability_help">Größere Schrift in jedem Fenster (ein Drittel größer), für 1080p-Brillen. Die Fenster behalten ihre Größe; ausgeschaltet ist jedes Fenster wieder wie vorher.</string>
+    <string name="home_ai_3d">KI-3D (experimentell)</string>
+    <string name="home_ai_3d_help">Gibt flachen Bildern und Videos in dem Fenster, das du gerade nutzt, räumliche Tiefe. Schalte zuerst unten 3D und den 3D-Modus der Brille ein. Das fordert das Handy stark, es kann warm werden und der Akku ist schneller leer. Nicht für Fenster, die schon in Side-by-Side-3D sind, und nicht für PC-Bildschirme.</string>
+    <string name="home_ai_3d_strength">KI-3D-Tiefe: %1$d von %2$d</string>
+    <string name="home_ai_3d_graphics">Auf dem Grafikchip ausführen</string>
+    <string name="home_ai_3d_processor">Auf dem Prozessor ausführen</string>
     <string name="home_stereo">3D: Fenster in echter Tiefe</string>
     <string name="home_stereo_help">An: jedes Auge bekommt sein eigenes Bild, so stehen Fenster in ihrem Abstand. Aus: dasselbe Bild für beide Augen, am ruhigsten. Die Taste 3D / 2D im Launcher schaltet es auch um. Augenabstand für 3D: %1$.0f mm</string>
     <string name="home_window_glow_percent">Fensterleuchten: %1$d %%</string>
