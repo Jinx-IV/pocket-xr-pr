@@ -704,7 +704,12 @@
     <string name="home_readability">Lisibilité</string>
     <string name="home_readability_help">Texte plus grand dans chaque fenêtre (un tiers de plus), pour les lunettes 1080p. Les fenêtres gardent leur taille ; désactivé, chaque fenêtre redevient comme avant.</string>
     <string name="home_ai_3d">3D par IA (expérimental)</string>
-    <string name="home_ai_3d_help">Donne de la profondeur aux images et vidéos plates de la fenêtre que vous utilisez. Activez d\'abord la 3D ci-dessous et le mode 3D des lunettes. Le téléphone travaille beaucoup : il peut chauffer et se décharger plus vite. Pas utilisé pour les fenêtres déjà en 3D côte à côte ni pour les écrans de PC.</string>
+    <string name="home_ai_3d_help">Donne de la profondeur aux images et vidéos plates de la fenêtre que vous utilisez. Activez d\'abord la 3D ci-dessous et le mode 3D des lunettes. Le téléphone travaille beaucoup : il peut chauffer et se décharger plus vite. Pas utilisé pour les fenêtres déjà en 3D côte à côte ni pour les écrans de PC. Pour une seule fenêtre, utilisez le bouton AI au-dessus de la fenêtre ou le menu.</string>
+    <string name="pad_ai_3d_in">3D par IA dans %1$s (expérimental)</string>
+    <string name="pad_ai_3d_subtitle">Donne de la profondeur aux images et vidéos plates. Le téléphone travaille beaucoup et peut chauffer.</string>
+    <string name="space_ai_3d_on">3D par IA activée (expérimental)</string>
+    <string name="space_ai_3d_off">3D par IA désactivée</string>
+    <string name="space_ai_3d_needs_3d">3D par IA : les lunettes doivent être en 3D pour voir la profondeur</string>
     <string name="home_ai_3d_strength">Profondeur de la 3D par IA : %1$d sur %2$d</string>
     <string name="home_ai_3d_graphics">Exécuter sur la puce graphique</string>
     <string name="home_ai_3d_processor">Exécuter sur le processeur</string>

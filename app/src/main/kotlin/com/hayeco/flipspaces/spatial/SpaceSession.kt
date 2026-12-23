@@ -64,6 +64,9 @@ sealed interface SpaceCommand {
     /** 1.2.3 (issue 58): Side by side 3D on or off for the focused window's app. */
     data class SideBySide(val on: Boolean) : SpaceCommand
 
+    /** AI 3D for the focused window's app, from the Menu. */
+    data class Ai3d(val on: Boolean) : SpaceCommand
+
     /** Unreleased (discussion 303): full ([full]) or half side by side for the focused window's app. */
     data class SideBySideFormat(val full: Boolean) : SpaceCommand
 
@@ -198,6 +201,9 @@ object SpaceSession {
 
     /** 1.2.3 (issue 58): the focused window's label and whether its app shows Side by side 3D, for the trackpad's Menu. */
     @Volatile var focusedSideBySide: Pair<String, Boolean>? = null
+
+    /** The focused window's label and whether its app shows AI 3D, for the Menu; null in a build that cannot. */
+    @Volatile var focusedAi3d: Pair<String, Boolean>? = null
 
     /** Unreleased (discussion 303): the focused window's app shows full side by side. */
     @Volatile var focusedSideBySideFull: Boolean = false

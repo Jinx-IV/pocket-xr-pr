@@ -704,7 +704,12 @@
     <string name="home_readability">Leggibilità</string>
     <string name="home_readability_help">Testo più grande in ogni finestra (un terzo in più), per occhiali 1080p. Le finestre mantengono la loro dimensione; spento, ogni finestra torna com\'era.</string>
     <string name="home_ai_3d">3D con IA (sperimentale)</string>
-    <string name="home_ai_3d_help">Dà profondità alle immagini e ai video piatti della finestra che stai usando. Attiva prima il 3D qui sotto e la modalità 3D degli occhiali. Impegna molto il telefono, che può scaldarsi e scaricarsi più in fretta. Non si usa per le finestre già in 3D affiancato né per gli schermi del PC.</string>
+    <string name="home_ai_3d_help">Dà profondità alle immagini e ai video piatti della finestra che stai usando. Attiva prima il 3D qui sotto e la modalità 3D degli occhiali. Impegna molto il telefono, che può scaldarsi e scaricarsi più in fretta. Non si usa per le finestre già in 3D affiancato né per gli schermi del PC. Per una sola finestra, usa il pulsante AI sopra la finestra o il menu.</string>
+    <string name="pad_ai_3d_in">3D con IA in %1$s (sperimentale)</string>
+    <string name="pad_ai_3d_subtitle">Dà profondità a immagini e video piatti. Il telefono lavora molto e può scaldarsi.</string>
+    <string name="space_ai_3d_on">3D con IA attivo (sperimentale)</string>
+    <string name="space_ai_3d_off">3D con IA disattivato</string>
+    <string name="space_ai_3d_needs_3d">3D con IA: per vedere la profondità gli occhiali devono essere in 3D</string>
     <string name="home_ai_3d_strength">Profondità del 3D con IA: %1$d di %2$d</string>
     <string name="home_ai_3d_graphics">Esegui sul chip grafico</string>
     <string name="home_ai_3d_processor">Esegui sul processore</string>

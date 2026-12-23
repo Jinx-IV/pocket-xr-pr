@@ -173,6 +173,9 @@ internal class WindowDepth(private val context: Context) {
 
     /** AI 3D is on but has no window to work on for now, [why]: logged once it has lasted 2 s, so moving about does not fill the log. */
     fun idle(why: String, nowMs: Long) {
+        // No old map left on a picture that goes on without one.
+        panel = -1
+        shown = null
         if (why != flatWhy) {
             flatWhy = why
             flatSinceMs = nowMs

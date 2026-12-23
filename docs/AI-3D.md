@@ -1,6 +1,6 @@
 # AI 3D (experimental)
 
-Shows the flat picture in the focused window with depth. Off by default, and only in builds that carry its depth model:
+Shows the flat picture in one window at a time with depth. Off by default, and only in builds that carry its depth model:
 an ordinary build has neither the model nor the setting. Tried once, on 23 Dec 2026, on a Galaxy Z Flip 7 with
 the XREAL Aura (test build ai3dtest1): the model ran on the graphics chip (about 6 maps a second, 2.8 % of the Space's
 frames missed) and on the processor (0.8 % missed), but the picture kept adjusting and smeared, and was uncomfortable to
@@ -24,7 +24,10 @@ The idea, the shader and most of the numbers are MUYYUM's, from their fork of Po
 
 - On a phone running the Space, with the Space in side by side 3D (the 3D setting on, and the glasses in their own 3D
   mode). It does not switch the glasses itself.
-- The focused window only. Not a window already showing Side by side 3D, nor a PC screen's stream.
+- On from the AI button above a window or the Menu's This window, for that app and remembered (it asks the glasses for 3D
+  too), or for every window from Spatial windows' settings on the phone.
+- One window at a time: the focused one, or the last one with depth while the focused one has none. Not a window already
+  showing Side by side 3D (turning AI 3D on turns that off for the app), nor a PC screen's stream.
 - Not on the XREAL Aura's puck: Android XR draws the windows there, not Pocket XR.
 
 ## How it works

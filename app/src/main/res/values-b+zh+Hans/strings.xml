@@ -686,7 +686,12 @@
     <string name="home_readability">易读模式</string>
     <string name="home_readability_help">所有窗口中的文字更大（大三分之一），适用于 1080p 眼镜。窗口大小不变；关闭后每个窗口恢复原样。</string>
     <string name="home_ai_3d">AI 3D（实验性）</string>
-    <string name="home_ai_3d_help">让你正在使用的窗口中的平面图片和视频有立体感。请先打开下面的 3D 和眼镜自身的 3D 模式。它对手机负荷较大，手机可能发热，耗电也会更快。已经是左右格式 3D 的窗口和电脑屏幕不会使用。</string>
+    <string name="home_ai_3d_help">让你正在使用的窗口中的平面图片和视频有立体感。请先打开下面的 3D 和眼镜自身的 3D 模式。它对手机负荷较大，手机可能发热，耗电也会更快。已经是左右格式 3D 的窗口和电脑屏幕不会使用。只想在一个窗口中开启时，请使用窗口上方的 AI 按钮或菜单。</string>
+    <string name="pad_ai_3d_in">%1$s 中的 AI 3D（实验性）</string>
+    <string name="pad_ai_3d_subtitle">让平面图片和视频有立体感。手机负荷较大，可能发热。</string>
+    <string name="space_ai_3d_on">AI 3D 已开启（实验性）</string>
+    <string name="space_ai_3d_off">AI 3D 已关闭</string>
+    <string name="space_ai_3d_needs_3d">AI 3D：眼镜需要处于 3D 模式才能看到立体感</string>
     <string name="home_ai_3d_strength">AI 3D 深度：%1$d / %2$d</string>
     <string name="home_ai_3d_graphics">在图形芯片上运行</string>
     <string name="home_ai_3d_processor">在处理器上运行</string>

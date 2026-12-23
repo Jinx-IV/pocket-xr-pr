@@ -686,7 +686,12 @@
     <string name="home_readability">読みやすさ</string>
     <string name="home_readability_help">すべてのウィンドウの文字を大きくします（3分の1大きく）。1080pのグラス向け。ウィンドウのサイズは変わらず、オフにすると各ウィンドウは元に戻ります。</string>
     <string name="home_ai_3d">AI 3D（試験中）</string>
-    <string name="home_ai_3d_help">使用中のウィンドウの平面の画像や動画に奥行きを付けます。先に下の3Dとグラス本体の3Dモードをオンにしてください。スマートフォンに大きな負荷がかかるため、熱くなったり電池の減りが早くなったりすることがあります。すでにサイドバイサイド3DのウィンドウとPC画面には使われません。</string>
+    <string name="home_ai_3d_help">使用中のウィンドウの平面の画像や動画に奥行きを付けます。先に下の3Dとグラス本体の3Dモードをオンにしてください。スマートフォンに大きな負荷がかかるため、熱くなったり電池の減りが早くなったりすることがあります。すでにサイドバイサイド3DのウィンドウとPC画面には使われません。1つのウィンドウだけでオンにするには、ウィンドウの上の AI ボタンかメニューを使ってください。</string>
+    <string name="pad_ai_3d_in">%1$s で AI 3D（試験中）</string>
+    <string name="pad_ai_3d_subtitle">平面の画像や動画に奥行きを付けます。スマートフォンに負荷がかかり、熱くなることがあります。</string>
+    <string name="space_ai_3d_on">AI 3D オン（試験中）</string>
+    <string name="space_ai_3d_off">AI 3D オフ</string>
+    <string name="space_ai_3d_needs_3d">AI 3D：奥行きを見るにはグラスを3Dにしてください</string>
     <string name="home_ai_3d_strength">AI 3Dの奥行き: %1$d / %2$d</string>
     <string name="home_ai_3d_graphics">グラフィックチップで実行</string>
     <string name="home_ai_3d_processor">プロセッサで実行</string>

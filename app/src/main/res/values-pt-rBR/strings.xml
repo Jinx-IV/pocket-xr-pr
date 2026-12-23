@@ -704,7 +704,12 @@
     <string name="home_readability">Legibilidade</string>
     <string name="home_readability_help">Texto maior em todas as janelas (um terço maior), para óculos 1080p. As janelas mantêm o tamanho; ao desligar, cada janela volta a ficar como estava.</string>
     <string name="home_ai_3d">3D com IA (experimental)</string>
-    <string name="home_ai_3d_help">Dá profundidade a imagens e vídeos planos na janela que você está usando. Ative antes o 3D abaixo e o modo 3D dos óculos. Exige muito do celular, que pode esquentar e gastar mais bateria. Não é usado em janelas que já estão em 3D lado a lado nem em telas de PC.</string>
+    <string name="home_ai_3d_help">Dá profundidade a imagens e vídeos planos na janela que você está usando. Ative antes o 3D abaixo e o modo 3D dos óculos. Exige muito do celular, que pode esquentar e gastar mais bateria. Não é usado em janelas que já estão em 3D lado a lado nem em telas de PC. Para ativar em uma só janela, use o botão AI acima dela ou o menu.</string>
+    <string name="pad_ai_3d_in">3D com IA em %1$s (experimental)</string>
+    <string name="pad_ai_3d_subtitle">Dá profundidade a imagens e vídeos planos. O celular trabalha muito e pode esquentar.</string>
+    <string name="space_ai_3d_on">3D com IA ligado (experimental)</string>
+    <string name="space_ai_3d_off">3D com IA desligado</string>
+    <string name="space_ai_3d_needs_3d">3D com IA: os óculos precisam estar em 3D para ver a profundidade</string>
     <string name="home_ai_3d_strength">Profundidade do 3D com IA: %1$d de %2$d</string>
     <string name="home_ai_3d_graphics">Executar no chip gráfico</string>
     <string name="home_ai_3d_processor">Executar no processador</string>

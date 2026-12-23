@@ -67,7 +67,7 @@ internal object Ai3dLog {
         val lines = (FILES - 1 downTo 0).map { log.file(it) }.filter { it.isFile }.joinToString("") { it.readText() }.ifEmpty { return null }
         val s = SpaceStore(context)
         val now = if (!Ai3dModel.present(context)) "not in this build" else
-            "${if (s.ai3d) "on" else "off"}, depth step ${s.ai3dStrength + 1}, ${if (s.ai3dProcessor) "processor" else "graphics chip"}, the Space's 3D ${if (s.stereo) "on" else "off"}"
+            "${if (s.ai3d) "on for every window" else if (s.ai3dApps?.contains(" on\n") == true) "on for some apps" else "off"}, depth step ${s.ai3dStrength + 1}, ${if (s.ai3dProcessor) "processor" else "graphics chip"}, the Space's 3D ${if (s.stereo) "on" else "off"}"
         return "AI 3D when these logs were sent: $now\n\n$lines"
     }
 }

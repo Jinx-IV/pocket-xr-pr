@@ -1228,6 +1228,12 @@ open class TrackpadActivity : Activity(), PadHost {
 
     private fun toast(text: String) = android.widget.Toast.makeText(this, text, android.widget.Toast.LENGTH_LONG).show()
 
+    override fun focusedAi3d(): Pair<String, Boolean>? = if (SpaceSession.active) SpaceSession.focusedAi3d else null
+
+    override fun ai3dChosen(on: Boolean) {
+        if (SpaceSession.active) SpaceSession.send(SpaceCommand.Ai3d(on))
+    }
+
     override fun sideBySideChosen(on: Boolean) {
         if (SpaceSession.active) SpaceSession.send(SpaceCommand.SideBySide(on))
     }

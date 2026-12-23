@@ -19,11 +19,13 @@ class WindowControlsTest {
     @Before
     fun depthOn() {
         WindowControls.depthShown = true
+        WindowControls.ai3dShown = true
     }
 
     @After
     fun depthOff() {
         WindowControls.depthShown = false
+        WindowControls.ai3dShown = false
     }
 
     private val base = SpacePanel(1, "Twitch", "tv.twitch", "a", yawDeg = 0f, pitchDeg = 0f)
