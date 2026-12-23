@@ -162,9 +162,9 @@ android {
             if (!play) {
                 jniLibs.directories.add("src/npu/jniLibs")
                 assets.directories.add("src/npu/assets")
-                // AI 3D (experimental): its depth model, only in builds made with it (docs/AI-3D.md).
-                assets.directories.add("src/ai3d/assets")
             }
+            // AI 3D (experimental): its depth model, only in builds made with it, Google Play's too (docs/AI-3D.md).
+            assets.directories.add("src/ai3d/assets")
         }
         // 1.2.1: REQUEST_INSTALL_PACKAGES for the add-on's one-tap install, in every release but Google Play's (debug
         // builds declare it in src/debug).
@@ -216,7 +216,7 @@ dependencies {
     // releases fetch them into src/npu (sourceSets below, docs/RELEASE.md).
     implementation("com.google.ai.edge.litert:litert:2.3.2")
     // AI 3D (experimental): LiteRT's OpenCL and OpenGL runner for its depth model, only in builds that carry the model.
-    if (providers.gradleProperty("pocketxr.play").orNull != "true" && file("src/ai3d/assets").exists()) implementation("com.google.ai.edge.litert:litert-gpu:2.3.2")
+    if (file("src/ai3d/assets").exists()) implementation("com.google.ai.edge.litert:litert-gpu:2.3.2")
     // 0.5.3: EGL images of the panel ImageReaders' HardwareBuffers (eglCreateImageFromHardwareBuffer).
     implementation(libs.androidx.graphics.core)
     // 0.5.49: the release build's lint (InvalidFragmentVersionForActivityResult): a library brings an old Fragment, under
