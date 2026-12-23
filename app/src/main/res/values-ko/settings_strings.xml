@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_space">내 Space</string>
+    <string name="set_controls">조작</string>
+    <string name="set_help">도움말</string>
+    <string name="set_app">앱</string>
+    <string name="set_spatial_detail">화면 크기, 텍스트, 3D, 창 빛, 손 포인터</string>
+    <string name="set_text_depth">텍스트와 깊이</string>
+    <string name="set_window_glow">창 빛</string>
+    <string name="set_eye_mm">눈 사이 거리: %1$d mm</string>
+    <string name="set_stereo_help">양쪽 눈에 각각 다른 그림을 보내 창이 제 거리에 보입니다. 끄면 가장 안정적입니다. 런처의 3D / 2D 버튼으로도 바꿀 수 있습니다.</string>
+    <string name="set_helper_needed">앱을 창으로 열려면 Space에 도우미가 필요합니다.</string>
+</resources>

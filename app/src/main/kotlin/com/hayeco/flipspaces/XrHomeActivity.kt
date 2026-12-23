@@ -9,53 +9,33 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import com.hayeco.flipspaces.core.Look
 import com.hayeco.flipspaces.core.XrHost
 import com.hayeco.flipspaces.pcscreen.PcScreenAddress
 import com.hayeco.flipspaces.pcscreen.PcScreenFinder
 import com.hayeco.flipspaces.pcscreen.PcScreenPick
 import com.hayeco.flipspaces.pcscreen.PcScreenSlots
 import com.hayeco.flipspaces.pcscreen.PcScreenStore
+import com.hayeco.flipspaces.ui.CardText
 import com.hayeco.flipspaces.ui.FlipSpacesTheme
+import com.hayeco.flipspaces.ui.GlassCard
+import com.hayeco.flipspaces.ui.Group
+import com.hayeco.flipspaces.ui.LitButton
+import com.hayeco.flipspaces.ui.NavRow
+import com.hayeco.flipspaces.ui.SettingsPage
 
 /**
  * Unreleased (Woodboah on Reddit, 29 Nov 2026: Pocket XR on an XREAL Aura puck found no glasses, its tutorial kept
@@ -246,178 +226,89 @@ private fun XrHomeScreen(
     onTour: () -> Unit,
     onPhoneLayout: () -> Unit,
 ) {
-    Scaffold { padding ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            item {
-                Column(Modifier.widthIn(max = 720.dp).fillMaxWidth()) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Image(painterResource(R.drawable.ic_launcher), contentDescription = null, modifier = Modifier.size(56.dp))
-                        Spacer(Modifier.width(14.dp))
-                        Text(
-                            stringResource(if (androidXr) R.string.xr_home_title else R.string.xr_home_title_phone),
-                            style = MaterialTheme.typography.headlineMedium,
-                        )
-                    }
-                    Spacer(Modifier.height(10.dp))
-                    Text(
-                        stringResource(if (androidXr) R.string.xr_home_intro else R.string.xr_home_intro_phone),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-            item {
-                Button(
+    SettingsPage(stringResource(if (androidXr) R.string.xr_home_title else R.string.xr_home_title_phone), showBack = !androidXr) {
+        item {
+            GlassCard {
+                CardText(null, stringResource(if (androidXr) R.string.xr_home_intro else R.string.xr_home_intro_phone))
+                LitButton(
+                    stringResource(if (slots.any { it is XrHost.Slot.Ready }) R.string.xr_home_open_all else R.string.xr_home_set_up_first),
+                    Modifier.fillMaxWidth().padding(top = 4.dp),
                     onClick = onOpenAll,
-                    modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth().height(56.dp),
-                    shape = RoundedCornerShape(28.dp),
-                ) {
-                    Text(stringResource(if (slots.any { it is XrHost.Slot.Ready }) R.string.xr_home_open_all else R.string.xr_home_set_up_first))
-                }
+                )
             }
-            // Unreleased (1 Dec 2026): PC VR, SteamVR from the PC in the full space, on Android XR only.
-            if (androidXr) item {
-                XrCard { XrNavRow(stringResource(R.string.sys_pcvr_name), stringResource(R.string.xr_home_pcvr_detail), onPcVr) }
-            }
-            item { XrSection(stringResource(R.string.xr_home_nearby)) }
-            item {
-                XrCard {
-                    if (computers.isEmpty()) {
-                        Text(
-                            stringResource(R.string.xr_home_nearby_none),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(16.dp),
-                        )
-                    }
-                    computers.forEachIndexed { i, c ->
-                        if (i > 0) HorizontalDivider(color = Color(Look.RIM), modifier = Modifier.padding(horizontal = 16.dp))
-                        val on = c.pairedWith.firstOrNull()
-                        val detail = when (on) {
-                            null -> stringResource(R.string.xr_home_computer_tap)
-                            0 -> stringResource(R.string.xr_home_computer_on_1)
-                            else -> stringResource(R.string.xr_home_computer_on_n, on + 1)
-                        }
-                        XrNavRow(c.name, detail) { onComputer(c) }
+        }
+        // Unreleased (1 Dec 2026): PC VR, SteamVR from the PC in the full space, on Android XR only.
+        if (androidXr) item { Group(null) { row { NavRow(R.drawable.ic_set_glasses, stringResource(R.string.sys_pcvr_name), stringResource(R.string.xr_home_pcvr_detail), onClick = onPcVr) } } }
+        item {
+            Group(stringResource(R.string.xr_home_nearby)) {
+                if (computers.isEmpty()) row { Column(Modifier.padding(16.dp)) { CardText(null, stringResource(R.string.xr_home_nearby_none)) } }
+                computers.forEach { c ->
+                    row {
+                        NavRow(
+                            R.drawable.ic_set_computer,
+                            c.name,
+                            when (val on = c.pairedWith.firstOrNull()) {
+                                null -> stringResource(R.string.xr_home_computer_tap)
+                                0 -> stringResource(R.string.xr_home_computer_on_1)
+                                else -> stringResource(R.string.xr_home_computer_on_n, on + 1)
+                            },
+                        ) { onComputer(c) }
                     }
                 }
             }
-            item { XrSection(stringResource(R.string.xr_home_pc_screens)) }
-            item {
-                XrCard {
-                    slots.forEachIndexed { i, slot ->
-                        if (i > 0) HorizontalDivider(color = Color(Look.RIM), modifier = Modifier.padding(horizontal = 16.dp))
-                        SlotRow(i, slot) { onOpen(i) }
-                    }
-                }
+        }
+        item {
+            Group(stringResource(R.string.xr_home_pc_screens)) {
+                // How to set one up is said once, on the first that isn't.
+                val first = slots.indexOfFirst { it == XrHost.Slot.Empty }
+                slots.forEachIndexed { i, slot -> row { SlotRow(i, slot, explain = i == first) { onOpen(i) } } }
             }
-            // Unreleased (Mike, 13 Dec 2026: the PC wake relay was hard to find in the trackpad Menu's Help and more): here
-            // with the PC screens it serves, where a phone left at home reaches it without glasses too. Whether it is on,
-            // what it does and why to keep it on.
-            item {
-                XrCard {
-                    XrNavRow(
+        }
+        // Unreleased (Mike, 13 Dec 2026: the PC wake relay was hard to find in the trackpad Menu's Help and more): here
+        // with the PC screens it serves, where a phone left at home reaches it without glasses too. Whether it is on,
+        // what it does and why to keep it on.
+        item {
+            Group(null) {
+                row {
+                    NavRow(
+                        R.drawable.ic_set_helper,
                         stringResource(R.string.wake_relay_title),
-                        stringResource(if (relayOn) R.string.wake_relay_status_on else R.string.wake_relay_status_off) + " " +
-                            stringResource(R.string.wake_relay_why),
-                        onWakeRelay,
+                        stringResource(if (relayOn) R.string.wake_relay_status_on else R.string.wake_relay_status_off) + " " + stringResource(R.string.wake_relay_why),
+                        onClick = onWakeRelay,
                     )
                 }
             }
-            item { XrSection(stringResource(R.string.xr_home_computer_title)) }
-            item {
-                XrCard {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(stringResource(R.string.xr_home_computer_help), style = MaterialTheme.typography.bodyMedium)
-                        Spacer(Modifier.height(12.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            OutlinedButton(onClick = onGetMac, shape = RoundedCornerShape(22.dp)) { Text(stringResource(R.string.xr_home_get_mac)) }
-                            OutlinedButton(onClick = onGetWindows, shape = RoundedCornerShape(22.dp)) { Text(stringResource(R.string.xr_home_get_windows)) }
-                            OutlinedButton(onClick = onGetLinux, shape = RoundedCornerShape(22.dp)) { Text(stringResource(R.string.xr_home_get_linux)) }
-                        }
-                    }
-                }
+        }
+        item {
+            Group(stringResource(R.string.xr_home_computer_title), stringResource(R.string.xr_home_computer_help)) {
+                row { NavRow(R.drawable.ic_set_computer, stringResource(R.string.xr_home_get_windows), onClick = onGetWindows) }
+                row { NavRow(R.drawable.ic_set_computer, stringResource(R.string.xr_home_get_mac), onClick = onGetMac) }
+                row { NavRow(R.drawable.ic_set_computer, stringResource(R.string.xr_home_get_linux), onClick = onGetLinux) }
             }
-            item { XrSection(stringResource(R.string.xr_home_more)) }
-            item {
-                XrCard {
-                    if (androidXr) {
-                        XrNavRow(stringResource(R.string.xr_home_tour), stringResource(R.string.xr_home_tour_detail), onTour)
-                        HorizontalDivider(color = Color(Look.RIM), modifier = Modifier.padding(horizontal = 16.dp))
-                    }
-                    XrNavRow(com.hayeco.flipspaces.core.LogBundle.BUTTON, com.hayeco.flipspaces.core.LogBundle.WHAT_IS_SENT, onSendLogs)
-                    // Mike, 29 Nov 2026 (the puck): no Phone layout on Android XR, where the trackpad has no use; a phone
-                    // keeps its way back to the trackpad.
-                    if (!androidXr) {
-                        HorizontalDivider(color = Color(Look.RIM), modifier = Modifier.padding(horizontal = 16.dp))
-                        XrNavRow(stringResource(R.string.home_open_trackpad), stringResource(R.string.xr_home_trackpad_detail), onPhoneLayout)
-                    }
-                }
+        }
+        item {
+            Group(stringResource(R.string.xr_home_more)) {
+                if (androidXr) row { NavRow(R.drawable.ic_set_tour, stringResource(R.string.xr_home_tour), stringResource(R.string.xr_home_tour_detail), onClick = onTour) }
+                row { NavRow(R.drawable.ic_set_send, com.hayeco.flipspaces.core.LogBundle.BUTTON, com.hayeco.flipspaces.core.LogBundle.WHAT_IS_SENT, onClick = onSendLogs) }
+                // Mike, 29 Nov 2026 (the puck): no Phone layout on Android XR, where the trackpad has no use; a phone
+                // keeps its way back to the trackpad.
+                if (!androidXr) row { NavRow(R.drawable.ic_touchpad_portrait, stringResource(R.string.home_open_trackpad), stringResource(R.string.xr_home_trackpad_detail), onClick = onPhoneLayout) }
             }
         }
     }
 }
 
 @Composable
-private fun SlotRow(index: Int, slot: XrHost.Slot, onOpen: () -> Unit) {
-    val title = if (index == 0) stringResource(R.string.pc_screen_tile) else stringResource(R.string.pc_screen_tile_n, index + 1)
-    val detail = when (slot) {
-        is XrHost.Slot.Ready -> stringResource(R.string.xr_home_slot_ready, slot.name)
-        is XrHost.Slot.Unpaired -> stringResource(R.string.xr_home_slot_unpaired, slot.address)
-        XrHost.Slot.Empty -> stringResource(R.string.xr_home_slot_empty)
-    }
-    Row(
-        Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            Text(
-                detail,
-                style = MaterialTheme.typography.bodySmall,
-                color = if (slot is XrHost.Slot.Ready) Color(Look.ACCENT) else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Spacer(Modifier.width(12.dp))
-        OutlinedButton(onClick = onOpen, shape = RoundedCornerShape(20.dp)) { Text(stringResource(R.string.xr_home_open)) }
-    }
-}
-
-@Composable
-private fun XrCard(content: @Composable () -> Unit) {
-    Card(
-        Modifier.widthIn(max = 720.dp).fillMaxWidth(),
-        shape = RoundedCornerShape(Look.RADIUS_L.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(Look.CARD)),
-        border = BorderStroke(1.dp, Color(Look.RIM)),
-    ) { Column { content() } }
-}
-
-@Composable
-private fun XrSection(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(top = 6.dp),
+private fun SlotRow(index: Int, slot: XrHost.Slot, explain: Boolean, onOpen: () -> Unit) {
+    NavRow(
+        R.drawable.ic_set_monitor,
+        if (index == 0) stringResource(R.string.pc_screen_tile) else stringResource(R.string.pc_screen_tile_n, index + 1),
+        when (slot) {
+            is XrHost.Slot.Ready -> stringResource(R.string.xr_home_slot_ready, slot.name)
+            is XrHost.Slot.Unpaired -> stringResource(R.string.xr_home_slot_unpaired, slot.address)
+            XrHost.Slot.Empty -> if (explain) stringResource(R.string.xr_home_slot_empty) else null
+        },
+        stringResource(R.string.xr_home_open),
+        onOpen,
     )
-}
-
-@Composable
-private fun XrNavRow(title: String, detail: String, onClick: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        Text("›", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
 }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unreleased (settings redesign): the groups of the Settings screens and a few shorter lines. -->
+<resources>
+    <string name="set_space">Your Space</string>
+    <string name="set_controls">Controls</string>
+    <string name="set_help">Help</string>
+    <string name="set_app">App</string>
+    <string name="set_spatial_detail">Screen size, text, 3D, window glow and hand pointer</string>
+    <string name="set_text_depth">Text and depth</string>
+    <string name="set_window_glow">Window glow</string>
+    <string name="set_eye_mm">Eye distance: %1$d mm</string>
+    <string name="set_stereo_help">Each eye gets its own picture, so windows sit at their distance. Off is the steadiest. The 3D / 2D button in the launcher switches it too.</string>
+    <string name="set_helper_needed">The Space needs the helper to open your apps as windows.</string>
+</resources>

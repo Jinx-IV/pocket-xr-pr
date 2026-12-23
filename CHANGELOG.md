@@ -2,6 +2,17 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- **A better organised Settings list.** The one long list is now short groups: Your Space, Glasses, Steady mode,
+  Controls, Help and App. At the top a picture of the glasses lights up when yours are plugged in, and anything that
+  stops the Space from working, such as a helper that isn't set up, comes right under it with a button. Asked for by
+  Mike. Not tried on a phone yet.
+- **A new look for every Settings screen.** Spatial windows, Hands, Head tracking, Wallpaper, PC screens, PC wake relay and
+  the Pocket XR helper now match the new Menu and Control Center. Spatial windows shows a small window with your glow and colour as you
+  change them, and its settings are sorted into screen size, text and depth, window glow and hand pointer. Asked for by
+  Mike. Not tried on a phone yet.
+
 ## 1.8.0: Living wallpapers and a new look
 
 - **Wallpapers that move and surround you.** The five built-in wallpapers have been redrawn, with drifting clouds, a
