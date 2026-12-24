@@ -2,7 +2,7 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
-## 1.9.1: Send logs opens your email app again
+## 1.9.1: A keyboard under any window, and Send logs opens your email app again
 
 - **Send logs opens your email app again.** It now goes straight to your email app with the logs attached and Mike's
   address filled in. With more than one email app it asks which to use. Before, it could open the share sheet even with

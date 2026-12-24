@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">摺疊的 Flip 手機會留在 Space 中</string>
     <string name="whats_new_folded_flip_body">在摺疊且只能鏡像的手機上，開啟 App 不再讓眼鏡回到鏡像。如果頭部追蹤需要 USB 存取權限，現在會有一個按鈕。</string>
     <string name="whats_new_folded_flip_tried">由一位 Galaxy Z Flip 6 測試者回報。尚未在該手機上試過。</string>
+    <string name="whats_new_keyboard_under_window_title">在任何視窗下方開啟鍵盤</string>
+    <string name="whats_new_keyboard_under_window_body">應用程式視窗下方的按鈕中新增了鍵盤按鈕。按一下，鍵盤就會在該視窗下方開啟並輸入到其中；再按一次即可收起。拖曳邊角還可以把鍵盤縮得更小。</string>
+    <string name="whats_new_keyboard_under_window_tried">由 John Davis 建議</string>
     <string name="whats_new_send_logs_email_title">傳送記錄會再次開啟你的郵件應用程式</string>
     <string name="whats_new_send_logs_email_body">記錄已附上，Mike 的地址也已填好。如果有多個郵件應用程式，會詢問你要用哪一個。</string>
     <string name="whats_new_send_logs_email_tried">由 Mike 在 Galaxy Z Flip 7 上發現</string>

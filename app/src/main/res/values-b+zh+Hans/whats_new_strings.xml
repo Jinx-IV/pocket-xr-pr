@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">折叠的 Flip 手机会留在 Space 中</string>
     <string name="whats_new_folded_flip_body">在折叠且只能镜像的手机上，打开应用不再让眼镜回到镜像。如果头部追踪需要 USB 访问权限，现在会有一个按钮。</string>
     <string name="whats_new_folded_flip_tried">由一位 Galaxy Z Flip 6 测试者报告。尚未在该手机上试过。</string>
+    <string name="whats_new_keyboard_under_window_title">在任意窗口下方打开键盘</string>
+    <string name="whats_new_keyboard_under_window_body">应用窗口下方的按钮中新增了键盘按钮。按一下，键盘就会在该窗口下方打开并向其输入；再按一次即可收起。拖动边角还可以把键盘缩得更小。</string>
+    <string name="whats_new_keyboard_under_window_tried">由 John Davis 建议</string>
     <string name="whats_new_send_logs_email_title">发送日志会再次打开你的邮件应用</string>
     <string name="whats_new_send_logs_email_body">日志已附上，Mike 的地址也已填好。如果有多个邮件应用，会询问你要用哪一个。</string>
     <string name="whats_new_send_logs_email_tried">由 Mike 在 Galaxy Z Flip 7 上发现</string>

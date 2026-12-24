@@ -15,6 +15,7 @@ object WhatsNew {
     /** One change people would notice. The app keys its words and its icon on the name. */
     enum class Topic {
         // 1.9.1
+        KEYBOARD_UNDER_WINDOW,
         SEND_LOGS_EMAIL,
 
         // 1.9.0
@@ -78,7 +79,11 @@ object WhatsNew {
     val RELEASES: List<Release> = listOf(
         Release(
             "1.9.1",
-            listOf(Note(Topic.SEND_LOGS_EMAIL, Kind.FIXED, Tried.NOT_YET)),
+            listOf(
+                Note(Topic.KEYBOARD_UNDER_WINDOW, Kind.BETTER, Tried.NOT_YET),
+                Note(Topic.SEND_LOGS_EMAIL, Kind.FIXED, Tried.NOT_YET),
+            ),
+            headline = Topic.KEYBOARD_UNDER_WINDOW,
         ),
         Release(
             "1.9.0",

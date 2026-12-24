@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Los Flip plegados se quedan en el Space</string>
     <string name="whats_new_folded_flip_body">En un teléfono plegado que solo duplica, abrir una app ya no devuelve las gafas a la duplicación. Si el seguimiento de cabeza necesita acceso USB, ahora hay un botón para ello.</string>
     <string name="whats_new_folded_flip_tried">Informado por un tester con un Galaxy Z Flip 6. Aún no probado en ese teléfono.</string>
+    <string name="whats_new_keyboard_under_window_title">Abre el teclado debajo de cualquier ventana</string>
+    <string name="whats_new_keyboard_under_window_body">Los botones debajo de cada ventana de app ahora incluyen un teclado. Púlsalo y el teclado se abre ahí y escribe en esa ventana. Púlsalo otra vez para guardarlo. Arrastra la esquina para hacerlo mucho más pequeño que antes.</string>
+    <string name="whats_new_keyboard_under_window_tried">Sugerido por John Davis</string>
     <string name="whats_new_send_logs_email_title">Enviar registros vuelve a abrir tu app de correo</string>
     <string name="whats_new_send_logs_email_body">Los registros van adjuntos y la dirección de Mike ya está escrita. Si tienes más de una app de correo, te pregunta cuál usar.</string>
     <string name="whats_new_send_logs_email_tried">Encontrado por Mike en un Galaxy Z Flip 7</string>
