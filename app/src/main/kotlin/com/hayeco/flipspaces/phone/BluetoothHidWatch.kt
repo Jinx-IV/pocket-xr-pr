@@ -103,7 +103,7 @@ object BluetoothHidWatch {
         val candidates = readClassicCandidates(adapter)
         if (candidates.none { it.second }) return
 
-        val hidConnectedSet = queryConnectedHidAddresses(app, adapter)
+        val hidConnectedSet = queryConnectedHidAddresses(app, adapter) ?: return
         val audioActive = isAudioActive(adapter)
         val readings = candidates.map { (dev, isClassic) -> buildReading(dev, isClassic, hidConnectedSet) }
         when (val decision = tracker.step(SystemClock.elapsedRealtime(), ClassicHidRecovery.Snapshot(true, audioActive, readings))) {
@@ -150,7 +150,7 @@ object BluetoothHidWatch {
     }
 
     @Suppress("MissingPermission")
-    private fun queryConnectedHidAddresses(app: Context, adapter: BluetoothAdapter): Set<String> {
+    private fun queryConnectedHidAddresses(app: Context, adapter: BluetoothAdapter): Set<String>? {
         val out = java.util.Collections.synchronizedSet(HashSet<String>())
         val latch = CountDownLatch(1)
         val asked = runCatching {
@@ -164,7 +164,8 @@ object BluetoothHidWatch {
                 override fun onServiceDisconnected(profile: Int) = Unit
             }, HID_HOST)
         }.getOrDefault(false)
-        if (asked) latch.await(1, TimeUnit.SECONDS)
+        if (!asked) return null
+        if (!latch.await(1, TimeUnit.SECONDS)) return null
         return out.toSet()
     }
 

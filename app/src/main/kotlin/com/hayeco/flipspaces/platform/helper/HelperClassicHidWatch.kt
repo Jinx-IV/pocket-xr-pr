@@ -35,6 +35,7 @@ internal object HelperClassicHidWatch {
 
     private val started = AtomicBoolean(false)
     private val reloading = AtomicBoolean(false)
+    private val stateLock = Any()
     private val tracker = ClassicHidRecovery.Tracker()
     private val worker = Executors.newSingleThreadScheduledExecutor { r ->
         Thread(r, "helper-classic-hid-watch").apply { isDaemon = true }
@@ -46,6 +47,7 @@ internal object HelperClassicHidWatch {
     @Volatile private var hidHostService: Any? = null
     @Volatile private var bindingHidHost = false
     @Volatile private var bindAttemptMs = 0L
+    @Volatile private var bindGeneration = 0L
 
     fun start() {
         if (!started.compareAndSet(false, true)) return
@@ -63,10 +65,13 @@ internal object HelperClassicHidWatch {
             }
         } catch (t: Throwable) {
             // If system_server or com.android.bluetooth restarted, drop cached binders and re-acquire next tick.
-            hidHostService = null
-            bindingHidHost = false
-            adapter = null
-            iBtMgr = null
+            synchronized(stateLock) {
+                bindGeneration += 1L
+                hidHostService = null
+                bindingHidHost = false
+                adapter = null
+                iBtMgr = null
+            }
         }
     }
 
@@ -75,8 +80,11 @@ internal object HelperClassicHidWatch {
         val mgr = ensureBtManager() ?: return null
         val state = managerState(mgr)
         if (state != STATE_ON) {
-            hidHostService = null
-            bindingHidHost = false
+            synchronized(stateLock) {
+                bindGeneration += 1L
+                hidHostService = null
+                bindingHidHost = false
+            }
             return ClassicHidRecovery.Snapshot(adapterOn = false, audioOrCallActive = false, devices = emptyList())
         }
         val btAdapter = ensureAdapter(mgr) ?: return null
@@ -118,8 +126,11 @@ internal object HelperClassicHidWatch {
         if (!reloading.compareAndSet(false, true)) return
         try {
             HelperLog.line("classic HID recovery (${decision.trigger}): reloading HidHostService for ${decision.address}")
-            hidHostService = null
-            bindingHidHost = false
+            synchronized(stateLock) {
+                bindGeneration += 1L
+                hidHostService = null
+                bindingHidHost = false
+            }
 
             val dis = runCmd(arrayOf("cmd", "bluetooth_manager", "disable"), 5_000L)
             val downDeadline = SystemClock.elapsedRealtime() + 4_000L
@@ -146,15 +157,30 @@ internal object HelperClassicHidWatch {
     }
 
     private fun runCmd(cmd: Array<String>, timeoutMs: Long): Int {
-        val proc = Runtime.getRuntime().exec(cmd)
+        val proc = ProcessBuilder(*cmd).redirectErrorStream(true).start()
+        val drain = Thread {
+            runCatching {
+                val buf = ByteArray(1024)
+                var total = 0L
+                while (total < 1024L * 1024L) {
+                    val n = proc.inputStream.read(buf)
+                    if (n < 0) break
+                    total += n
+                }
+            }
+        }.apply {
+            isDaemon = true
+            start()
+        }
         return try {
-            if (proc.waitFor(timeoutMs, TimeUnit.MILLISECONDS)) proc.exitValue() else {
+            val rc = if (proc.waitFor(timeoutMs, TimeUnit.MILLISECONDS)) proc.exitValue() else {
                 proc.destroyForcibly()
                 -1
             }
+            drain.join(500L)
+            rc
         } finally {
             runCatching { proc.inputStream.close() }
-            runCatching { proc.errorStream.close() }
             runCatching { proc.outputStream.close() }
         }
     }
@@ -198,42 +224,21 @@ internal object HelperClassicHidWatch {
     private fun ensureHidHost(mgr: Any): Any? {
         hidHostService?.let { svc ->
             val binder = runCatching { svc.javaClass.getMethod("asBinder").invoke(svc) as? IBinder }.getOrNull()
-            if (binder == null || binder.isBinderAlive) return svc
-            hidHostService = null
-        }
-        val now = SystemClock.elapsedRealtime()
-        if (bindingHidHost && now - bindAttemptMs < 5_000L) return null
-        bindingHidHost = true
-        bindAttemptMs = now
-
-        val connBinder = object : Binder() {
-            override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean = when (code) {
-                INTERFACE_TRANSACTION -> {
-                    reply?.writeString(PROFILE_CONN_DESCRIPTOR)
-                    true
-                }
-                TRANSACTION_ON_SERVICE_CONNECTED -> {
-                    data.enforceInterface(PROFILE_CONN_DESCRIPTOR)
-                    if (Build.VERSION.SDK_INT >= 33) {
-                        data.readTypedObject(ComponentName.CREATOR)
-                    } else if (data.readInt() != 0) {
-                        ComponentName.CREATOR.createFromParcel(data)
-                    }
-                    val serviceBinder = data.readStrongBinder()
-                    val stub = Class.forName("android.bluetooth.IBluetoothHidHost\$Stub")
-                    hidHostService = stub.getMethod("asInterface", IBinder::class.java).invoke(null, serviceBinder)
-                    bindingHidHost = false
-                    true
-                }
-                TRANSACTION_ON_SERVICE_DISCONNECTED -> {
-                    data.enforceInterface(PROFILE_CONN_DESCRIPTOR)
-                    hidHostService = null
-                    bindingHidHost = false
-                    true
-                }
-                else -> super.onTransact(code, data, reply, flags)
+            if (binder != null && binder.isBinderAlive) return svc
+            synchronized(stateLock) {
+                if (hidHostService === svc) hidHostService = null
             }
         }
+        val myGen = synchronized(stateLock) {
+            val now = SystemClock.elapsedRealtime()
+            if (bindingHidHost && now - bindAttemptMs < 5_000L) return null
+            bindingHidHost = true
+            bindAttemptMs = now
+            bindGeneration += 1L
+            bindGeneration
+        }
+
+        val connBinder = createProfileConnectionBinder(myGen)
         val connStub = Class.forName("android.bluetooth.IBluetoothProfileServiceConnection\$Stub")
         val connIface = connStub.getMethod("asInterface", IBinder::class.java).invoke(null, connBinder)
         val connType = Class.forName("android.bluetooth.IBluetoothProfileServiceConnection")
@@ -245,8 +250,54 @@ internal object HelperClassicHidWatch {
                 connType,
             ).invoke(mgr, PROFILE_HID_HOST, SHELL_PACKAGE, connIface) as? Boolean ?: false
         }.getOrDefault(false)
-        if (!bound) bindingHidHost = false
+        if (!bound) {
+            synchronized(stateLock) {
+                if (bindGeneration == myGen) bindingHidHost = false
+            }
+        }
         return hidHostService
+    }
+
+    private fun createProfileConnectionBinder(myGen: Long): Binder = object : Binder() {
+        override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean = when (code) {
+            INTERFACE_TRANSACTION -> {
+                reply?.writeString(PROFILE_CONN_DESCRIPTOR)
+                true
+            }
+            TRANSACTION_ON_SERVICE_CONNECTED -> {
+                data.enforceInterface(PROFILE_CONN_DESCRIPTOR)
+                readComponentName(data)
+                val serviceBinder = data.readStrongBinder()
+                val stub = Class.forName("android.bluetooth.IBluetoothHidHost\$Stub")
+                val iface = stub.getMethod("asInterface", IBinder::class.java).invoke(null, serviceBinder)
+                synchronized(stateLock) {
+                    if (bindGeneration == myGen) {
+                        hidHostService = iface
+                        bindingHidHost = false
+                    }
+                }
+                true
+            }
+            TRANSACTION_ON_SERVICE_DISCONNECTED -> {
+                data.enforceInterface(PROFILE_CONN_DESCRIPTOR)
+                synchronized(stateLock) {
+                    if (bindGeneration == myGen) {
+                        hidHostService = null
+                        bindingHidHost = false
+                    }
+                }
+                true
+            }
+            else -> super.onTransact(code, data, reply, flags)
+        }
+    }
+
+    private fun readComponentName(data: Parcel) {
+        if (Build.VERSION.SDK_INT >= 33) {
+            data.readTypedObject(ComponentName.CREATOR)
+        } else if (data.readInt() != 0) {
+            ComponentName.CREATOR.createFromParcel(data)
+        }
     }
 
     private fun isAclConnected(dev: BluetoothDevice): Boolean =

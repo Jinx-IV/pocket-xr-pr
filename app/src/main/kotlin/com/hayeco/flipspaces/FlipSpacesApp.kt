@@ -68,7 +68,11 @@ class FlipSpacesApp : Application() {
         // controllers so Qualcomm's HidHostService reloads its cached descriptor after controller sleep.
         if (com.hayeco.flipspaces.platform.ShellAccess.builtIn(this) &&
             com.hayeco.flipspaces.platform.helper.BuiltInShell.paired(this) &&
-            !com.hayeco.flipspaces.platform.helper.BuiltInShell.alive()
+            !com.hayeco.flipspaces.platform.helper.BuiltInShell.alive() &&
+            com.hayeco.flipspaces.platform.helper.HelperSetup.globalFlag(
+                this,
+                com.hayeco.flipspaces.platform.helper.HelperSetup.ADB_WIFI_ENABLED,
+            ) != false
         ) {
             com.hayeco.flipspaces.platform.helper.BuiltInShell.start(this)
         }
