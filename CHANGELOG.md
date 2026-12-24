@@ -8,6 +8,12 @@ Each release lists what changed for people using Pocket XR. Versions follow [sem
   address filled in. With more than one email app it asks which to use. Before, it could open the share sheet even with
   Gmail installed. The share sheet still opens on a phone with no email app. Found by Mike on a Galaxy Z Flip 7. Not tried
   on a phone yet.
+- **A keyboard button under each window.** The buttons under an app window now include a keyboard. Press it and the
+  keyboard in your glasses opens under that window and types into it, even if it was open under another one. Press it again
+  to put the keyboard away. It works whether or not the keyboard is turned on in the Control Center. Suggested by John
+  Davis. Not tried on glasses yet.
+- **A smaller keyboard.** Drag its corner and it now goes down to half the smallest size it had before. Suggested by John
+  Davis. Not tried on glasses yet.
 
 ## 1.9.0: A keyboard in the glasses, AI 3D and new Settings screens
 
