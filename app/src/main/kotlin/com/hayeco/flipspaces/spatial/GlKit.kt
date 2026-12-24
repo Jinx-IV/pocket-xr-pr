@@ -575,7 +575,7 @@ internal class IconTexture(private val size: Int = 128) {
      * screen with a play triangle in it, a check at its lower right when on, a circle slash when off; the
      * unavailable one (an app that asks for landscape) is the on look, dimmed by the caller.
      */
-    enum class Icon { BACK, REFRESH, RESET, CLOSE, BROAD_ON, BROAD_OFF, FIT_ON, FIT_OFF, IMMERSIVE_ON, IMMERSIVE_OFF, SWITCH, LOCK, FULL_SCREEN, DEPTH_ON, DEPTH_OFF, AI_ON, AI_OFF }
+    enum class Icon { BACK, REFRESH, RESET, CLOSE, BROAD_ON, BROAD_OFF, FIT_ON, FIT_OFF, IMMERSIVE_ON, IMMERSIVE_OFF, SWITCH, LOCK, FULL_SCREEN, DEPTH_ON, DEPTH_OFF, AI_ON, AI_OFF, KEYBOARD_ON, KEYBOARD_OFF }
 
     var id = 0
         private set
@@ -790,6 +790,25 @@ internal class IconTexture(private val size: Int = 128) {
                     canvas.drawLine(x, y, x + dx * k, y, stroke)
                     canvas.drawLine(x, y, x, y + dy * k, stroke)
                 }
+            }
+            Icon.KEYBOARD_ON, Icon.KEYBOARD_OFF -> {
+                // 1.9.1: the trackpad's keyboard picture: a block with keys and a space bar; filled, with the keys cut out of
+                // it, while the keyboard is under this window.
+                val on = icon == Icon.KEYBOARD_ON
+                val body = android.graphics.RectF(s * 0.17f, s * 0.29f, s * 0.83f, s * 0.71f)
+                fill.color = foreground
+                stroke.strokeWidth = s * 0.055f
+                if (on) {
+                    canvas.drawRoundRect(body, s * 0.09f, s * 0.09f, fill)
+                    fill.xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR)
+                } else {
+                    canvas.drawRoundRect(body, s * 0.09f, s * 0.09f, stroke)
+                }
+                val r = s * 0.034f
+                for (x in floatArrayOf(0.29f, 0.43f, 0.57f, 0.71f)) canvas.drawCircle(s * x, s * 0.42f, r, fill)
+                for (x in floatArrayOf(0.29f, 0.71f)) canvas.drawCircle(s * x, s * 0.57f, r, fill)
+                canvas.drawRoundRect(android.graphics.RectF(s * 0.396f, s * 0.57f - r, s * 0.604f, s * 0.57f + r), r, r, fill)
+                fill.xfermode = null
             }
         }
         if (id == 0) {

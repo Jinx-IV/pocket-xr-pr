@@ -132,6 +132,7 @@ private class PanelGl(var panel: SpacePanel, private val frames: PanelDrain, bro
 
     /** Bridge test 10: the Full screen button, right of Fit video. */
     val fullScreen = IconTexture()
+    val keyboard = IconTexture()
 
     /** Unreleased (discussion 303): the 3D button, right of Back, while the Space is in 3D. */
     val depth = IconTexture()
@@ -413,6 +414,7 @@ private class PanelGl(var panel: SpacePanel, private val frames: PanelDrain, bro
         fit.release()
         immersive.release()
         fullScreen.release()
+        keyboard.release()
         switchApp.release()
         cardTiles.values.forEach { it.release() }
         guide.release()
@@ -3017,6 +3019,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             is SpaceAction.FitVideoPanel -> fitVideoPressed(a.panelId)
             is SpaceAction.ImmersivePanel -> immersivePressed(a.panelId)
             is SpaceAction.FullScreenPanel -> fullScreenPressed(a.panelId)
+            is SpaceAction.KeyboardPanel -> keyboardButton(a.panelId)
             is SpaceAction.DepthPanel -> depthPressed(a.panelId)
             is SpaceAction.Ai3dPanel -> panels[a.panelId]?.let { ai3dSet(it, !ai3dOn(it.panel.packageName), "its AI button") }
             is SpaceAction.ThreeFinger -> threeFinger(a.direction)
@@ -5667,6 +5670,8 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                 button(WindowControls.Control.IMMERSIVE, p.immersive, if (immersive.heroId == panel.id) IconTexture.Icon.IMMERSIVE_ON else IconTexture.Icon.IMMERSIVE_OFF)
                 // Bridge test 10: Full screen, right of Fit video.
                 button(WindowControls.Control.FULL_SCREEN, p.fullScreen, IconTexture.Icon.FULL_SCREEN)
+                // 1.9.1: the keyboard, left of Immersive, filled while it types into this window.
+                button(WindowControls.Control.KEYBOARD, p.keyboard, if (keyboardUnder == panel.id) IconTexture.Icon.KEYBOARD_ON else IconTexture.Icon.KEYBOARD_OFF)
             }
             // The Move pill: glass with its rim, turning accent while pointed at or held; its grip brighter on the focused window.
             // 0.5.75: not for the grab band round the window, which lights the window's frame instead.
@@ -5840,6 +5845,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                 com.hayeco.flipspaces.core.spatial.WindowControls.Control.IMMERSIVE -> R.string.space_tip_immersive
                 com.hayeco.flipspaces.core.spatial.WindowControls.Control.FULL_SCREEN -> R.string.space_tip_full_screen
                 com.hayeco.flipspaces.core.spatial.WindowControls.Control.AI_3D -> R.string.home_ai_3d
+                com.hayeco.flipspaces.core.spatial.WindowControls.Control.KEYBOARD -> R.string.spatial_keyboard_label
                 com.hayeco.flipspaces.core.spatial.WindowControls.Control.DEPTH ->
                     if (sideBySide.isOn(panel.packageName)) R.string.space_tip_depth_off else R.string.space_tip_depth_on
             },
@@ -6236,6 +6242,26 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         Log.i(tag, "spatial keyboard opened ($why): ${keyboard.arrangement}, %.0f deg wide at %.2f m, ${if (search) "for the launcher's search" else "for ${keyboardWindow()?.label ?: "no window"}"}".format(java.util.Locale.ROOT, keyboard.widthDeg, keyboard.place.distanceM))
     }
 
+    /** The window the keyboard was typing into at the last frame: a press on another window has moved the focus by now. */
+    private var keyboardUnder: Int? = null
+
+    /**
+     * 1.9.1 (John Davis: "ability to trigger keyboard under each window"): a window's Keyboard button. It opens the keyboard
+     * under that window, brings it over from another one, pinned or not, or puts it away. The Control Center's button, which
+     * is whether text fields bring it up, stays as it is.
+     */
+    private fun keyboardButton(id: Int) {
+        val label = panels[id]?.panel?.label ?: return
+        when {
+            !keyboard.isOpen -> openKeyboard("$label's Keyboard button")
+            keyboardUnder == id -> closeKeyboard("$label's Keyboard button")
+            else -> {
+                keyboard.unpin()
+                Log.i(tag, "spatial keyboard brought under $label by its Keyboard button")
+            }
+        }
+    }
+
     private fun closeKeyboard(why: String) {
         if (!keyboard.isOpen) return
         keyboard.close()
@@ -6355,6 +6381,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             closeKeyboard("the launcher closed")
             if (back) openKeyboard("back after the launcher's search")
         }
+        keyboardUnder = focusedPanelId.takeIf { keyboard.isOpen && !keyboard.forLauncher }
         phoneKeyboardPolicy()
         stepFieldWatch(nowMs)
         if (keyboardSettleAtMs != 0L && nowMs >= keyboardSettleAtMs) {
