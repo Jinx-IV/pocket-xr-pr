@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Zugeklappte Flip-Handys bleiben im Space</string>
     <string name="whats_new_folded_flip_body">Auf einem zugeklappten Handy, das nur spiegelt, schickt das Öffnen einer App die Brille nicht mehr zurück zum Spiegeln. Braucht das Head-Tracking USB-Zugriff, gibt es jetzt eine Taste dafür.</string>
     <string name="whats_new_folded_flip_tried">Gemeldet von einem Tester mit Galaxy Z Flip 6. Auf diesem Handy noch nicht getestet.</string>
+    <string name="whats_new_keyboard_under_window_title">Öffne die Tastatur unter jedem Fenster</string>
+    <string name="whats_new_keyboard_under_window_body">Unter jedem App-Fenster gibt es jetzt eine Tastaturtaste. Drück sie, dann öffnet sich die Tastatur dort und schreibt in dieses Fenster. Noch einmal drücken blendet sie aus. Zieh an der Ecke, um sie viel kleiner als bisher zu machen.</string>
+    <string name="whats_new_keyboard_under_window_tried">Vorgeschlagen von John Davis</string>
     <string name="whats_new_send_logs_email_title">Logs senden öffnet wieder deine E-Mail-App</string>
     <string name="whats_new_send_logs_email_body">Die Logs sind angehängt und Mikes Adresse ist eingetragen. Bei mehreren E-Mail-Apps wirst du gefragt, welche du verwenden möchtest.</string>
     <string name="whats_new_send_logs_email_tried">Von Mike auf einem Galaxy Z Flip 7 gefunden</string>

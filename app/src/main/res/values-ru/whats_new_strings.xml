@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Сложенные Flip остаются в Space</string>
     <string name="whats_new_folded_flip_body">На сложенном телефоне, который только дублирует экран, открытие приложения больше не возвращает очки к дублированию. Если отслеживанию головы нужен доступ по USB, теперь для этого есть кнопка.</string>
     <string name="whats_new_folded_flip_tried">Сообщил тестер с Galaxy Z Flip 6. На этом телефоне ещё не проверено.</string>
+    <string name="whats_new_keyboard_under_window_title">Открывайте клавиатуру под любым окном</string>
+    <string name="whats_new_keyboard_under_window_body">Среди кнопок под окном приложения появилась клавиатура. Нажмите её, и клавиатура откроется там и будет печатать в это окно. Нажмите ещё раз, чтобы убрать её. Потяните за угол, чтобы сделать её намного меньше, чем раньше.</string>
+    <string name="whats_new_keyboard_under_window_tried">Предложил John Davis</string>
     <string name="whats_new_send_logs_email_title">Отправка журналов снова открывает почтовое приложение</string>
     <string name="whats_new_send_logs_email_body">Журналы уже прикреплены, а адрес Майка заполнен. Если почтовых приложений несколько, Pocket XR спросит, какое использовать.</string>
     <string name="whats_new_send_logs_email_tried">Обнаружил Майк на Galaxy Z Flip 7</string>

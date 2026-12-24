@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Celulares Flip dobrados continuam no Space</string>
     <string name="whats_new_folded_flip_body">Em um celular dobrado que só espelha, abrir um app não manda mais os óculos de volta para o espelhamento. Se o rastreamento de cabeça precisar de acesso USB, agora há um botão para isso.</string>
     <string name="whats_new_folded_flip_tried">Relatado por um testador com um Galaxy Z Flip 6. Ainda não testado nesse celular.</string>
+    <string name="whats_new_keyboard_under_window_title">Abra o teclado embaixo de qualquer janela</string>
+    <string name="whats_new_keyboard_under_window_body">Os botões embaixo de cada janela de app agora incluem um teclado. Toque nele e o teclado abre ali e digita naquela janela; toque de novo para guardá-lo. Arraste o canto para deixá-lo bem menor do que antes.</string>
+    <string name="whats_new_keyboard_under_window_tried">Sugerido por John Davis</string>
     <string name="whats_new_send_logs_email_title">Enviar registros volta a abrir seu app de e-mail</string>
     <string name="whats_new_send_logs_email_body">Os registros já vão anexados e o endereço do Mike preenchido. Se você tiver mais de um app de e-mail, ele pergunta qual usar.</string>
     <string name="whats_new_send_logs_email_tried">Encontrado por Mike em um Galaxy Z Flip 7</string>

@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Les Flip pliés restent dans le Space</string>
     <string name="whats_new_folded_flip_body">Sur un téléphone plié qui ne fait que dupliquer, ouvrir une app ne renvoie plus les lunettes à la duplication. Si le suivi de la tête a besoin de l\'accès USB, il y a maintenant un bouton pour cela.</string>
     <string name="whats_new_folded_flip_tried">Signalé par un testeur avec un Galaxy Z Flip 6. Pas encore essayé sur ce téléphone.</string>
+    <string name="whats_new_keyboard_under_window_title">Ouvrez le clavier sous n\'importe quelle fenêtre</string>
+    <string name="whats_new_keyboard_under_window_body">Les boutons sous chaque fenêtre d\'app comprennent maintenant un clavier. Appuyez dessus : le clavier s\'ouvre là et écrit dans cette fenêtre. Appuyez encore pour le ranger. Tirez son coin pour le rendre bien plus petit qu\'avant.</string>
+    <string name="whats_new_keyboard_under_window_tried">Proposé par John Davis</string>
     <string name="whats_new_send_logs_email_title">Envoyer les journaux ouvre de nouveau votre app d\'e-mail</string>
     <string name="whats_new_send_logs_email_body">Les journaux sont joints et l\'adresse de Mike est déjà remplie. Si vous avez plusieurs apps d\'e-mail, Pocket XR demande laquelle utiliser.</string>
     <string name="whats_new_send_logs_email_tried">Trouvé par Mike sur un Galaxy Z Flip 7</string>
