@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">I Flip chiusi restano nello Space</string>
     <string name="whats_new_folded_flip_body">Su un telefono chiuso che duplica soltanto, aprire un\'app non riporta più gli occhiali alla duplicazione. Se il tracciamento della testa ha bisogno dell\'accesso USB, ora c\'è un pulsante apposito.</string>
     <string name="whats_new_folded_flip_tried">Segnalato da un tester con un Galaxy Z Flip 6. Non ancora provato su quel telefono.</string>
+    <string name="whats_new_helper_restart_title">Le finestre si riempiono di nuovo dopo lo sblocco</string>
+    <string name="whats_new_helper_restart_body">L\'helper di Pocket XR poteva fermarsi quando il telefono veniva bloccato o sbloccato, e le finestre delle app restavano vuote. Ora dovrebbe riavviarsi da solo. Se non ci riesce, Pocket XR te lo dice.</string>
+    <string name="whats_new_helper_restart_tried">Segnalato da un tester con un Galaxy S23 Ultra. Non ancora provato su un telefono.</string>
+    <string name="whats_new_unlock_from_trackpad_title">Sblocca il telefono dal trackpad</string>
+    <string name="whats_new_unlock_from_trackpad_body">Quando il telefono è bloccato, ora il trackpad lo indica e ha un pulsante per sbloccarlo.</string>
+    <string name="whats_new_unlock_from_trackpad_tried">Segnalato da un tester con un Galaxy S23 Ultra. Non ancora provato su un telefono.</string>
+    <string name="whats_new_hot_phone_hands_title">Cursore della mano più stabile con il telefono caldo</string>
+    <string name="whats_new_hot_phone_hands_body">Quando il telefono si scalda, il cursore della mano dovrebbe muoversi in modo più uniforme. Una seconda mano può impiegare circa un secondo a comparire.</string>
+    <string name="whats_new_hot_phone_hands_tried">Per John Davis con un Galaxy S20 FE. Non ancora provato sugli occhiali.</string>
     <string name="whats_new_hold_right_click_title">Tieni premuto per il clic destro su uno schermo PC</string>
     <string name="whats_new_hold_right_click_body">Tieni fermo un pizzico o un dito su uno schermo PC per 0,8 secondi. Un anello si riempie e al rilascio fa clic destro. Un tocco veloce fa ancora clic.</string>
     <string name="whats_new_hold_right_click_tried">Creato da Jinx-IV, che lo ha provato con XREAL Aura e un PC Windows</string>

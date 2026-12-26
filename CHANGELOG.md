@@ -2,8 +2,16 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 1.9.3: Windows should fill again after you unlock the phone
 
+- **The Pocket XR helper should start again by itself.** It could stop when the phone was locked or unlocked, and app
+  windows then stayed empty until you started it from the settings. Pocket XR now starts it again. If it can't, the
+  trackpad offers Start helper. With the phone locked and no Space open it waits until you unlock, so locking still puts
+  everything to sleep. Reported by a tester with a Galaxy S23 Ultra. Not tried on a phone yet.
+- **Unlock the phone from the trackpad.** When the phone is locked the trackpad says so at the top, with an Unlock phone
+  button. Before, that was only in the Menu. Reported by the same tester. Not tried on a phone yet.
+- **Send logs now records when the phone locked and why.** It helps find out why a phone locks while the Space is open. It
+  doesn't stop the lock. For a tester with a vivo phone.
 - **PC VR says when Windows is blocking it.** With Smart App Control on, Windows won't load ALVR's files because they
   aren't signed, and the glasses stayed in the lobby with no reason. The PC helper now checks for this and both it and
   the glasses say so. It needs the next PC helper too. It doesn't make PC VR work with Smart App Control on. Found from a

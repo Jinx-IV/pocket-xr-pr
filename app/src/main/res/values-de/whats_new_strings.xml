@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">Zugeklappte Flip-Handys bleiben im Space</string>
     <string name="whats_new_folded_flip_body">Auf einem zugeklappten Handy, das nur spiegelt, schickt das Öffnen einer App die Brille nicht mehr zurück zum Spiegeln. Braucht das Head-Tracking USB-Zugriff, gibt es jetzt eine Taste dafür.</string>
     <string name="whats_new_folded_flip_tried">Gemeldet von einem Tester mit Galaxy Z Flip 6. Auf diesem Handy noch nicht getestet.</string>
+    <string name="whats_new_helper_restart_title">Fenster füllen sich nach dem Entsperren wieder</string>
+    <string name="whats_new_helper_restart_body">Der Helfer von Pocket XR konnte beim Sperren oder Entsperren des Handys anhalten, und App-Fenster blieben leer. Jetzt sollte er von selbst wieder starten. Klappt das nicht, sagt Pocket XR es dir.</string>
+    <string name="whats_new_helper_restart_tried">Gemeldet von einem Tester mit Galaxy S23 Ultra. Noch nicht auf einem Handy getestet.</string>
+    <string name="whats_new_unlock_from_trackpad_title">Handy vom Trackpad aus entsperren</string>
+    <string name="whats_new_unlock_from_trackpad_body">Ist das Handy gesperrt, zeigt das Trackpad das jetzt an und hat eine Taste zum Entsperren.</string>
+    <string name="whats_new_unlock_from_trackpad_tried">Gemeldet von einem Tester mit Galaxy S23 Ultra. Noch nicht auf einem Handy getestet.</string>
+    <string name="whats_new_hot_phone_hands_title">Ruhigerer Handcursor auf einem heißen Handy</string>
+    <string name="whats_new_hot_phone_hands_body">Wird das Handy heiß, sollte sich der Handcursor gleichmäßiger bewegen. Eine zweite Hand erscheint dann manchmal erst nach etwa einer Sekunde.</string>
+    <string name="whats_new_hot_phone_hands_tried">Für John Davis auf einem Galaxy S20 FE. Noch nicht mit einer Brille getestet.</string>
     <string name="whats_new_hold_right_click_title">Halten für einen Rechtsklick auf dem PC-Bildschirm</string>
     <string name="whats_new_hold_right_click_body">Halte auf einem PC-Bildschirm Daumen und Zeigefinger zusammen oder einen Finger 0,8 Sekunden lang still. Ein Ring füllt sich, und beim Loslassen kommt der Rechtsklick. Kurzes Tippen klickt wie bisher.</string>
     <string name="whats_new_hold_right_click_tried">Von Jinx-IV gebaut und mit einer XREAL Aura und einem Windows-PC ausprobiert</string>

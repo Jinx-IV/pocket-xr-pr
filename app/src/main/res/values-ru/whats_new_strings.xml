@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">Сложенные Flip остаются в Space</string>
     <string name="whats_new_folded_flip_body">На сложенном телефоне, который только дублирует экран, открытие приложения больше не возвращает очки к дублированию. Если отслеживанию головы нужен доступ по USB, теперь для этого есть кнопка.</string>
     <string name="whats_new_folded_flip_tried">Сообщил тестер с Galaxy Z Flip 6. На этом телефоне ещё не проверено.</string>
+    <string name="whats_new_helper_restart_title">Окна снова заполняются после разблокировки телефона</string>
+    <string name="whats_new_helper_restart_body">Помощник Pocket XR мог остановиться при блокировке или разблокировке телефона, и окна приложений оставались пустыми. Теперь он должен запускаться снова сам. Если не получится, Pocket XR сообщит об этом.</string>
+    <string name="whats_new_helper_restart_tried">Сообщил тестировщик с Galaxy S23 Ultra. На телефоне ещё не проверено.</string>
+    <string name="whats_new_unlock_from_trackpad_title">Разблокировка телефона с трекпада</string>
+    <string name="whats_new_unlock_from_trackpad_body">Если телефон заблокирован, трекпад теперь сообщает об этом и показывает кнопку разблокировки.</string>
+    <string name="whats_new_unlock_from_trackpad_tried">Сообщил тестировщик с Galaxy S23 Ultra. На телефоне ещё не проверено.</string>
+    <string name="whats_new_hot_phone_hands_title">Более ровный курсор руки на горячем телефоне</string>
+    <string name="whats_new_hot_phone_hands_body">Когда телефон нагревается, курсор руки должен двигаться ровнее. Вторая рука при этом может появляться примерно через секунду.</string>
+    <string name="whats_new_hot_phone_hands_tried">Для John Davis с Galaxy S20 FE. В очках ещё не проверено.</string>
     <string name="whats_new_hold_right_click_title">Удерживайте для правого щелчка на экране ПК</string>
     <string name="whats_new_hold_right_click_body">Удерживайте щипок или палец на экране ПК неподвижно 0,8 секунды. Кольцо заполнится, и при отпускании будет правый щелчок. Быстрое касание по-прежнему щёлкает.</string>
     <string name="whats_new_hold_right_click_tried">Сделал Jinx-IV и проверил на XREAL Aura с ПК на Windows</string>
