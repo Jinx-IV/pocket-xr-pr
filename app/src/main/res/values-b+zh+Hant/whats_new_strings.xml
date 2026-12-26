@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">摺疊的 Flip 手機會留在 Space 中</string>
     <string name="whats_new_folded_flip_body">在摺疊且只能鏡像的手機上，開啟 App 不再讓眼鏡回到鏡像。如果頭部追蹤需要 USB 存取權限，現在會有一個按鈕。</string>
     <string name="whats_new_folded_flip_tried">由一位 Galaxy Z Flip 6 測試者回報。尚未在該手機上試過。</string>
+    <string name="whats_new_helper_restart_title">解鎖手機後視窗會重新顯示內容</string>
+    <string name="whats_new_helper_restart_body">手機鎖定或解鎖時，Pocket XR 小幫手可能會停止，App 視窗會一直空白。現在它應該會自動重新啟動。如果無法啟動，Pocket XR 會告訴你。</string>
+    <string name="whats_new_helper_restart_tried">由使用 Galaxy S23 Ultra 的測試者回報。尚未在手機上試過。</string>
+    <string name="whats_new_unlock_from_trackpad_title">在觸控板上解鎖手機</string>
+    <string name="whats_new_unlock_from_trackpad_body">手機鎖定時，觸控板現在會提示，並顯示解鎖手機按鈕。</string>
+    <string name="whats_new_unlock_from_trackpad_tried">由使用 Galaxy S23 Ultra 的測試者回報。尚未在手機上試過。</string>
+    <string name="whats_new_hot_phone_hands_title">手機發熱時手部游標更平穩</string>
+    <string name="whats_new_hot_phone_hands_body">手機發熱時，手部游標的移動應該更平均。這時第二隻手可能需要約一秒才會出現。</string>
+    <string name="whats_new_hot_phone_hands_tried">為使用 Galaxy S20 FE 的 John Davis 所做。尚未在眼鏡上試過。</string>
     <string name="whats_new_hold_right_click_title">在電腦螢幕上長按即可按右鍵</string>
     <string name="whats_new_hold_right_click_body">在電腦螢幕上捏合手指或按住不動 0.8 秒，圓環填滿後放開即為按右鍵。快速輕觸仍是一般點擊。</string>
     <string name="whats_new_hold_right_click_tried">由 Jinx-IV 製作，並在 XREAL Aura 和 Windows 電腦上試過</string>

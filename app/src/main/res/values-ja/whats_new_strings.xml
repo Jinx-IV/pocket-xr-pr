@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">閉じた Flip でも Space のまま</string>
     <string name="whats_new_folded_flip_body">ミラーリングのみのスマホを閉じた状態でアプリを開いても、グラスがミラーリングに戻らなくなりました。ヘッドトラッキングに USB アクセスが必要なときは、専用のボタンが出ます。</string>
     <string name="whats_new_folded_flip_tried">Galaxy Z Flip 6 のテスターからの報告。その機種ではまだ試していません。</string>
+    <string name="whats_new_helper_restart_title">ロック解除後にウィンドウの中身が戻ります</string>
+    <string name="whats_new_helper_restart_body">スマートフォンのロックや解除のときに Pocket XR のヘルパーが止まり、アプリのウィンドウが空のままになることがありました。今後は自動で再起動するはずです。できないときは Pocket XR がお知らせします。</string>
+    <string name="whats_new_helper_restart_tried">Galaxy S23 Ultra のテスターからの報告。スマートフォンではまだ試していません。</string>
+    <string name="whats_new_unlock_from_trackpad_title">トラックパッドからロックを解除</string>
+    <string name="whats_new_unlock_from_trackpad_body">スマートフォンがロックされていると、トラックパッドにその表示とロック解除ボタンが出ます。</string>
+    <string name="whats_new_unlock_from_trackpad_tried">Galaxy S23 Ultra のテスターからの報告。スマートフォンではまだ試していません。</string>
+    <string name="whats_new_hot_phone_hands_title">スマートフォンが熱いときの手のカーソルを安定化</string>
+    <string name="whats_new_hot_phone_hands_body">スマートフォンが熱くなっても、手のカーソルがよりなめらかに動くはずです。そのときは、もう片方の手が表示されるまで 1 秒ほどかかることがあります。</string>
+    <string name="whats_new_hot_phone_hands_tried">Galaxy S20 FE を使う John Davis さんのための変更。グラスではまだ試していません。</string>
     <string name="whats_new_hold_right_click_title">PC 画面で長押しすると右クリック</string>
     <string name="whats_new_hold_right_click_body">PC 画面でつまむか指を置いたまま 0.8 秒動かさずにいると、輪が満ち、離すと右クリックになります。短いタップは今までどおりクリックです。</string>
     <string name="whats_new_hold_right_click_tried">Jinx-IV さんが制作し、XREAL Aura と Windows PC で試しました</string>

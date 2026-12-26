@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">Celulares Flip dobrados continuam no Space</string>
     <string name="whats_new_folded_flip_body">Em um celular dobrado que só espelha, abrir um app não manda mais os óculos de volta para o espelhamento. Se o rastreamento de cabeça precisar de acesso USB, agora há um botão para isso.</string>
     <string name="whats_new_folded_flip_tried">Relatado por um testador com um Galaxy Z Flip 6. Ainda não testado nesse celular.</string>
+    <string name="whats_new_helper_restart_title">As janelas voltam a se preencher ao desbloquear o celular</string>
+    <string name="whats_new_helper_restart_body">O auxiliar do Pocket XR podia parar quando o celular era bloqueado ou desbloqueado, e as janelas de apps ficavam vazias. Agora ele deve reiniciar sozinho. Se não conseguir, o Pocket XR avisa.</string>
+    <string name="whats_new_helper_restart_tried">Relatado por um testador com um Galaxy S23 Ultra. Ainda não testado em um celular.</string>
+    <string name="whats_new_unlock_from_trackpad_title">Desbloqueie o celular pelo trackpad</string>
+    <string name="whats_new_unlock_from_trackpad_body">Quando o celular está bloqueado, o trackpad agora avisa e tem um botão para desbloquear.</string>
+    <string name="whats_new_unlock_from_trackpad_tried">Relatado por um testador com um Galaxy S23 Ultra. Ainda não testado em um celular.</string>
+    <string name="whats_new_hot_phone_hands_title">Cursor da mão mais estável com o celular quente</string>
+    <string name="whats_new_hot_phone_hands_body">Quando o celular esquenta, o cursor da mão deve se mover de forma mais uniforme. Uma segunda mão pode levar cerca de um segundo para aparecer.</string>
+    <string name="whats_new_hot_phone_hands_tried">Para John Davis com um Galaxy S20 FE. Ainda não testado nos óculos.</string>
     <string name="whats_new_hold_right_click_title">Segure para clicar com o botão direito na tela do PC</string>
     <string name="whats_new_hold_right_click_body">Mantenha uma pinça ou um dedo parado sobre a tela do PC por 0,8 segundo. Um anel se enche e, ao soltar, sai um clique com o botão direito. Um toque rápido ainda clica.</string>
     <string name="whats_new_hold_right_click_tried">Criado por Jinx-IV, que testou com um XREAL Aura e um PC com Windows</string>

@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">Los Flip plegados se quedan en el Space</string>
     <string name="whats_new_folded_flip_body">En un teléfono plegado que solo duplica, abrir una app ya no devuelve las gafas a la duplicación. Si el seguimiento de cabeza necesita acceso USB, ahora hay un botón para ello.</string>
     <string name="whats_new_folded_flip_tried">Informado por un tester con un Galaxy Z Flip 6. Aún no probado en ese teléfono.</string>
+    <string name="whats_new_helper_restart_title">Las ventanas vuelven a llenarse al desbloquear el teléfono</string>
+    <string name="whats_new_helper_restart_body">El asistente de Pocket XR podía detenerse al bloquear o desbloquear el teléfono, y las ventanas de apps se quedaban vacías. Ahora debería volver a iniciarse solo. Si no puede, Pocket XR te avisa.</string>
+    <string name="whats_new_helper_restart_tried">Informado por un tester con un Galaxy S23 Ultra. Aún no se ha probado en un teléfono.</string>
+    <string name="whats_new_unlock_from_trackpad_title">Desbloquea el teléfono desde el trackpad</string>
+    <string name="whats_new_unlock_from_trackpad_body">Cuando el teléfono está bloqueado, el trackpad ahora lo indica y tiene un botón para desbloquearlo.</string>
+    <string name="whats_new_unlock_from_trackpad_tried">Informado por un tester con un Galaxy S23 Ultra. Aún no se ha probado en un teléfono.</string>
+    <string name="whats_new_hot_phone_hands_title">Cursor de la mano más estable con el teléfono caliente</string>
+    <string name="whats_new_hot_phone_hands_body">Cuando el teléfono se calienta, el cursor de la mano debería moverse de forma más uniforme. La segunda mano puede tardar cerca de un segundo en aparecer.</string>
+    <string name="whats_new_hot_phone_hands_tried">Para John Davis con un Galaxy S20 FE. Aún no se ha probado con gafas.</string>
     <string name="whats_new_hold_right_click_title">Mantén pulsado para hacer clic derecho en una pantalla de PC</string>
     <string name="whats_new_hold_right_click_body">Mantén un pellizco o un dedo quieto sobre una pantalla de PC durante 0,8 segundos. Se llena un anillo y, al soltar, se hace clic derecho. Un toque rápido sigue haciendo clic.</string>
     <string name="whats_new_hold_right_click_tried">Creado por Jinx-IV, que lo probó con unas XREAL Aura y un PC con Windows</string>
