@@ -126,6 +126,7 @@ class PcVrXrActivity : Activity() {
             PcVrHelper.Stage.REFUSED -> getString(R.string.sys_pcvr_refused_title) + "\n" + getString(R.string.sys_pcvr_refused_line, name)
             PcVrHelper.Stage.NO_STEAM -> getString(R.string.sys_pcvr_no_steam_title, name) + "\n" + getString(R.string.sys_pcvr_no_steam_line)
             PcVrHelper.Stage.NO_ALVR -> getString(R.string.sys_pcvr_no_alvr_title, name) + "\n" + getString(R.string.sys_pcvr_no_alvr_line)
+            PcVrHelper.Stage.PC_BLOCKS -> getString(R.string.sys_pcvr_blocked_title, name) + "\n" + getString(R.string.sys_pcvr_blocked_line)
             PcVrHelper.Stage.STARTING_STEAMVR -> two(R.string.sys_pcvr_starting_steamvr, getString(R.string.sys_pcvr_almost_there))
             // SteamVR is up: ALVR's own text says the rest.
             PcVrHelper.Stage.STEAMVR_READY -> ""

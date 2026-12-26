@@ -4,6 +4,10 @@ Each release lists what changed for people using Pocket XR. Versions follow [sem
 
 ## Unreleased
 
+- **PC VR says when Windows is blocking it.** With Smart App Control on, Windows won't load ALVR's files because they
+  aren't signed, and the glasses stayed in the lobby with no reason. The PC helper now checks for this and both it and
+  the glasses say so. It needs the next PC helper too. It doesn't make PC VR work with Smart App Control on. Found from a
+  report by a tester with an XREAL Aura. Not tried on glasses yet.
 - **The hand cursor should move more evenly on a hot phone.** When a phone gets hot Pocket XR moves hand tracking from its
   graphics chip to its processor, and a moving hand's cursor then followed in uneven steps. It now looks for a second hand
   only once a second there while it follows the first, and evens out pictures that arrive late. So a second hand can take

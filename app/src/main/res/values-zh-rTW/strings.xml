@@ -773,6 +773,8 @@
     <string name="sys_pcvr_no_steam_line">請在電腦上安裝 Steam 和 SteamVR，然後再試一次。</string>
     <string name="sys_pcvr_no_alvr_title">%1$s 上尚未設定 ALVR</string>
     <string name="sys_pcvr_no_alvr_line">請在電腦上安裝 ALVR streamer，並開啟一次。</string>
+    <string name="sys_pcvr_blocked_title">%1$s 上的 Windows 封鎖了 PC VR</string>
+    <string name="sys_pcvr_blocked_line">ALVR 的檔案沒有簽章，因此 Smart App Control 不允許載入。</string>
     <string name="sys_pcvr_starting_steamvr_on">正在 %1$s 上啟動 SteamVR</string>
     <string name="sys_pcvr_connecting_steamvr">正在連線到 SteamVR</string>
     <string name="sys_pcvr_no_helper_line">請在電腦上啟動 SteamVR，或執行 Pocket XR 電腦小幫手。</string>

@@ -547,6 +547,7 @@ class PcVrRenderer(private val context: Context, private val pads: PcVrPads) : G
             PcVrHelper.Stage.REFUSED -> t(R.string.sys_pcvr_refused_title) to t(R.string.sys_pcvr_refused_line, pc)
             PcVrHelper.Stage.NO_STEAM -> t(R.string.sys_pcvr_no_steam_title, pc) to t(R.string.sys_pcvr_no_steam_line)
             PcVrHelper.Stage.NO_ALVR -> t(R.string.sys_pcvr_no_alvr_title, pc) to t(R.string.sys_pcvr_no_alvr_line)
+            PcVrHelper.Stage.PC_BLOCKS -> t(R.string.sys_pcvr_blocked_title, pc) to t(R.string.sys_pcvr_blocked_line)
             PcVrHelper.Stage.STARTING_STEAMVR -> t(R.string.sys_pcvr_starting_steamvr_on, pc) to t(R.string.sys_pcvr_few_seconds)
             PcVrHelper.Stage.STEAMVR_READY -> t(R.string.sys_pcvr_connecting_steamvr) to t(R.string.sys_pcvr_almost_there)
             PcVrHelper.Stage.NO_HELPER -> t(R.string.sys_pcvr_connecting) to t(R.string.sys_pcvr_no_helper_line)
