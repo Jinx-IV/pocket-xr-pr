@@ -773,6 +773,8 @@
     <string name="sys_pcvr_no_steam_line">PC に Steam と SteamVR をインストールしてから、もう一度お試しください。</string>
     <string name="sys_pcvr_no_alvr_title">%1$s で ALVR が設定されていません</string>
     <string name="sys_pcvr_no_alvr_line">PC に ALVR ストリーマーをインストールして、一度開いてください。</string>
+    <string name="sys_pcvr_blocked_title">%1$s の Windows が PC VR をブロックしています</string>
+    <string name="sys_pcvr_blocked_line">ALVR のファイルに署名がないため、Smart App Control が読み込みを許可しません。</string>
     <string name="sys_pcvr_starting_steamvr_on">%1$s で SteamVR を起動しています</string>
     <string name="sys_pcvr_connecting_steamvr">SteamVR に接続しています</string>
     <string name="sys_pcvr_no_helper_line">PC で SteamVR を起動するか、Pocket XR PC ヘルパーを実行してください。</string>

@@ -793,6 +793,8 @@
     <string name="sys_pcvr_no_steam_line">Instale o Steam e o SteamVR no seu PC e tente de novo.</string>
     <string name="sys_pcvr_no_alvr_title">O ALVR não está configurado em %1$s</string>
     <string name="sys_pcvr_no_alvr_line">Instale o streamer do ALVR no seu PC e abra-o uma vez.</string>
+    <string name="sys_pcvr_blocked_title">O Windows está bloqueando o PC VR em %1$s</string>
+    <string name="sys_pcvr_blocked_line">O Smart App Control não carrega os arquivos do ALVR porque eles não são assinados.</string>
     <string name="sys_pcvr_starting_steamvr_on">Iniciando o SteamVR em %1$s</string>
     <string name="sys_pcvr_connecting_steamvr">Conectando ao SteamVR</string>
     <string name="sys_pcvr_no_helper_line">Inicie o SteamVR no seu PC ou abra o assistente de PC do Pocket XR.</string>
