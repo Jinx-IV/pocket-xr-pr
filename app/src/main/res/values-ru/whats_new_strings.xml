@@ -89,6 +89,12 @@
     <string name="whats_new_folded_flip_title">Сложенные Flip остаются в Space</string>
     <string name="whats_new_folded_flip_body">На сложенном телефоне, который только дублирует экран, открытие приложения больше не возвращает очки к дублированию. Если отслеживанию головы нужен доступ по USB, теперь для этого есть кнопка.</string>
     <string name="whats_new_folded_flip_tried">Сообщил тестер с Galaxy Z Flip 6. На этом телефоне ещё не проверено.</string>
+    <string name="whats_new_back_choices_title">Все три варианта при возврате назад</string>
+    <string name="whats_new_back_choices_body">Когда «Назад» может закрыть приложение, вопрос теперь должен показывать весь текст и кнопку закрытия окна.</string>
+    <string name="whats_new_back_choices_tried">Найдено в видео от Anton Kravchenko. В очках ещё не проверено.</string>
+    <string name="whats_new_wide_view_text_title">Неверный размер текста после режима «Широкий вид»</string>
+    <string name="whats_new_wide_view_text_body">Некоторые приложения, например YouTube, могут сохранять неверный размер текста после режима «Широкий вид». Нажмите круглую стрелку над окном, чтобы запустить приложение заново.</string>
+    <string name="whats_new_wide_view_text_tried">Найдено в видео от Anton Kravchenko. Причина не доказана. На телефоне ещё не проверено.</string>
     <string name="whats_new_fewer_crashes_title">Меньше сбоев и зависаний</string>
     <string name="whats_new_fewer_crashes_body">Некоторые уведомления на Android 17 или закрытие экрана ПК могли закрыть Pocket XR. Больше этого быть не должно.</string>
     <string name="whats_new_fewer_crashes_tried">По отчётам о сбоях Google Play. На телефоне ещё не проверено.</string>

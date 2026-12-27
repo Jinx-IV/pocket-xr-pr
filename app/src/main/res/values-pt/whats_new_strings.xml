@@ -89,6 +89,12 @@
     <string name="whats_new_folded_flip_title">Celulares Flip dobrados continuam no Space</string>
     <string name="whats_new_folded_flip_body">Em um celular dobrado que só espelha, abrir um app não manda mais os óculos de volta para o espelhamento. Se o rastreamento de cabeça precisar de acesso USB, agora há um botão para isso.</string>
     <string name="whats_new_folded_flip_tried">Relatado por um testador com um Galaxy Z Flip 6. Ainda não testado nesse celular.</string>
+    <string name="whats_new_back_choices_title">As três opções ao voltar</string>
+    <string name="whats_new_back_choices_body">Quando Voltar pode fechar um app, a pergunta agora deve mostrar todo o texto e o botão para fechar a janela.</string>
+    <string name="whats_new_back_choices_tried">Visto em um vídeo de Anton Kravchenko. Ainda não testado com óculos.</string>
+    <string name="whats_new_wide_view_text_title">Texto do tamanho errado após a Visão larga</string>
+    <string name="whats_new_wide_view_text_body">Alguns apps, como o YouTube, podem manter o tamanho errado do texto após a Visão larga. Toque na seta redonda acima da janela para reiniciar o app.</string>
+    <string name="whats_new_wide_view_text_tried">Visto em um vídeo de Anton Kravchenko. A causa não está comprovada. Ainda não testado em um celular.</string>
     <string name="whats_new_fewer_crashes_title">Menos falhas e travamentos</string>
     <string name="whats_new_fewer_crashes_body">Algumas notificações no Android 17, ou fechar uma tela do PC, podiam fazer o Pocket XR fechar. Isso não deve mais acontecer.</string>
     <string name="whats_new_fewer_crashes_tried">A partir dos relatórios de falhas do Google Play. Ainda não testado em um celular.</string>

@@ -89,6 +89,12 @@
     <string name="whats_new_folded_flip_title">Los Flip plegados se quedan en el Space</string>
     <string name="whats_new_folded_flip_body">En un teléfono plegado que solo duplica, abrir una app ya no devuelve las gafas a la duplicación. Si el seguimiento de cabeza necesita acceso USB, ahora hay un botón para ello.</string>
     <string name="whats_new_folded_flip_tried">Informado por un tester con un Galaxy Z Flip 6. Aún no probado en ese teléfono.</string>
+    <string name="whats_new_back_choices_title">Las tres opciones al volver atrás</string>
+    <string name="whats_new_back_choices_body">Cuando Atrás puede cerrar una app, la pregunta ahora debería mostrar todo su texto y el botón para cerrar la ventana.</string>
+    <string name="whats_new_back_choices_tried">Visto en un vídeo de Anton Kravchenko. Aún no se ha probado con gafas.</string>
+    <string name="whats_new_wide_view_text_title">Texto de tamaño incorrecto tras la Vista ancha</string>
+    <string name="whats_new_wide_view_text_body">Algunas apps, como YouTube, pueden quedarse con un tamaño de texto incorrecto tras cambiar a la Vista ancha. Pulsa la flecha redonda sobre la ventana para reiniciar la app.</string>
+    <string name="whats_new_wide_view_text_tried">Visto en un vídeo de Anton Kravchenko. La causa no está demostrada. Aún no se ha probado en un teléfono.</string>
     <string name="whats_new_fewer_crashes_title">Menos cierres y bloqueos</string>
     <string name="whats_new_fewer_crashes_body">Algunas notificaciones en Android 17, o cerrar una pantalla de PC, podían hacer que Pocket XR se cerrara. Ya no debería ocurrir.</string>
     <string name="whats_new_fewer_crashes_tried">A partir de los informes de fallos de Google Play. Aún no se ha probado en un teléfono.</string>
