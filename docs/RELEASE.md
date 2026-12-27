@@ -7,6 +7,7 @@ GitHub builds and signs the official Pocket XR APK, the Google Play bundle and t
 2. On GitHub: Actions, Release, Run workflow, on main. Leave "What to sign" on app.
 3. "Build" runs the tests and both builds, without any key. "Sign" then waits: press Review deployments, look at the
    version and commit in the run's summary, and approve it.
+   That button is on GitHub's website; its phone app doesn't have it.
 4. It ends with a draft release holding the signed APK, already checked, and a `google-play` file on the run with the
    bundle, its mapping and SHA256SUMS. Look the draft over and press Publish release. The bundle goes to Play Console
    (docs/PLAY.md) and `release/play`.

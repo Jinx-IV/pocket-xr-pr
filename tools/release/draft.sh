@@ -20,7 +20,13 @@ if [ "$state" = false ]; then
 fi
 notes="$(mktemp)"
 if [ "$what" = app ]; then
-  awk -v v="## $version:" 'index($0, "## ") == 1 { on = index($0, v) == 1; next } on' CHANGELOG.md > "$notes"
+  # GitHub shows every line break in release notes, so the changelog's wrapped lines are joined again.
+  awk -v v="## $version:" '
+    index($0, "## ") == 1 { on = index($0, v) == 1; next }
+    !on { next }
+    /^ *$/ || /^ *- / || /^#/ { if (line != "") print line; line = $0; if (/^ *$/) print ""; next }
+    { sub(/^ +/, ""); line = line == "" ? $0 : line " " $0 }
+    END { if (line != "") print line }' CHANGELOG.md > "$notes"
   [ -s "$notes" ] || { echo "draft: CHANGELOG.md has no entry for $version" >&2; exit 1; }
 else
   echo "$title, from $commit. Notes to be written before it is published." > "$notes"
