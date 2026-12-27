@@ -106,6 +106,9 @@
     <string name="whats_new_fewer_crashes_title">Fewer crashes and freezes</string>
     <string name="whats_new_fewer_crashes_body">Some notifications on Android 17, and closing a PC screen, could make Pocket XR close. That should no longer happen.</string>
     <string name="whats_new_fewer_crashes_tried">From Google Play\'s crash reports. Not tried on a phone yet.</string>
+    <string name="whats_new_resize_lock_title">Phones that lock on a size change</string>
+    <string name="whats_new_resize_lock_body">On some phones, changing a window\'s size locked the phone. Pocket XR now moves the app to a new display there, which should stop it.</string>
+    <string name="whats_new_resize_lock_tried">Reported by Anton Kravchenko with a vivo phone. Not tried on a phone yet.</string>
     <string name="whats_new_helper_restart_title">Windows fill again after you unlock the phone</string>
     <string name="whats_new_helper_restart_body">The Pocket XR helper could stop when the phone was locked or unlocked, and app windows stayed empty. It should now start again by itself. If it can\'t, Pocket XR tells you.</string>
     <string name="whats_new_helper_restart_tried">Reported by a tester with a Galaxy S23 Ultra. Not tried on a phone yet.</string>

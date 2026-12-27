@@ -92,6 +92,9 @@
     <string name="whats_new_fewer_crashes_title">Menos cierres y bloqueos</string>
     <string name="whats_new_fewer_crashes_body">Algunas notificaciones en Android 17, o cerrar una pantalla de PC, podían hacer que Pocket XR se cerrara. Ya no debería ocurrir.</string>
     <string name="whats_new_fewer_crashes_tried">A partir de los informes de fallos de Google Play. Aún no se ha probado en un teléfono.</string>
+    <string name="whats_new_resize_lock_title">Teléfonos que se bloquean al cambiar el tamaño</string>
+    <string name="whats_new_resize_lock_body">En algunos teléfonos, cambiar el tamaño de una ventana bloqueaba el teléfono. Ahora Pocket XR mueve la app a una pantalla nueva en ellos, lo que debería evitarlo.</string>
+    <string name="whats_new_resize_lock_tried">Informado por Anton Kravchenko con un teléfono vivo. Aún no se ha probado en un teléfono.</string>
     <string name="whats_new_helper_restart_title">Las ventanas vuelven a llenarse al desbloquear el teléfono</string>
     <string name="whats_new_helper_restart_body">El asistente de Pocket XR podía detenerse al bloquear o desbloquear el teléfono, y las ventanas de apps se quedaban vacías. Ahora debería volver a iniciarse solo. Si no puede, Pocket XR te avisa.</string>
     <string name="whats_new_helper_restart_tried">Informado por un tester con un Galaxy S23 Ultra. Aún no se ha probado en un teléfono.</string>

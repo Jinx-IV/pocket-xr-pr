@@ -16,6 +16,7 @@ object WhatsNew {
     enum class Topic {
         // 1.9.4
         FEWER_CRASHES,
+        RESIZE_LOCK,
 
         // 1.9.3
         HELPER_RESTART,
@@ -91,7 +92,14 @@ object WhatsNew {
      * entry; someone updating to it sees nothing.
      */
     val RELEASES: List<Release> = listOf(
-        Release("1.9.4", listOf(Note(Topic.FEWER_CRASHES, Kind.FIXED, Tried.NOT_YET)), headline = Topic.FEWER_CRASHES),
+        Release(
+            "1.9.4",
+            listOf(
+                Note(Topic.FEWER_CRASHES, Kind.FIXED, Tried.NOT_YET),
+                Note(Topic.RESIZE_LOCK, Kind.FIXED, Tried.NOT_YET),
+            ),
+            headline = Topic.FEWER_CRASHES,
+        ),
         Release(
             "1.9.3",
             listOf(

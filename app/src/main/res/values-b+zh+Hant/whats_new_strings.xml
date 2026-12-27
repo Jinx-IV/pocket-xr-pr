@@ -92,6 +92,9 @@
     <string name="whats_new_fewer_crashes_title">當機和卡住更少</string>
     <string name="whats_new_fewer_crashes_body">Android 17 上的某些通知，或關閉電腦螢幕時，可能會讓 Pocket XR 結束。現在應該不會再發生。</string>
     <string name="whats_new_fewer_crashes_tried">來自 Google Play 的當機報告。尚未在手機上試過。</string>
+    <string name="whats_new_resize_lock_title">調整大小時會鎖定的手機</string>
+    <string name="whats_new_resize_lock_body">在某些手機上，變更視窗大小會鎖定手機。現在 Pocket XR 會在這類手機上把 App 移到新的顯示器，應該不會再鎖定。</string>
+    <string name="whats_new_resize_lock_tried">由使用 vivo 手機的 Anton Kravchenko 回報。尚未在手機上試過。</string>
     <string name="whats_new_helper_restart_title">解鎖手機後視窗會重新顯示內容</string>
     <string name="whats_new_helper_restart_body">手機鎖定或解鎖時，Pocket XR 小幫手可能會停止，App 視窗會一直空白。現在它應該會自動重新啟動。如果無法啟動，Pocket XR 會告訴你。</string>
     <string name="whats_new_helper_restart_tried">由使用 Galaxy S23 Ultra 的測試者回報。尚未在手機上試過。</string>
