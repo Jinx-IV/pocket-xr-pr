@@ -49,7 +49,6 @@ class NewInstanceCard01110Test {
     @Test fun longLinesFitOneLine() {
         val card = SingleWindowApp.card("Chrome", newInstanceOn = false)
         assertEquals(PanelCard.LINE_CHARS.toFloat(), card.title.length * card.titleScale, 0.01f)
-        assertEquals(PanelCard.LINE_CHARS.toFloat(), card.detail!!.length * card.detailScale, 0.01f)
     }
 
     @Test fun theCardAndTheMenuRowUseTheSwitchsOwnName() {

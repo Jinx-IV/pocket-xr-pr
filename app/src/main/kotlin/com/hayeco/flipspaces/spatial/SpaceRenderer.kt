@@ -36,6 +36,7 @@ import com.hayeco.flipspaces.core.spatial.KeyTarget
 import com.hayeco.flipspaces.core.spatial.Mat4
 import com.hayeco.flipspaces.core.spatial.ModeChoice
 import com.hayeco.flipspaces.core.spatial.ModeLogGate
+import com.hayeco.flipspaces.core.spatial.CardText
 import com.hayeco.flipspaces.core.spatial.PanelCard
 import com.hayeco.flipspaces.core.spatial.PanelCulling
 import com.hayeco.flipspaces.core.spatial.PanelCurve
@@ -285,13 +286,13 @@ private class PanelGl(var panel: SpacePanel, private val frames: PanelDrain, bro
 
     /** Mike chose Back anyway once: Back now goes straight to the app. */
     var backAllowed = false
-    val cardButtons = List(2) { LabelTexture(CARD_BUTTON_W, CARD_BUTTON_H) }
+    val cardButtons = List(PanelCard.MAX_PILLS) { LabelTexture(CARD_BUTTON_W, CARD_BUTTON_H) }
 
     /** 0.5.69: the card's title and detail lines, its fade and rise, and each button's hover ([SpaceRenderer.drawCard]). */
-    val cardTitle = LabelTexture(CARD_LINE_W, CARD_LINE_H)
-    val cardDetail = LabelTexture(CARD_LINE_W, CARD_LINE_H)
+    val cardTitle = LabelTexture(CardText.WIDTH, CardText.ROW_H)
+    val cardDetail = LabelTexture(CardText.WIDTH, CardText.DETAIL_H)
     val cardLook = LookTween(Look.ENTER_MS, Look.EXIT_MS)
-    val cardButtonLooks = List(2) { LookTween() }
+    val cardButtonLooks = List(PanelCard.MAX_PILLS) { LookTween() }
     val cardTileLooks = List(PanelCard.SwitchApp.MAX_APPS) { LookTween() }
 
     val displayId: Int? get() = (state as? PanelState.Showing)?.displayId
@@ -6089,11 +6090,11 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             val dv = hM / bodyH / 2f
             drawOn(lift(PanelCurve.rect(panel, uC - du, v - dv, uC + du, v + dv), depth), viewProj, tex.id, alpha)
         }
-        p.cardTitle.set(listOf(card.title), Color.TRANSPARENT, Look.INK, CARD_TITLE_PX * card.titleScale, centred = true, medium = true)
-        line(p.cardTitle, CARD_LINE_W, CARD_LINE_H, card.titleV, card.titleH, show)
+        p.cardTitle.set(listOf(card.title), Color.TRANSPARENT, Look.INK, CardText.TEXT_PX * card.titleScale, centred = true, medium = true, oneLine = true)
+        line(p.cardTitle, CardText.WIDTH, CardText.ROW_H, card.titleV, card.titleH, show)
         card.detail?.let { d ->
-            p.cardDetail.set(listOf(d), Color.TRANSPARENT, Look.INK_2, CARD_TITLE_PX * card.detailScale, centred = true)
-            line(p.cardDetail, CARD_LINE_W, CARD_LINE_H, card.detailV, card.detailH, show)
+            p.cardDetail.setCardDetail(d, Look.INK_2)
+            line(p.cardDetail, CardText.WIDTH, CardText.DETAIL_H, card.detailV, CardText.detailHeight(card.detailH), show)
         }
         val hit = pointer.hoverOn(panel.id)?.takeIf { it.zone == PanelZone.BODY }
         val tileCount = card.buttons.count { it.app != null }
@@ -7388,10 +7389,7 @@ private const val OFFER_CROSS = 0.12f
 /** The App closed card's texture height, a whole panel's at 1024 px across. */
 private const val CARD_HEIGHT_PX = 576
 
-/** 0.5.69: a card's text line and pill button label textures, and their text sizes, px ([SpaceRenderer.drawCard]). */
-private const val CARD_LINE_W = 1024
-private const val CARD_LINE_H = 96
-private const val CARD_TITLE_PX = 58f
+/** 0.5.69: a card's pill button label textures, and their text size, px ([SpaceRenderer.drawCard]; its text is [CardText]). */
 private const val CARD_BUTTON_W = 512
 private const val CARD_BUTTON_H = 96
 private const val CARD_BUTTON_PX = 52f

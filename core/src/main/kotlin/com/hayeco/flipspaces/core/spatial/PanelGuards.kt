@@ -245,9 +245,8 @@ sealed interface PanelCard {
     /** 1.1.9: the card fills the whole window (the app has left it), as App closed does. */
     val wholeWindow: Boolean get() = false
 
-    /** 1.1.9: the title's and the detail's text size, a share of the usual, so a long line fits its one line. */
+    /** 1.1.9: the title's text size, a share of the usual, so a long line fits its one line. */
     val titleScale: Float get() = 1f
-    val detailScale: Float get() = 1f
 
     /**
      * 0.5.19 (a game crashed natively 10 s after each launch and its panel just went to "App closed"): [crash] says how it ended when its exit record was a crash or ANR.
@@ -286,7 +285,6 @@ sealed interface PanelCard {
         override val detailH = 0.05f
         override val wholeWindow: Boolean get() = true
         override val titleScale: Float get() = fitScale(title)
-        override val detailScale: Float get() = fitScale(detail.orEmpty())
     }
 
     /**
@@ -309,7 +307,6 @@ sealed interface PanelCard {
         override val detailH = 0.05f
         override val wholeWindow: Boolean get() = true
         override val titleScale: Float get() = fitScale(title)
-        override val detailScale: Float get() = fitScale(detail.orEmpty())
     }
 
     companion object {
@@ -318,6 +315,9 @@ sealed interface PanelCard {
          * a longer line is drawn smaller rather than wrapped onto a second line the texture cuts off.
          */
         const val LINE_CHARS = 30
+
+        /** The most pill buttons a card has: the renderer keeps a label for each, and draws none past them. */
+        const val MAX_PILLS = 3
 
         /** The text size share that fits [text] on one card line. */
         fun fitScale(text: String): Float = if (text.length <= LINE_CHARS) 1f else LINE_CHARS.toFloat() / text.length
@@ -389,7 +389,8 @@ sealed interface PanelCard {
         )
         override val titleV = 0.645f
         override val titleH = 0.06f
-        override val detailV = 0.72f
+        // Unreleased: the middle of up to two rows ([CardText]), clear of the title above and the buttons below.
+        override val detailV = 0.735f
         override val detailH = 0.042f
     }
 }
