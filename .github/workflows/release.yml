@@ -1,0 +1,210 @@
+# Builds and signs Pocket XR on GitHub, so nobody has to type the release key's password on a PC (docs/RELEASE.md).
+#
+# Started by hand on main. "Build" runs Gradle and the tests, and has no keys. "Sign" uses the release environment, whose
+# secrets (tools/release/setup-windows.ps1 puts them there) reach only a run from main that a reviewer has approved. It
+# runs no Gradle and none of the built commit's code, only main's scripts and Android's own signing tools. It ends with a
+# draft release: nobody sees it until someone presses Publish release.
+#
+# A pull request that changes any of this gets the build, and the signing steps with stand-in keys. No pull request ever
+# gets a real key.
+name: Release
+run-name: >-
+  ${{ github.event_name == 'pull_request' && 'Release steps, stand-in keys' ||
+  format('Release: {0} from {1}', inputs.what, inputs.commit || 'main') }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to sign
+        type: choice
+        options: [app, test build, add-on]
+        default: app
+      commit:
+        description: "Test builds only: the full commit SHA to build. The app and the add-on always come from main."
+        type: string
+        default: ""
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - tools/release/**
+      - tools/check-npu.sh
+      - tools/check-16kb.sh
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}-${{ inputs.what }}-${{ inputs.commit }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WHAT: ${{ inputs.what || 'app' }}
+      COMMIT: ${{ inputs.commit }}
+    steps:
+      - name: What is being built
+        run: |
+          if [ "$WHAT" = "test build" ]; then
+            [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "A test build needs the full commit SHA." >&2; exit 1; }
+          elif [ -n "$COMMIT" ]; then
+            echo "Only a test build can name a commit; the app and the add-on come from main." >&2; exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: scripts
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.commit || github.sha }}
+          path: source
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          # As Android Studio's own Java, which built the releases so far. Two of the app's tests need it.
+          java-version: "21"
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      # Keep the NDK, CMake and Gradle the same as in ci.yml.
+      - run: sdkmanager "ndk;27.0.12077973" "cmake;3.22.1"
+      # No cache: a release is built from scratch, never from what another run left behind.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "9.8.2"
+          cache-disabled: true
+      - name: NPU parts and the AI 3D model
+        if: env.WHAT != 'add-on'
+        working-directory: source
+        run: bash ../scripts/tools/release/fetch-parts.sh
+      - name: Tests and the GitHub APK
+        if: env.WHAT != 'add-on'
+        working-directory: source
+        run: |
+          gradle --no-daemon :core:test :app:testDebugUnitTest :app:assembleRelease
+          mkdir -p ../unsigned
+          cp app/build/outputs/apk/release/app-release.apk ../unsigned/app.apk
+      # A Gradle run of its own (docs/PLAY.md). Gradle insists on an upload key, so it gets one made here and thrown away.
+      - name: Google Play bundle
+        if: env.WHAT == 'app'
+        working-directory: source
+        run: |
+          bash ../scripts/tools/release/stand-in-key.sh "$RUNNER_TEMP/stand-in.jks" upload stand-in
+          printf 'storeFile=%s\nstorePassword=stand-in\nkeyAlias=upload\nkeyPassword=stand-in\n' \
+            "$RUNNER_TEMP/stand-in.jks" > keystore.properties
+          gradle --no-daemon -Ppocketxr.play=true :core:test :app:bundleRelease
+          cp app/build/outputs/bundle/release/app-release.aab ../unsigned/app.aab
+          cp app/build/outputs/mapping/release/mapping.txt ../unsigned/mapping.txt
+      - name: Add-on
+        if: env.WHAT == 'add-on'
+        working-directory: source
+        run: |
+          gradle --no-daemon :core:test :addon:assembleRelease
+          mkdir -p ../unsigned
+          cp addon/build/outputs/apk/release/addon-release.apk ../unsigned/addon.apk
+      - name: What the reviewer is asked to sign
+        run: |
+          git -C source rev-parse HEAD > unsigned/commit.txt
+          aapt2="$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)"
+          {
+            echo "### Waiting to be signed: $WHAT"
+            echo "- Commit $(cat unsigned/commit.txt)"
+            for apk in unsigned/*.apk; do echo "- $("$aapt2" dump badging "$apk" | head -1)"; done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: unsigned
+          path: unsigned
+          retention-days: 3
+
+  setup-script:
+    name: Setup script on Windows
+    if: github.event_name == 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Windows PowerShell 5.1, what the setup line uses.
+      - shell: powershell
+        run: tools\release\setup-windows-test.ps1
+
+  try-signing:
+    name: Signing steps with stand-in keys
+    if: github.event_name == 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: unsigned
+          path: unsigned
+      - name: Sign with stand-in keys and check
+        run: |
+          bash tools/release/stand-in-key.sh "$RUNNER_TEMP/release.jks" pocketxr 'stand in $1'
+          bash tools/release/stand-in-key.sh "$RUNNER_TEMP/upload.jks" upload 'other "2"'
+          sha() { keytool -exportcert -keystore "$1" -alias "$2" -storepass "$3" 2>/dev/null | sha256sum | cut -d' ' -f1; }
+          export RELEASE_CERT="$(sha "$RUNNER_TEMP/release.jks" pocketxr 'stand in $1')"
+          export UPLOAD_CERT="$(sha "$RUNNER_TEMP/upload.jks" upload 'other "2"')"
+          export RELEASE_KEY_BASE64="$(base64 -w0 "$RUNNER_TEMP/release.jks")" RELEASE_KEY_ALIAS=pocketxr RELEASE_KEY_PASSWORD='stand in $1'
+          export UPLOAD_KEY_BASE64="$(base64 -w0 "$RUNNER_TEMP/upload.jks")" UPLOAD_KEY_ALIAS=upload UPLOAD_KEY_PASSWORD='other "2"'
+          bash tools/release/sign.sh unsigned signed
+          bash tools/release/check.sh signed
+          # The checks must also be able to fail: these are not the real keys.
+          if RELEASE_CERT= UPLOAD_CERT= bash tools/release/check.sh signed; then echo "check.sh took a stand-in key" >&2; exit 1; fi
+
+  sign:
+    name: Sign
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: release
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      WHAT: ${{ inputs.what }}
+    steps:
+      # main's scripts, whatever commit was built.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: unsigned
+          path: unsigned
+      - name: Sign
+        env:
+          RELEASE_KEY_BASE64: ${{ secrets.RELEASE_KEY_BASE64 }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          UPLOAD_KEY_BASE64: ${{ secrets.UPLOAD_KEY_BASE64 }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: bash tools/release/sign.sh unsigned signed
+      - run: bash tools/release/check.sh signed
+      - name: Google Play files
+        if: env.WHAT == 'app'
+        uses: actions/upload-artifact@v7
+        with:
+          name: google-play
+          path: |
+            signed/*.aab
+            signed/*-mapping.txt
+            signed/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+      - name: Draft the release
+        run: bash tools/release/draft.sh signed "$WHAT" "$(cat unsigned/commit.txt)"

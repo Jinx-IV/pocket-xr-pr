@@ -1,6 +1,35 @@
 # GitHub releases
 
-How Mike builds and publishes an official Pocket XR APK on GitHub Releases. Google Play bundles are built separately
+GitHub builds and signs the official Pocket XR APK, the Google Play bundle and the add-on
+(`.github/workflows/release.yml`). Nobody types the release key's password.
+
+1. On main, raise `versionCode` and `versionName` in `app/build.gradle.kts` and add the version to CHANGELOG.md.
+2. On GitHub: Actions, Release, Run workflow, on main. Leave "What to sign" on app.
+3. "Build" runs the tests and both builds, without any key. "Sign" then waits: press Review deployments, look at the
+   version and commit in the run's summary, and approve it.
+4. It ends with a draft release holding the signed APK, already checked, and a `google-play` file on the run with the
+   bundle, its mapping and SHA256SUMS. Look the draft over and press Publish release. The bundle goes to Play Console
+   (docs/PLAY.md) and `release/play`.
+
+A test build works the same way: push its commit with a version of its own (as `1.9.0.1-xbx3dtest1`), pick "test build"
+and give the full commit SHA. It ends as a draft pre-release, never Latest. "add-on" builds the add-on from main.
+
+## Setting up the keys
+
+Once, on the Windows PC that has them, with the GitHub CLI signed in:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\release\setup-windows.ps1
+```
+
+It asks for the release key's password, checks that it opens the right key, and puts that key and the Google Play upload
+key in this repository's `release` environment, which gives them only to a run from main that a reviewer has approved.
+Signing happens in a job of its own that runs no Gradle and none of the built commit's code. Pull requests try the same
+steps with stand-in keys. GitHub can't give a key back, so the owner keeps their own copy of both keys and passwords.
+
+# By hand, on a PC
+
+How to build and sign without GitHub. Google Play bundles are built separately
 (docs/PLAY.md); never pass `-Ppocketxr.play=true` in the same Gradle run as the GitHub APK.
 
 ## The NPU parts
