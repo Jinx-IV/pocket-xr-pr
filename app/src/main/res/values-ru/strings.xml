@@ -1215,6 +1215,7 @@
     <string name="spatial_card_close_window">Закрыть окно</string>
     <string name="spatial_wide_view">Широкий вид</string>
     <string name="spatial_wide_view_tip">«Широкий вид» даёт этому приложению горизонтальный экран. Некоторые приложения плохо выглядят; нажмите снова, чтобы выключить.</string>
+    <string name="spatial_stale_density_hint">Если размер текста неправильный, нажмите круглую стрелку над этим окном, чтобы перезапустить приложение.</string>
     <string name="spatial_wide_view_cannot_disable">Это приложение работает только в горизонтальном режиме, поэтому «Широкий вид» остаётся включённым.</string>
     <string name="spatial_fix_open_shizuku">Открыть Shizuku</string>
     <string name="spatial_fix_allow_shizuku">Разрешить Pocket XR в Shizuku</string>
