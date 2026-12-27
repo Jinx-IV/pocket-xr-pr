@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Zugeklappte Flip-Handys bleiben im Space</string>
     <string name="whats_new_folded_flip_body">Auf einem zugeklappten Handy, das nur spiegelt, schickt das Öffnen einer App die Brille nicht mehr zurück zum Spiegeln. Braucht das Head-Tracking USB-Zugriff, gibt es jetzt eine Taste dafür.</string>
     <string name="whats_new_folded_flip_tried">Gemeldet von einem Tester mit Galaxy Z Flip 6. Auf diesem Handy noch nicht getestet.</string>
+    <string name="whats_new_fewer_crashes_title">Weniger Abstürze und Hänger</string>
+    <string name="whats_new_fewer_crashes_body">Manche Benachrichtigungen unter Android 17 und das Schließen eines PC-Bildschirms konnten Pocket XR beenden. Das sollte nicht mehr passieren.</string>
+    <string name="whats_new_fewer_crashes_tried">Aus den Absturzberichten von Google Play. Noch nicht auf einem Handy getestet.</string>
     <string name="whats_new_helper_restart_title">Fenster füllen sich nach dem Entsperren wieder</string>
     <string name="whats_new_helper_restart_body">Der Helfer von Pocket XR konnte beim Sperren oder Entsperren des Handys anhalten, und App-Fenster blieben leer. Jetzt sollte er von selbst wieder starten. Klappt das nicht, sagt Pocket XR es dir.</string>
     <string name="whats_new_helper_restart_tried">Gemeldet von einem Tester mit Galaxy S23 Ultra. Noch nicht auf einem Handy getestet.</string>

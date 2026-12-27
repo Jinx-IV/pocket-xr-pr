@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Les Flip pliés restent dans le Space</string>
     <string name="whats_new_folded_flip_body">Sur un téléphone plié qui ne fait que dupliquer, ouvrir une app ne renvoie plus les lunettes à la duplication. Si le suivi de la tête a besoin de l\'accès USB, il y a maintenant un bouton pour cela.</string>
     <string name="whats_new_folded_flip_tried">Signalé par un testeur avec un Galaxy Z Flip 6. Pas encore essayé sur ce téléphone.</string>
+    <string name="whats_new_fewer_crashes_title">Moins de plantages et de blocages</string>
+    <string name="whats_new_fewer_crashes_body">Certaines notifications sous Android 17, ou la fermeture d\'un écran de PC, pouvaient fermer Pocket XR. Cela ne devrait plus arriver.</string>
+    <string name="whats_new_fewer_crashes_tried">D\'après les rapports de plantage de Google Play. Pas encore essayé sur un téléphone.</string>
     <string name="whats_new_helper_restart_title">Les fenêtres se remplissent à nouveau après le déverrouillage</string>
     <string name="whats_new_helper_restart_body">L\'assistant de Pocket XR pouvait s\'arrêter quand le téléphone était verrouillé ou déverrouillé, et les fenêtres d\'applis restaient vides. Il devrait maintenant redémarrer tout seul. S\'il n\'y arrive pas, Pocket XR vous le dit.</string>
     <string name="whats_new_helper_restart_tried">Signalé par un testeur avec un Galaxy S23 Ultra. Pas encore essayé sur un téléphone.</string>
