@@ -44,8 +44,11 @@ function Test-SigningKey([string]$Keytool, [string]$Store, [string]$Alias, [stri
 }
 
 function Invoke-Gh([string[]]$Arguments, [string]$Text) {
-    # Without this Windows PowerShell turns anything but plain ASCII into question marks on its way to gh.
-    $OutputEncoding = New-Object System.Text.UTF8Encoding $false
+    # Without these, Windows PowerShell can put a hidden mark in front of what it sends to gh, and turns anything but
+    # plain ASCII into question marks.
+    $utf8 = New-Object System.Text.UTF8Encoding $false
+    $global:OutputEncoding = $utf8
+    [Console]::InputEncoding = $utf8
     if ($Text) { $out = $Text | gh @Arguments } else { $out = gh @Arguments }
     if ($LASTEXITCODE -ne 0) { throw "GitHub refused: gh $($Arguments[0..1] -join ' ')" }
     $out
