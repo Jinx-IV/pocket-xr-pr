@@ -28,11 +28,15 @@ Assert ((Test-SigningKey $Keytool $store 'pocketxr' $password $ReleaseCert) -eq 
 Assert (-not $env:POCKETXR_CHECK) 'clears the password'
 
 # What reaches a program through the pipe, as gh would get it.
-$python = (Get-Command python).Source
-$code = 'import sys; print(sys.stdin.buffer.read().rstrip(b"\r\n").hex())'
-function gh { $input | & $python -c ($code -replace '"', '\"') }
+$bin = Join-Path $dir 'bin'
+New-Item -ItemType Directory -Force $bin | Out-Null
+'import sys; print(sys.stdin.buffer.read().rstrip(b"\r\n").hex())' | Set-Content (Join-Path $bin 'gh.py') -Encoding ASCII
+'@python "%~dp0gh.py"' | Set-Content (Join-Path $bin 'gh.cmd') -Encoding ASCII
+$env:PATH = "$bin;$env:PATH"
 $tricky = "p$([char]0xE4)ss `$1 ""quoted"""
 $want = -join ([Text.Encoding]::UTF8.GetBytes($tricky) | ForEach-Object { $_.ToString('x2') })
-Assert ((Invoke-Gh @('secret', 'set') $tricky) -eq $want) 'a secret arrives unchanged'
+$got = Invoke-Gh @('secret', 'set') $tricky
+Write-Host "sent $want, arrived $got"
+Assert ($got -eq $want) 'a secret arrives unchanged'
 Write-Host 'setup-windows-test: OK'
 exit 0
