@@ -2,7 +2,7 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 1.9.5: The whole Back question, and wrong text sizes after Wide view
 
 - **The "Back might close" question should show all of its text and all three buttons.** The end of its text was cut off
   and its Close window button was never drawn. The text now shrinks or takes a second line to fit. The other messages

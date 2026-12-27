@@ -89,6 +89,12 @@
     <string name="whats_new_folded_flip_title">I Flip chiusi restano nello Space</string>
     <string name="whats_new_folded_flip_body">Su un telefono chiuso che duplica soltanto, aprire un\'app non riporta più gli occhiali alla duplicazione. Se il tracciamento della testa ha bisogno dell\'accesso USB, ora c\'è un pulsante apposito.</string>
     <string name="whats_new_folded_flip_tried">Segnalato da un tester con un Galaxy Z Flip 6. Non ancora provato su quel telefono.</string>
+    <string name="whats_new_back_choices_title">Tutte e tre le scelte quando torni indietro</string>
+    <string name="whats_new_back_choices_body">Quando Indietro può chiudere un\'app, la domanda ora dovrebbe mostrare tutto il testo e il pulsante per chiudere la finestra.</string>
+    <string name="whats_new_back_choices_tried">Visto in un video di Anton Kravchenko. Non ancora provato con gli occhiali.</string>
+    <string name="whats_new_wide_view_text_title">Testo della dimensione sbagliata dopo la Vista larga</string>
+    <string name="whats_new_wide_view_text_body">Alcune app, come YouTube, possono mantenere una dimensione del testo sbagliata dopo la Vista larga. Premi la freccia rotonda sopra la finestra per riavviare l\'app.</string>
+    <string name="whats_new_wide_view_text_tried">Visto in un video di Anton Kravchenko. La causa non è dimostrata. Non ancora provato su un telefono.</string>
     <string name="whats_new_fewer_crashes_title">Meno arresti e blocchi</string>
     <string name="whats_new_fewer_crashes_body">Alcune notifiche su Android 17, o la chiusura di uno schermo del PC, potevano far chiudere Pocket XR. Non dovrebbe più succedere.</string>
     <string name="whats_new_fewer_crashes_tried">Dai report sugli arresti anomali di Google Play. Non ancora provato su un telefono.</string>

@@ -89,6 +89,12 @@
     <string name="whats_new_folded_flip_title">閉じた Flip でも Space のまま</string>
     <string name="whats_new_folded_flip_body">ミラーリングのみのスマホを閉じた状態でアプリを開いても、グラスがミラーリングに戻らなくなりました。ヘッドトラッキングに USB アクセスが必要なときは、専用のボタンが出ます。</string>
     <string name="whats_new_folded_flip_tried">Galaxy Z Flip 6 のテスターからの報告。その機種ではまだ試していません。</string>
+    <string name="whats_new_back_choices_title">戻るときの 3 つの選択肢がすべて見えます</string>
+    <string name="whats_new_back_choices_body">戻る操作でアプリが閉じるかもしれないとき、確認の文章全体とウィンドウを閉じるボタンが表示されるはずです。</string>
+    <string name="whats_new_back_choices_tried">Anton Kravchenko の動画で見つかりました。グラスではまだ試していません。</string>
+    <string name="whats_new_wide_view_text_title">ワイド表示のあとで文字の大きさがおかしいとき</string>
+    <string name="whats_new_wide_view_text_body">YouTube など一部のアプリは、ワイド表示にしたあと文字の大きさが合わないままになることがあります。ウィンドウの上の丸い矢印を押すと、アプリを起動し直します。</string>
+    <string name="whats_new_wide_view_text_tried">Anton Kravchenko の動画で見つかりました。原因は確定していません。スマートフォンではまだ試していません。</string>
     <string name="whats_new_fewer_crashes_title">クラッシュとフリーズを減らしました</string>
     <string name="whats_new_fewer_crashes_body">Android 17 の一部の通知や、PC 画面を閉じたときに、Pocket XR が終了することがありました。今後は起きないはずです。</string>
     <string name="whats_new_fewer_crashes_tried">Google Play のクラッシュレポートから。スマートフォンではまだ試していません。</string>

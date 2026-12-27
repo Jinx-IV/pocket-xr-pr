@@ -89,6 +89,12 @@
     <string name="whats_new_folded_flip_title">Les Flip pliés restent dans le Space</string>
     <string name="whats_new_folded_flip_body">Sur un téléphone plié qui ne fait que dupliquer, ouvrir une app ne renvoie plus les lunettes à la duplication. Si le suivi de la tête a besoin de l\'accès USB, il y a maintenant un bouton pour cela.</string>
     <string name="whats_new_folded_flip_tried">Signalé par un testeur avec un Galaxy Z Flip 6. Pas encore essayé sur ce téléphone.</string>
+    <string name="whats_new_back_choices_title">Les trois choix quand vous revenez en arrière</string>
+    <string name="whats_new_back_choices_body">Quand Retour risque de fermer une appli, la question devrait maintenant afficher tout son texte et le bouton pour fermer la fenêtre.</string>
+    <string name="whats_new_back_choices_tried">Repéré dans une vidéo d\'Anton Kravchenko. Pas encore essayé avec des lunettes.</string>
+    <string name="whats_new_wide_view_text_title">Texte à la mauvaise taille après Vue large</string>
+    <string name="whats_new_wide_view_text_body">Certaines applis, comme YouTube, peuvent garder une mauvaise taille de texte après Vue large. Appuyez sur la flèche ronde au-dessus de la fenêtre pour relancer l\'appli.</string>
+    <string name="whats_new_wide_view_text_tried">Repéré dans une vidéo d\'Anton Kravchenko. La cause n\'est pas prouvée. Pas encore essayé sur un téléphone.</string>
     <string name="whats_new_fewer_crashes_title">Moins de plantages et de blocages</string>
     <string name="whats_new_fewer_crashes_body">Certaines notifications sous Android 17, ou la fermeture d\'un écran de PC, pouvaient fermer Pocket XR. Cela ne devrait plus arriver.</string>
     <string name="whats_new_fewer_crashes_tried">D\'après les rapports de plantage de Google Play. Pas encore essayé sur un téléphone.</string>

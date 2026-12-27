@@ -89,6 +89,12 @@
     <string name="whats_new_folded_flip_title">Zugeklappte Flip-Handys bleiben im Space</string>
     <string name="whats_new_folded_flip_body">Auf einem zugeklappten Handy, das nur spiegelt, schickt das Öffnen einer App die Brille nicht mehr zurück zum Spiegeln. Braucht das Head-Tracking USB-Zugriff, gibt es jetzt eine Taste dafür.</string>
     <string name="whats_new_folded_flip_tried">Gemeldet von einem Tester mit Galaxy Z Flip 6. Auf diesem Handy noch nicht getestet.</string>
+    <string name="whats_new_back_choices_title">Alle drei Optionen beim Zurückgehen</string>
+    <string name="whats_new_back_choices_body">Wenn Zurück eine App schließen könnte, sollte die Frage jetzt ihren ganzen Text und die Taste zum Schließen des Fensters zeigen.</string>
+    <string name="whats_new_back_choices_tried">In einem Video von Anton Kravchenko gefunden. Noch nicht mit Brille getestet.</string>
+    <string name="whats_new_wide_view_text_title">Falsche Textgröße nach Breitbild</string>
+    <string name="whats_new_wide_view_text_body">Manche Apps wie YouTube behalten nach Breitbild vielleicht die falsche Textgröße. Drücke den runden Pfeil über dem Fenster, um die App neu zu starten.</string>
+    <string name="whats_new_wide_view_text_tried">In einem Video von Anton Kravchenko gefunden. Die Ursache ist nicht bewiesen. Noch nicht auf einem Handy getestet.</string>
     <string name="whats_new_fewer_crashes_title">Weniger Abstürze und Hänger</string>
     <string name="whats_new_fewer_crashes_body">Manche Benachrichtigungen unter Android 17 und das Schließen eines PC-Bildschirms konnten Pocket XR beenden. Das sollte nicht mehr passieren.</string>
     <string name="whats_new_fewer_crashes_tried">Aus den Absturzberichten von Google Play. Noch nicht auf einem Handy getestet.</string>
