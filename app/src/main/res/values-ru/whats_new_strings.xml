@@ -92,6 +92,9 @@
     <string name="whats_new_fewer_crashes_title">Меньше сбоев и зависаний</string>
     <string name="whats_new_fewer_crashes_body">Некоторые уведомления на Android 17 или закрытие экрана ПК могли закрыть Pocket XR. Больше этого быть не должно.</string>
     <string name="whats_new_fewer_crashes_tried">По отчётам о сбоях Google Play. На телефоне ещё не проверено.</string>
+    <string name="whats_new_resize_lock_title">Телефоны, которые блокируются при смене размера</string>
+    <string name="whats_new_resize_lock_body">На некоторых телефонах изменение размера окна блокировало телефон. Теперь Pocket XR переносит там приложение на новый экран, и этого быть не должно.</string>
+    <string name="whats_new_resize_lock_tried">Сообщил Anton Kravchenko с телефоном vivo. На телефоне ещё не проверено.</string>
     <string name="whats_new_helper_restart_title">Окна снова заполняются после разблокировки телефона</string>
     <string name="whats_new_helper_restart_body">Помощник Pocket XR мог остановиться при блокировке или разблокировке телефона, и окна приложений оставались пустыми. Теперь он должен запускаться снова сам. Если не получится, Pocket XR сообщит об этом.</string>
     <string name="whats_new_helper_restart_tried">Сообщил тестировщик с Galaxy S23 Ultra. На телефоне ещё не проверено.</string>

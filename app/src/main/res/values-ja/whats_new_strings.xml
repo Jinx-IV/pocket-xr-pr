@@ -92,6 +92,9 @@
     <string name="whats_new_fewer_crashes_title">クラッシュとフリーズを減らしました</string>
     <string name="whats_new_fewer_crashes_body">Android 17 の一部の通知や、PC 画面を閉じたときに、Pocket XR が終了することがありました。今後は起きないはずです。</string>
     <string name="whats_new_fewer_crashes_tried">Google Play のクラッシュレポートから。スマートフォンではまだ試していません。</string>
+    <string name="whats_new_resize_lock_title">サイズ変更でロックされるスマートフォン</string>
+    <string name="whats_new_resize_lock_body">一部のスマートフォンでは、ウィンドウのサイズを変えるとロックされていました。そうした機種では、アプリを新しい画面に移すようにしたため、起きなくなるはずです。</string>
+    <string name="whats_new_resize_lock_tried">vivo のスマートフォンを使う Anton Kravchenko からの報告。スマートフォンではまだ試していません。</string>
     <string name="whats_new_helper_restart_title">ロック解除後にウィンドウの中身が戻ります</string>
     <string name="whats_new_helper_restart_body">スマートフォンのロックや解除のときに Pocket XR のヘルパーが止まり、アプリのウィンドウが空のままになることがありました。今後は自動で再起動するはずです。できないときは Pocket XR がお知らせします。</string>
     <string name="whats_new_helper_restart_tried">Galaxy S23 Ultra のテスターからの報告。スマートフォンではまだ試していません。</string>

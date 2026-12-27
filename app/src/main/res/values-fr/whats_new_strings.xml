@@ -92,6 +92,9 @@
     <string name="whats_new_fewer_crashes_title">Moins de plantages et de blocages</string>
     <string name="whats_new_fewer_crashes_body">Certaines notifications sous Android 17, ou la fermeture d\'un écran de PC, pouvaient fermer Pocket XR. Cela ne devrait plus arriver.</string>
     <string name="whats_new_fewer_crashes_tried">D\'après les rapports de plantage de Google Play. Pas encore essayé sur un téléphone.</string>
+    <string name="whats_new_resize_lock_title">Téléphones qui se verrouillent au redimensionnement</string>
+    <string name="whats_new_resize_lock_body">Sur certains téléphones, changer la taille d\'une fenêtre verrouillait le téléphone. Pocket XR y déplace maintenant l\'appli vers un nouvel écran, ce qui devrait l\'éviter.</string>
+    <string name="whats_new_resize_lock_tried">Signalé par Anton Kravchenko avec un téléphone vivo. Pas encore essayé sur un téléphone.</string>
     <string name="whats_new_helper_restart_title">Les fenêtres se remplissent à nouveau après le déverrouillage</string>
     <string name="whats_new_helper_restart_body">L\'assistant de Pocket XR pouvait s\'arrêter quand le téléphone était verrouillé ou déverrouillé, et les fenêtres d\'applis restaient vides. Il devrait maintenant redémarrer tout seul. S\'il n\'y arrive pas, Pocket XR vous le dit.</string>
     <string name="whats_new_helper_restart_tried">Signalé par un testeur avec un Galaxy S23 Ultra. Pas encore essayé sur un téléphone.</string>

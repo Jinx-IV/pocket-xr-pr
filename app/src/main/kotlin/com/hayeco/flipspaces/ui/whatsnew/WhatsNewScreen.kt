@@ -97,6 +97,7 @@ internal class NoteWords(val title: String, val body: String, val tried: String)
 internal fun words(topic: WhatsNew.Topic): NoteWords {
     val (t, b, r) = when (topic) {
         WhatsNew.Topic.FEWER_CRASHES -> Triple(R.string.whats_new_fewer_crashes_title, R.string.whats_new_fewer_crashes_body, R.string.whats_new_fewer_crashes_tried)
+        WhatsNew.Topic.RESIZE_LOCK -> Triple(R.string.whats_new_resize_lock_title, R.string.whats_new_resize_lock_body, R.string.whats_new_resize_lock_tried)
         WhatsNew.Topic.HELPER_RESTART -> Triple(R.string.whats_new_helper_restart_title, R.string.whats_new_helper_restart_body, R.string.whats_new_helper_restart_tried)
         WhatsNew.Topic.UNLOCK_FROM_TRACKPAD -> Triple(R.string.whats_new_unlock_from_trackpad_title, R.string.whats_new_unlock_from_trackpad_body, R.string.whats_new_unlock_from_trackpad_tried)
         WhatsNew.Topic.HOT_PHONE_HANDS -> Triple(R.string.whats_new_hot_phone_hands_title, R.string.whats_new_hot_phone_hands_body, R.string.whats_new_hot_phone_hands_tried)

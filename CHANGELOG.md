@@ -2,20 +2,17 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
-
-- **The phone should no longer lock when a window changes size.** On a vivo phone with Android 17 the logs showed the
-  phone locking within a second of almost every size change. There Pocket XR now gives the window a new display of the
-  right size and moves the app to it. Other phones change over only if they lock the same way twice, and stay as they are
-  otherwise. Reported by Anton Kravchenko. Why that phone locks isn't known, and this hasn't been tried on one yet.
-- **Send logs includes the phone's text size and display size.** It helps find out why a layout looks wrong.
-
-## 1.9.4: Fewer crashes and freezes
+## 1.9.4: Fewer crashes and unwanted phone locks
 
 - **Fewer crashes and freezes.** From Google Play's crash reports. Pocket XR should no longer close when another app's
   notification can't be read on Android 17, when a helper command is cut short, or when a PC screen gets sound before its
   audio is ready. Closing a PC screen while a picture is still arriving should no longer crash either. The once a second
   tracking log no longer runs where a slow USB answer from Android could freeze the app. Not tried on a phone yet.
+- **The phone should no longer lock when a window changes size.** On a vivo phone with Android 17 the logs showed the
+  phone locking within a second of almost every size change. There Pocket XR now gives the window a new display of the
+  right size and moves the app to it. Other phones change over only if they lock the same way twice, and stay as they are
+  otherwise. Reported by Anton Kravchenko. Why that phone locks isn't known, and this hasn't been tried on one yet.
+- **Send logs includes the phone's text size and display size.** It helps find out why a layout looks wrong.
 
 ## 1.9.3: Windows should fill again after you unlock the phone
 

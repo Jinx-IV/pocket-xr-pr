@@ -92,6 +92,9 @@
     <string name="whats_new_fewer_crashes_title">비정상 종료와 멈춤 감소</string>
     <string name="whats_new_fewer_crashes_body">Android 17의 일부 알림이나 PC 화면을 닫을 때 Pocket XR이 종료될 수 있었습니다. 이제는 그러지 않을 것입니다.</string>
     <string name="whats_new_fewer_crashes_tried">Google Play의 비정상 종료 보고서에서 확인했습니다. 아직 휴대폰에서 시험하지 않았습니다.</string>
+    <string name="whats_new_resize_lock_title">크기를 바꾸면 잠기는 휴대폰</string>
+    <string name="whats_new_resize_lock_body">일부 휴대폰에서는 창 크기를 바꾸면 휴대폰이 잠겼습니다. 이제 이런 휴대폰에서는 앱을 새 디스플레이로 옮기므로 잠기지 않을 것입니다.</string>
+    <string name="whats_new_resize_lock_tried">vivo 휴대폰을 쓰는 Anton Kravchenko가 제보했습니다. 아직 휴대폰에서 시험하지 않았습니다.</string>
     <string name="whats_new_helper_restart_title">잠금 해제 후 창 내용이 다시 나타납니다</string>
     <string name="whats_new_helper_restart_body">휴대폰을 잠그거나 잠금 해제할 때 Pocket XR 도우미가 멈춰 앱 창이 비어 있을 수 있었습니다. 이제 저절로 다시 시작될 것입니다. 시작할 수 없으면 Pocket XR이 알려 줍니다.</string>
     <string name="whats_new_helper_restart_tried">Galaxy S23 Ultra 테스터가 제보했습니다. 아직 휴대폰에서 시험하지 않았습니다.</string>

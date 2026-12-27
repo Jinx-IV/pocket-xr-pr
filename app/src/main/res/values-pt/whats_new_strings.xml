@@ -92,6 +92,9 @@
     <string name="whats_new_fewer_crashes_title">Menos falhas e travamentos</string>
     <string name="whats_new_fewer_crashes_body">Algumas notificações no Android 17, ou fechar uma tela do PC, podiam fazer o Pocket XR fechar. Isso não deve mais acontecer.</string>
     <string name="whats_new_fewer_crashes_tried">A partir dos relatórios de falhas do Google Play. Ainda não testado em um celular.</string>
+    <string name="whats_new_resize_lock_title">Celulares que bloqueiam ao mudar o tamanho</string>
+    <string name="whats_new_resize_lock_body">Em alguns celulares, mudar o tamanho de uma janela bloqueava o celular. Agora o Pocket XR move o app para uma nova tela neles, o que deve evitar isso.</string>
+    <string name="whats_new_resize_lock_tried">Relatado por Anton Kravchenko com um celular vivo. Ainda não testado em um celular.</string>
     <string name="whats_new_helper_restart_title">As janelas voltam a se preencher ao desbloquear o celular</string>
     <string name="whats_new_helper_restart_body">O auxiliar do Pocket XR podia parar quando o celular era bloqueado ou desbloqueado, e as janelas de apps ficavam vazias. Agora ele deve reiniciar sozinho. Se não conseguir, o Pocket XR avisa.</string>
     <string name="whats_new_helper_restart_tried">Relatado por um testador com um Galaxy S23 Ultra. Ainda não testado em um celular.</string>
