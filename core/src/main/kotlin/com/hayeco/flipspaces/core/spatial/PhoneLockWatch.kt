@@ -13,8 +13,8 @@ class PhoneLockWatch {
     /** [phoneDisplay] and [glassesDisplay]: android.view.Display's state, or [NO_DISPLAY] when it is gone. */
     data class Sample(val locked: Boolean, val awake: Boolean, val phoneDisplay: Int, val glassesDisplay: Int)
 
-    /** [line]: what changed. [askWhy]: Android's own reason is worth reading now. */
-    data class Change(val line: String, val askWhy: Boolean)
+    /** [line]: what changed. [askWhy]: Android's own reason is worth reading now. [justLocked]: it was seen unlocked before. */
+    data class Change(val line: String, val askWhy: Boolean, val justLocked: Boolean = false)
 
     private var last: Sample? = null
     private var sinceMs = 0L
@@ -32,7 +32,7 @@ class PhoneLockWatch {
         val worse = (now.locked && !was.locked) || (!now.awake && was.awake) ||
             (now.phoneDisplay != STATE_ON && was.phoneDisplay == STATE_ON) ||
             (now.glassesDisplay != STATE_ON && now.glassesDisplay != NO_DISPLAY && was.glassesDisplay == STATE_ON)
-        return Change("lock watch: $state (as before for ${heldMs / 100 / 10.0} s)", askWhy = worse)
+        return Change("lock watch: $state (as before for ${heldMs / 100 / 10.0} s)", askWhy = worse, justLocked = now.locked && !was.locked)
     }
 
     companion object {

@@ -466,12 +466,7 @@ object PanelHost {
                 Log.w(PANEL_TAG, "create for $label (try $attempt) failed: the panel service is not connected")
             }
             try {
-                val name = PanelDisplays.displayName(label)
-                // 0.5.52: on the virtual device (on by default since 1.6.89, the Developer switch turns it off), without the own
-                // group flag (a device display's group is the device's); the plain display if Android refuses.
-                var id = if (onVirtualDevice) h.createDisplayOnDevice(name, width, height, dpi, PanelDisplays.flags(Build.VERSION.SDK_INT) and PanelDisplays.FLAG_OWN_DISPLAY_GROUP.inv(), surface, refreshRate) else -1
-                if (onVirtualDevice) Log.i(PANEL_TAG, if (id >= 0) "display $id for $label made on the virtual device" else "virtual device display for $label refused (${h.lastError()}); a plain display instead")
-                if (id < 0) id = h.createDisplay(name, width, height, dpi, PanelDisplays.flags(Build.VERSION.SDK_INT), surface, refreshRate)
+                val id = makeDisplay(h, label, width, height, surface, refreshRate, dpi)
                 if (id < 0) {
                     val why = h.lastError()
                     Log.w(PANEL_TAG, "create for $label (try $attempt) failed: Creating the panel display failed: $why")
@@ -499,6 +494,65 @@ object PanelHost {
                 Log.w(PANEL_TAG, "create for $label (try $attempt) failed: Panel service call failed: $why")
                 done(null, FlipSpacesApp.text(R.string.panel_service_call_failed, why), gen)
             }
+        }
+    }
+
+    /** A window's display; under 0 when Android refused it. Calls' thread. */
+    private fun makeDisplay(h: IPanelHost, label: String, width: Int, height: Int, surface: Surface, refreshRate: Float, dpi: Int): Int {
+        val name = PanelDisplays.displayName(label)
+        // 0.5.52: on the virtual device (on by default since 1.6.89, the Developer switch turns it off), without the own
+        // group flag (a device display's group is the device's); the plain display if Android refuses.
+        val id = if (onVirtualDevice) h.createDisplayOnDevice(name, width, height, dpi, PanelDisplays.flags(Build.VERSION.SDK_INT) and PanelDisplays.FLAG_OWN_DISPLAY_GROUP.inv(), surface, refreshRate) else -1
+        if (onVirtualDevice) Log.i(PANEL_TAG, if (id >= 0) "display $id for $label made on the virtual device" else "virtual device display for $label refused (${h.lastError()}); a plain display instead")
+        return if (id >= 0) id else h.createDisplay(name, width, height, dpi, PanelDisplays.flags(Build.VERSION.SDK_INT), surface, refreshRate)
+    }
+
+    /**
+     * Unreleased ([com.hayeco.flipspaces.core.spatial.ResizeLockGuard]): a window's new size as a new display, with what
+     * runs on [from] moved onto it. [done] gets the new display, or null and why with [from] as it was; the caller then
+     * releases [from]. Its generation is the one the call ran on.
+     */
+    fun moveToNewDisplay(
+        from: Int, label: String, width: Int, height: Int, surface: Surface, refreshRate: Float, dpi: Int,
+        done: (id: Int?, error: String?, generation: Int) -> Unit,
+    ) {
+        calls.execute {
+            val gen = generation
+            val h = host ?: return@execute done(null, notConnected(), gen)
+            var made = -1
+            val moved = ArrayList<Int>()
+            val error = try {
+                val tasks = com.hayeco.flipspaces.core.spatial.ResizeLockGuard.toMove(tasksOn(h, listOf(from)).orEmpty())
+                if (tasks.isEmpty()) {
+                    "no app on display $from to move"
+                } else {
+                    made = makeDisplay(h, label, width, height, surface, refreshRate, dpi)
+                    if (made < 0) {
+                        "no new display: ${h.lastError()}"
+                    } else {
+                        // Before the move, so the tasks are known to be in a window ([keepAppsOnWindows] in the Space).
+                        panelDisplayIds += made
+                        reportedDisplayIds += made
+                        tasks.firstNotNullOfOrNull { task ->
+                            h.moveTaskToDisplay(task, made)?.let { "task $task not moved: $it" }.also { if (it == null) moved += task }
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                "${e.javaClass.simpleName}: ${e.message}"
+            }
+            if (error == null) {
+                Log.i(PANEL_TAG, "$label moved from display $from to new display $made, ${width}x$height at $dpi dpi (tasks ${moved.joinToString()})")
+                return@execute done(made, null, gen)
+            }
+            Log.w(PANEL_TAG, "$label not moved to a new display: $error")
+            if (made >= 0) {
+                // What did move goes back before its display goes, which would end it.
+                for (task in moved) runCatching { h.moveTaskToDisplay(task, from) }
+                panelDisplayIds -= made
+                runCatching { h.releaseDisplay(made) }
+            }
+            done(null, error, gen)
         }
     }
 

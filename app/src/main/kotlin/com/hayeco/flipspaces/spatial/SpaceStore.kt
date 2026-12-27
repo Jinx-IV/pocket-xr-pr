@@ -875,6 +875,11 @@ class SpaceStore(context: Context) {
         get() = prefs.getBoolean(KEY_PANELS_ON_VIRTUAL_DEVICE, true)
         set(value) = prefs.edit().putBoolean(KEY_PANELS_ON_VIRTUAL_DEVICE, value).apply()
 
+    /** Unreleased: how a window's display takes a new size on this phone ([com.hayeco.flipspaces.core.spatial.ResizeLockGuard]). */
+    var resizeLockGuard: String?
+        get() = prefs.getString(KEY_RESIZE_LOCK_GUARD, null)
+        set(value) = prefs.edit().putString(KEY_RESIZE_LOCK_GUARD, value).apply()
+
     var trackpadKeepsScreenOn: Boolean
         get() = prefs.getBoolean(KEY_TRACKPAD_KEEPS_SCREEN_ON, true)
         set(value) = prefs.edit().putBoolean(KEY_TRACKPAD_KEEPS_SCREEN_ON, value).apply()
@@ -1026,6 +1031,7 @@ class SpaceStore(context: Context) {
         private const val KEY_TURN_DUTY = "turn_duty_0532"
         private const val KEY_CURSOR_FOLLOWS_HEAD = "cursor_follows_head_0536"
         private const val KEY_TRACKPAD_KEEPS_SCREEN_ON = "trackpad_keeps_screen_on_0551"
+        private const val KEY_RESIZE_LOCK_GUARD = "resize_lock_guard"
         private const val KEY_PANELS_ON_VIRTUAL_DEVICE = "panels_on_virtual_device_0552"
         private const val KEY_GLASSES_SET_FRAME_CLOCK = "glasses_set_frame_clock_0554"
         private const val KEY_SPATIAL_KEYBOARD = "spatial_keyboard"
