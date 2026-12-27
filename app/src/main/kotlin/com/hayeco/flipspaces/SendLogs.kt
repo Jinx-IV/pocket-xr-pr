@@ -109,8 +109,15 @@ object SendLogs {
             android = "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
             glasses = glasses,
             timeUtc = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date()),
+            screen = screen(context),
         )
     }
+
+    private fun screen(context: Context): String? = runCatching {
+        val c = context.resources.configuration
+        val bold = if (Build.VERSION.SDK_INT >= 31) c.fontWeightAdjustment.takeIf { it != android.content.res.Configuration.FONT_WEIGHT_ADJUSTMENT_UNDEFINED } else null
+        LogBundle.screenLine(c.screenWidthDp, c.screenHeightDp, c.densityDpi, android.util.DisplayMetrics.DENSITY_DEVICE_STABLE, c.fontScale, bold, c.locales[0].toLanguageTag())
+    }.getOrNull()
 
     internal fun build(context: Context, progress: ((Int, Int) -> Unit)? = null): Pair<File, LogBundle.Info> {
         AppLogFile.flush()

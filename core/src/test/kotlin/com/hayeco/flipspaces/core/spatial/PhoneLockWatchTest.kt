@@ -58,4 +58,14 @@ class PhoneLockWatchTest {
         assertEquals("mWakefulness=Dozing; mLastSleepReason=timeout", PhoneLockWatch.reasonLine("  mWakefulness=Dozing\n\n mLastSleepReason=timeout\n  mWakefulness=Dozing\n"))
         assertEquals(20, PhoneLockWatch.reasonLine("x".repeat(50), max = 20).length)
     }
+
+    @Test
+    fun `a lock is told apart from a phone found locked`() {
+        val w = PhoneLockWatch()
+        val open = PhoneLockWatch.Sample(locked = false, awake = true, phoneDisplay = 2, glassesDisplay = 2)
+        assertEquals(false, w.sample(open.copy(locked = true), 0)!!.justLocked)
+        assertEquals(false, w.sample(open, 500)!!.justLocked)
+        assertEquals(true, w.sample(open.copy(locked = true), 1_000)!!.justLocked)
+        assertEquals(false, w.sample(open.copy(locked = true, awake = false), 1_500)!!.justLocked)
+    }
 }

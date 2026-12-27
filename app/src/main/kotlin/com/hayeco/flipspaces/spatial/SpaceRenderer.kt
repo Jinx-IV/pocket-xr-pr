@@ -262,6 +262,12 @@ private class PanelGl(var panel: SpacePanel, private val frames: PanelDrain, bro
     var pcBackSentMs: Long? = null
     @Volatile var tasksPending = false
 
+    /** Unreleased: its app is on its way to a new display ([SpaceRenderer.moveToNewDisplay]); no other size until it is there. GL thread. */
+    var moving = false
+
+    /** When its app was started on its display, or moved to a new one (uptime ms). GL thread. */
+    var settledFromMs = 0L
+
     /** 1.1.9: the window this one's app moved to when it went empty ([com.hayeco.flipspaces.core.spatial.SingleWindowApp]), else null. */
     var movedTo: Int? = null
 
@@ -2898,18 +2904,29 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
     }
 
     private fun resizeDisplays(nowMs: Long) {
-        for ((id, size) in resizeGate.due(nowMs) { panels[it]?.drewAtSize ?: true }) {
+        val moves = resizeGuard.moves
+        val hold = { id: Int ->
+            val p = panels[id]
+            p != null && (p.moving || (moves && nowMs - p.settledFromMs < com.hayeco.flipspaces.core.spatial.ResizeLockGuard.MOVE_AFTER_OPEN_MS))
+        }
+        for ((id, size) in resizeGate.due(nowMs, hold) { panels[it]?.drewAtSize ?: true }) {
             val p = panels[id] ?: continue
             val display = p.displayId ?: continue
             val (w, h) = size
             val dpi = resizeGate.appliedDpi(id)
             // 0.5.30: the size the app had before, for the relayout nudge ([com.hayeco.flipspaces.core.spatial.ResizeRelayout]).
             val before = com.hayeco.flipspaces.core.spatial.PanelDisplaySpec(p.width, p.height, p.dpi)
-            if (w != p.width || h != p.height) p.resize(w, h)
+            val newSize = w != p.width || h != p.height
+            if (newSize) p.resize(w, h)
             p.dpi = dpi
+            if (newSize && moves && p.panel.isApp && pointer.grabOn(id) == null) {
+                moveToNewDisplay(p, display, com.hayeco.flipspaces.core.spatial.PanelDisplaySpec(w, h, dpi))
+                continue
+            }
             val live = if (pointer.grabOn(id) != null) " (live, still held)" else ""
             val spec = com.hayeco.flipspaces.core.spatial.PanelDisplaySpec(w, h, dpi)
             Log.i(PANEL_TAG, "panel $id ${p.panel.label}: display $display resized to ${spec.line()}$live${if (wideView.isOn(p.panel.packageName)) ", Wide view on" else ""}${appDensity.smallestDp(p.panel.packageName)?.let { ", Fit video (its own %.0f dp smallest width)".format(java.util.Locale.ROOT, it) } ?: ""}")
+            if (newSize) resizeGuard.sent(nowMs)
             PanelHost.resize(display, w, h, dpi) { err -> if (err != null) problem = str(R.string.space_problem_resize, p.panel.label, err) }
             // 0.5.3: then onto the new reader at the new size (the host runs calls in order).
             PanelHost.setSurface(display, p.surface) { err -> if (err != null) problem = str(R.string.space_problem_resize, p.panel.label, err) }
@@ -2918,7 +2935,8 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             // 0.5.22: the new size is a configuration change for the app: read what it asks for after it.
             if (p.panel.isApp) shapeSoon(p, SHAPE_AFTER_LAUNCH_MS)
             // 0.5.23: after the release, that read also says whether the app took the size ([checkFit]).
-            if (p.panel.isApp && live.isEmpty()) {
+            // Not where a size change locks the phone: its relayout nudge is one.
+            if (p.panel.isApp && live.isEmpty() && !moves) {
                 p.fitArmed = true
                 p.fitNudges = 0
             }
@@ -2942,6 +2960,59 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         textSizeSettle.check(nowMs, { resizeGate.pending(it) || relayout.pending(it) }, { id -> panels[id]?.takeIf { it.displayId != null }?.framesOffered })?.let { seq ->
             Log.i(PANEL_TAG, "text size request $seq laid out")
             textSizeSettled(seq)
+        }
+    }
+
+    /** Whether this phone locks when a window's display changes size ([com.hayeco.flipspaces.core.spatial.ResizeLockGuard]). */
+    private val resizeGuard = PhoneLockLog.resizeGuard(context)
+
+    /**
+     * Unreleased (a vivo that locks whenever a window's display changes size): [p]'s app onto a new display of its new
+     * size, [spec], and the old display released. No relayout nudge follows: those are size changes too, and the app is
+     * given the new display's size as a whole. If the app can't be moved, its display is resized as on any other phone.
+     */
+    private fun moveToNewDisplay(p: PanelGl, from: Int, spec: com.hayeco.flipspaces.core.spatial.PanelDisplaySpec) {
+        val id = p.panel.id
+        val rate = askedRates[from] ?: ThermalGuard.FULL_FPS.toFloat()
+        val surface = p.surface
+        p.moving = true
+        p.fitArmed = false
+        relayout.forget(id)
+        Log.i(PANEL_TAG, "panel $id ${p.panel.label}: a new display for its new size, ${spec.line()}, in place of display $from")
+        resizeGuard.sent(SystemClock.uptimeMillis())
+        PanelHost.moveToNewDisplay(from, p.panel.label, spec.widthPx, spec.heightPx, surface, rate, spec.dpi) { made, _, gen ->
+            if (made != null) {
+                if (shutDown) {
+                    PanelHost.release(made)
+                    return@moveToNewDisplay
+                }
+                openDisplays += made
+                askedRates[made] = rate
+            }
+            onGl {
+                p.moving = false
+                val now = p.state as? PanelState.Showing
+                if (p.removed || now?.displayId != from || gen != liveGeneration) {
+                    // Closed, or the panel service was lost, meanwhile.
+                    if (made != null) closeDisplay(made)
+                    return@onGl
+                }
+                if (made == null) {
+                    PanelHost.resize(from, spec.widthPx, spec.heightPx, spec.dpi) { err -> if (err != null) problem = str(R.string.space_problem_resize, p.panel.label, err) }
+                    PanelHost.setSurface(from, surface) { err -> if (err != null) problem = str(R.string.space_problem_resize, p.panel.label, err) }
+                } else {
+                    val movedMs = SystemClock.uptimeMillis()
+                    // The lock, if this phone does that for a move too, comes after it.
+                    resizeGuard.sent(movedMs)
+                    p.state = now.copy(displayId = made)
+                    p.settledFromMs = movedMs
+                    p.tasksCheckedMs = 0L
+                    closeDisplay(from)
+                    if (focusedPanelId == id && !launcher.isOpen && !spaceKeepsKeys) PanelHost.focus(made, "its window's new display")
+                }
+                textSizeSettle.sent(id, p.framesOffered)
+                shapeSoon(p, SHAPE_AFTER_LAUNCH_MS)
+            }
         }
     }
 
@@ -4246,7 +4317,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
     private fun checkTasks(nowMs: Long) {
         for (p in panels.values) {
             val showing = p.state as? PanelState.Showing ?: continue
-            if (showing.appClosed || showing.paused || p.tasksPending || nowMs - p.tasksCheckedMs < TASKS_CHECK_MS) continue
+            if (showing.appClosed || showing.paused || p.moving || p.tasksPending || nowMs - p.tasksCheckedMs < TASKS_CHECK_MS) continue
             if (p.tasksCheckedMs == 0L) {
                 // First check after the display came up: the launch is still settling.
                 p.empty.launched(nowMs)
@@ -4258,7 +4329,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                 onGl {
                     p.tasksPending = false
                     val now = p.state as? PanelState.Showing ?: return@onGl
-                    if (p.removed || now.displayId != display || now.appClosed) return@onGl
+                    if (p.removed || p.moving || now.displayId != display || now.appClosed) return@onGl
                     if (p.empty.sample(tasks, SystemClock.uptimeMillis(), locked = phoneLocked())) {
                         // PC screens are separate windows of one package, never one app moved to a newer window (Mike's
                         // glasses, 19 Nov 2026: closing PC screen 1 said it "moved" to PC screen 2).
@@ -5283,6 +5354,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                 p.tasksCheckedMs = 0L
                 p.state = PanelState.Showing(id, error)
                 onGl {
+                    p.settledFromMs = SystemClock.uptimeMillis()
                     resizeGate.opened(p.panel.id, p.width, p.height, openDpi)
                     // 0.5.21: a size or density asked for while it opened goes through the gate now.
                     val s = displaySpec(p.panel, wideView.isOn(p.panel.packageName), p.appShape)
@@ -5306,8 +5378,12 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         PanelHost.release(id)
     }
 
+    /** The Space is over: a display made for a window after this is let go of at once ([moveToNewDisplay]). */
+    @Volatile private var shutDown = false
+
     /** Releases every panel display. Any thread; the activity calls it when it finishes. */
     fun shutdown() {
+        shutDown = true
         // 0.5.55: the render thread's hint session ends with the Space.
         boost?.closeSession()
         openDisplays.toList().forEach { PanelHost.release(it) }
