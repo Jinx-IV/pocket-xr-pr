@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">I Flip chiusi restano nello Space</string>
     <string name="whats_new_folded_flip_body">Su un telefono chiuso che duplica soltanto, aprire un\'app non riporta più gli occhiali alla duplicazione. Se il tracciamento della testa ha bisogno dell\'accesso USB, ora c\'è un pulsante apposito.</string>
     <string name="whats_new_folded_flip_tried">Segnalato da un tester con un Galaxy Z Flip 6. Non ancora provato su quel telefono.</string>
+    <string name="whats_new_fewer_crashes_title">Meno arresti e blocchi</string>
+    <string name="whats_new_fewer_crashes_body">Alcune notifiche su Android 17, o la chiusura di uno schermo del PC, potevano far chiudere Pocket XR. Non dovrebbe più succedere.</string>
+    <string name="whats_new_fewer_crashes_tried">Dai report sugli arresti anomali di Google Play. Non ancora provato su un telefono.</string>
     <string name="whats_new_helper_restart_title">Le finestre si riempiono di nuovo dopo lo sblocco</string>
     <string name="whats_new_helper_restart_body">L\'helper di Pocket XR poteva fermarsi quando il telefono veniva bloccato o sbloccato, e le finestre delle app restavano vuote. Ora dovrebbe riavviarsi da solo. Se non ci riesce, Pocket XR te lo dice.</string>
     <string name="whats_new_helper_restart_tried">Segnalato da un tester con un Galaxy S23 Ultra. Non ancora provato su un telefono.</string>

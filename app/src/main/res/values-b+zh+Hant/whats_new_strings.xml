@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">摺疊的 Flip 手機會留在 Space 中</string>
     <string name="whats_new_folded_flip_body">在摺疊且只能鏡像的手機上，開啟 App 不再讓眼鏡回到鏡像。如果頭部追蹤需要 USB 存取權限，現在會有一個按鈕。</string>
     <string name="whats_new_folded_flip_tried">由一位 Galaxy Z Flip 6 測試者回報。尚未在該手機上試過。</string>
+    <string name="whats_new_fewer_crashes_title">當機和卡住更少</string>
+    <string name="whats_new_fewer_crashes_body">Android 17 上的某些通知，或關閉電腦螢幕時，可能會讓 Pocket XR 結束。現在應該不會再發生。</string>
+    <string name="whats_new_fewer_crashes_tried">來自 Google Play 的當機報告。尚未在手機上試過。</string>
     <string name="whats_new_helper_restart_title">解鎖手機後視窗會重新顯示內容</string>
     <string name="whats_new_helper_restart_body">手機鎖定或解鎖時，Pocket XR 小幫手可能會停止，App 視窗會一直空白。現在它應該會自動重新啟動。如果無法啟動，Pocket XR 會告訴你。</string>
     <string name="whats_new_helper_restart_tried">由使用 Galaxy S23 Ultra 的測試者回報。尚未在手機上試過。</string>

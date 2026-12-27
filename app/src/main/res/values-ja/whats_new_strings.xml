@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">閉じた Flip でも Space のまま</string>
     <string name="whats_new_folded_flip_body">ミラーリングのみのスマホを閉じた状態でアプリを開いても、グラスがミラーリングに戻らなくなりました。ヘッドトラッキングに USB アクセスが必要なときは、専用のボタンが出ます。</string>
     <string name="whats_new_folded_flip_tried">Galaxy Z Flip 6 のテスターからの報告。その機種ではまだ試していません。</string>
+    <string name="whats_new_fewer_crashes_title">クラッシュとフリーズを減らしました</string>
+    <string name="whats_new_fewer_crashes_body">Android 17 の一部の通知や、PC 画面を閉じたときに、Pocket XR が終了することがありました。今後は起きないはずです。</string>
+    <string name="whats_new_fewer_crashes_tried">Google Play のクラッシュレポートから。スマートフォンではまだ試していません。</string>
     <string name="whats_new_helper_restart_title">ロック解除後にウィンドウの中身が戻ります</string>
     <string name="whats_new_helper_restart_body">スマートフォンのロックや解除のときに Pocket XR のヘルパーが止まり、アプリのウィンドウが空のままになることがありました。今後は自動で再起動するはずです。できないときは Pocket XR がお知らせします。</string>
     <string name="whats_new_helper_restart_tried">Galaxy S23 Ultra のテスターからの報告。スマートフォンではまだ試していません。</string>

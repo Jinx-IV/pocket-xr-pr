@@ -2,7 +2,7 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 1.9.4: Fewer crashes and freezes
 
 - **Fewer crashes and freezes.** From Google Play's crash reports. Pocket XR should no longer close when another app's
   notification can't be read on Android 17, when a helper command is cut short, or when a PC screen gets sound before its
