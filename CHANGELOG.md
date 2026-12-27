@@ -2,6 +2,13 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- **The "Back might close" question should show all of its text and all three buttons.** The end of its text was cut off
+  and its Close window button was never drawn. The text now shrinks or takes a second line to fit. The other messages
+  shown over a window fit their text the same way. Found in a video from Anton Kravchenko, in Russian, but English was
+  cut off too. Not tried on glasses yet.
+
 ## 1.9.4: Fewer crashes and unwanted phone locks
 
 - **Fewer crashes and freezes.** From Google Play's crash reports. Pocket XR should no longer close when another app's

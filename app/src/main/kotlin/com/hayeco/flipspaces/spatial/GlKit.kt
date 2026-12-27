@@ -958,6 +958,23 @@ internal class LabelTexture(private val width: Int, private val height: Int) {
         GLES30.glGenerateMipmap(GLES30.GL_TEXTURE_2D)
     }
 
+    private var detail: String? = null
+    private var detailLines = com.hayeco.flipspaces.core.spatial.TextFit.Lines(emptyList(), 0f)
+
+    /** A card's detail line, centred on one or two rows that fit ([com.hayeco.flipspaces.core.spatial.CardText]). */
+    fun setCardDetail(text: String, foreground: Int) {
+        // Called every frame while a card is up: measured only when the text changes.
+        if (text != detail) {
+            paint.typeface = com.hayeco.flipspaces.ui.LookType.regular
+            detailLines = com.hayeco.flipspaces.core.spatial.CardText.detail(text) { s, px ->
+                paint.textSize = px
+                paint.measureText(s)
+            }
+            detail = text
+        }
+        set(detailLines.lines, android.graphics.Color.TRANSPARENT, foreground, detailLines.size, centred = true)
+    }
+
     /** How many lines [lines] take at [textPx] in regular type once wrapped to this texture's width, as [set] draws them. */
     fun rows(lines: List<String>, textPx: Float): Int {
         paint.typeface = com.hayeco.flipspaces.ui.LookType.regular
