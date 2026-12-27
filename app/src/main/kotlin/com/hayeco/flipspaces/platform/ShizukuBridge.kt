@@ -65,7 +65,8 @@ object ShizukuBridge {
         val exit = try {
             ShellCapture.waitForExit(timeoutMs, POLL_MS, SystemClock::uptimeMillis, Thread::sleep) { process.exitValue() }
         } catch (e: InterruptedException) {
-            process.destroy()
+            // Shizuku's own destroy can throw a NullPointerException, which closed the app (Play crash reports).
+            runCatching { process.destroy() }
             throw e
         }
         if (exit == null) runCatching { process.destroy() }
