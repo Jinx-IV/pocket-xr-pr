@@ -71,14 +71,29 @@ class NotesListener : NotificationListenerService() {
     private class Row(val key: String, val app: String, val pkg: String, val title: String, val text: String, val posted: Long, val clearable: Boolean)
 
     private fun row(sbn: StatusBarNotification): Row? {
-        val e = sbn.notification.extras
-        val title = e.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
-        val text = (e.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: e.getCharSequence(Notification.EXTRA_TEXT))?.toString().orEmpty()
+        val (title, text) = words(sbn)
         if (title.isBlank() && text.isBlank()) return null
         val pm = packageManager
         val app = runCatching { pm.getApplicationLabel(pm.getApplicationInfo(sbn.packageName, 0)).toString() }.getOrDefault(sbn.packageName)
         return Row(sbn.key, app, sbn.packageName, title, text, sbn.postTime, sbn.isClearable)
     }
+
+    /**
+     * The title and text. The extras are unpacked on the first read, and Play's crash reports from Android 17 (Galaxy
+     * phones, Dec 2026) show that failing for some notifications: "Duplicate key in ArrayMap", which closed the app.
+     * Such a notification is shown with its ticker text, or left out if it has none; the others are not affected.
+     */
+    private fun words(sbn: StatusBarNotification): Pair<String, String> = try {
+        val e = sbn.notification.extras
+        val text = e.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: e.getCharSequence(Notification.EXTRA_TEXT)
+        e.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty() to text?.toString().orEmpty()
+    } catch (e: RuntimeException) {
+        if (unreadable.add(sbn.packageName)) Log.w(TAG, "a notification from ${sbn.packageName} could not be read: $e")
+        "" to sbn.notification.tickerText?.toString().orEmpty()
+    }
+
+    /** Apps whose notifications could not be read, so each is logged once. Read from binder threads too ([rows]). */
+    private val unreadable = java.util.Collections.synchronizedSet(HashSet<String>())
 
     companion object {
         private const val TAG = "PocketXrAddonNotes"

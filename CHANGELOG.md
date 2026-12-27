@@ -2,6 +2,13 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- **Fewer crashes and freezes.** From Google Play's crash reports. Pocket XR should no longer close when another app's
+  notification can't be read on Android 17, when a helper command is cut short, or when a PC screen gets sound before its
+  audio is ready. Closing a PC screen while a picture is still arriving should no longer crash either. The once a second
+  tracking log no longer runs where a slow USB answer from Android could freeze the app. Not tried on a phone yet.
+
 ## 1.9.3: Windows should fill again after you unlock the phone
 
 - **The Pocket XR helper should start again by itself.** It could stop when the phone was locked or unlocked, and app

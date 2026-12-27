@@ -208,6 +208,9 @@ public class AndroidAudioRenderer implements AudioRenderer {
 
     @Override
     public void playDecodedAudio(short[] audioData) {
+        // Pocket XR: sound came with no track to play it on (Play crash report, 1.9.0, XREAL Aura). It is dropped.
+        AudioTrack track = this.track;
+        if (track == null) return;
         long now = android.os.SystemClock.uptimeMillis();
         for (short v : audioData) { int a = Math.abs((int) v); if (a > peak) peak = a; }
         if (peakSinceMs == 0) peakSinceMs = now;
@@ -227,6 +230,7 @@ public class AndroidAudioRenderer implements AudioRenderer {
                 try {
                     AudioTrack old = track;
                     track = createAudioTrack(channelConfigUsed, sampleRateUsed, largeBufferSize, false);
+                    this.track = track;
                     track.play();
                     lowLatencyUsed = false;
                     old.pause();
@@ -275,6 +279,7 @@ public class AndroidAudioRenderer implements AudioRenderer {
 
     @Override
     public void cleanup() {
+        if (track == null) return;
         // Immediately drop all pending data
         track.pause();
         track.flush();

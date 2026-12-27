@@ -1409,9 +1409,19 @@ object HeadTracker {
         lastSampleHostNs = 0L
     }
 
+    private val beatBusy = AtomicBoolean(false)
+    private val beatThread by lazy {
+        java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "PocketXR-tracking-line").apply { isDaemon = true } }
+    }
+
     private val beatTick = object : Runnable {
         override fun run() {
-            runCatching { logBeat() }.onFailure { Log.w(TRACK_TAG, "tracking line failed: ${it.javaClass.simpleName}: ${it.message}") }
+            // Off the main thread: the line reads the USB list from Android, and a OnePlus 12 on Android 17 waited there
+            // until Android called the app frozen (Play, 1.9.0). A line still waiting skips the next ones.
+            if (beatBusy.compareAndSet(false, true)) beatThread.execute {
+                runCatching { logBeat() }.onFailure { Log.w(TRACK_TAG, "tracking line failed: ${it.javaClass.simpleName}: ${it.message}") }
+                beatBusy.set(false)
+            }
             graceHandler.postDelayed(this, BEAT_MS)
         }
     }
