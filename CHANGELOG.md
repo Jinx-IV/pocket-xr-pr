@@ -2,6 +2,13 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- **The top of the trackpad's Menu should show all of its text.** The line that says to plug in your glasses takes two
+  lines in Russian and German and the second one was cut off. At a larger text size every language was, and so were the
+  labels of the round buttons and the window layouts. They now make room for their text. Reported by Anton Kravchenko.
+  Checked in every language up to twice the usual text size, but not on a phone yet.
+
 ## 1.9.5: The whole Back question, and wrong text sizes after Wide view
 
 - **The "Back might close" question should show all of its text and all three buttons.** The end of its text was cut off
