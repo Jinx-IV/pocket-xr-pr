@@ -1185,6 +1185,7 @@
     <string name="spatial_card_close_window">关闭窗口</string>
     <string name="spatial_wide_view">宽屏视图</string>
     <string name="spatial_wide_view_tip">“宽屏视图”会给此应用一个横向屏幕。有些应用的布局可能不理想；再点一次即可关闭。</string>
+    <string name="spatial_stale_density_hint">如果文字大小不对，请按此窗口上方的圆形箭头重新启动应用。</string>
     <string name="spatial_wide_view_cannot_disable">此应用只能横向运行，因此“宽屏视图”会保持开启。</string>
     <string name="spatial_fix_open_shizuku">打开 Shizuku</string>
     <string name="spatial_fix_allow_shizuku">在 Shizuku 中允许 Pocket XR</string>

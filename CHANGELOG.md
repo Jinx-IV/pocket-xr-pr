@@ -8,6 +8,11 @@ Each release lists what changed for people using Pocket XR. Versions follow [sem
   and its Close window button was never drawn. The text now shrinks or takes a second line to fit. The other messages
   shown over a window fit their text the same way. Found in a video from Anton Kravchenko, in Russian, but English was
   cut off too. Not tried on glasses yet.
+- **A way to put right text that is the wrong size after Wide view.** In the same video YouTube's titles beside the player
+  were about twice their usual size and broke in the middle of words. YouTube probably keeps the size from before Wide
+  view was turned on. That isn't proven and hasn't been seen on another phone yet. After a big change Pocket XR now says
+  to press the round arrow above the window, and that then closes the app fully before it starts again. It goes back to
+  the app's first page. Not tried on a phone or glasses yet.
 
 ## 1.9.4: Fewer crashes and unwanted phone locks
 

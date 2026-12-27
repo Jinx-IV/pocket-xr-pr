@@ -886,12 +886,24 @@ object PanelHost {
         }
     }
 
-    /** 0.5.21: the window's Refresh: the app's activity started anew on [displayId] with its task cleared. */
-    fun refresh(displayId: Int, label: String, packageName: String, activityName: String, done: (String?) -> Unit) {
+    /** After a task is closed, before its app is started again: Android ends the process in this time. */
+    private const val CLOSE_SETTLE_MS = 400L
+
+    /**
+     * 0.5.21: the window's Refresh: the app's activity started anew on [displayId] with its task cleared. [closeFirst]: its
+     * task there is closed before, so that Android can end the app's process ([com.hayeco.flipspaces.core.spatial.StaleDensity]);
+     * if that fails the app is refreshed as usual.
+     */
+    fun refresh(displayId: Int, label: String, packageName: String, activityName: String, closeFirst: Boolean = false, done: (String?) -> Unit) {
         calls.execute {
             val h = host ?: return@execute done(notConnected())
             val gen = generation
             val landing = landingWatch(h, packageName, false)
+            if (closeFirst) {
+                val reply = runCatching { h.closeApp(displayId, packageName) }.getOrElse { "failed: ${it.javaClass.simpleName}: ${it.message}" }
+                Log.i(PANEL_TAG, "refresh $label: closed first: $reply")
+                Thread.sleep(CLOSE_SETTLE_MS)
+            }
             val err = runCatching { h.refresh(displayId, packageName, activityName) }.getOrElse { "${it.javaClass.simpleName}: ${it.message}" }
             Log.i(PANEL_TAG, "refresh $label on display $displayId: ${err ?: "started anew"}")
             if (err == null) followLanding(landing, displayId, label, gen)

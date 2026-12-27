@@ -1185,6 +1185,7 @@
     <string name="spatial_card_close_window">ウィンドウを閉じる</string>
     <string name="spatial_wide_view">ワイド表示</string>
     <string name="spatial_wide_view_tip">ワイド表示では、このアプリに横向きの画面を割り当てます。うまくレイアウトされないアプリもあります。もう一度タップするとオフになります。</string>
+    <string name="spatial_stale_density_hint">文字の大きさがおかしいときは、このウィンドウの上の丸い矢印を押してアプリを開き直してください。</string>
     <string name="spatial_wide_view_cannot_disable">このアプリは横向きでしか動作しないため、ワイド表示はオンのままです。</string>
     <string name="spatial_fix_open_shizuku">Shizuku を開く</string>
     <string name="spatial_fix_allow_shizuku">Shizuku で Pocket XR を許可</string>

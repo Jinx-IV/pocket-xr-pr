@@ -157,6 +157,17 @@ private class PanelGl(var panel: SpacePanel, private val frames: PanelDrain, bro
     var notice: String? = null
     var noticeUntilMs = 0L
 
+    /** A second notice, shown once the first has gone. */
+    var noticeNext: String? = null
+
+    /** The display's density when the app was last started here ([com.hayeco.flipspaces.core.spatial.StaleDensity]); 0 before that. */
+    var startedDpi = 0
+
+    fun appLaunched(nowMs: Long) {
+        empty.launched(nowMs)
+        startedDpi = dpi
+    }
+
     /** PC screens: [streamLive] when last drawn, so a stream (re)starting shows the window's name. */
     var streamWasLive = false
 
@@ -3584,15 +3595,18 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         val p = panels[id] ?: return
         val display = p.displayId ?: return
         val label = p.panel.label
+        val startedDpi = p.startedDpi
+        // Never Pocket XR's own windows: their process is this one.
+        val closeFirst = p.panel.packageName != context.packageName && com.hayeco.flipspaces.core.spatial.StaleDensity.stale(startedDpi, p.dpi)
         val now = SystemClock.uptimeMillis()
         (p.state as? PanelState.Showing)?.let { showing ->
             p.state = showing.copy(appClosed = false)
-            p.empty.launched(now)
+            p.appLaunched(now)
             p.tasksCheckedMs = now
         }
         p.ask = null
-        Log.i(PANEL_TAG, "panel $id $label: Refresh from its window controls")
-        PanelHost.refresh(display, label, p.panel.packageName, p.panel.activityName) { err ->
+        Log.i(PANEL_TAG, "panel $id $label: Refresh from its window controls" + if (closeFirst) "; it was started at $startedDpi dpi and is at ${p.dpi} now, so its task is closed first" else "")
+        PanelHost.refresh(display, label, p.panel.packageName, p.panel.activityName, closeFirst) { err ->
             if (err != null) onGl { problem = str(R.string.space_problem_refreshing, label, err) }
         }
     }
@@ -3625,7 +3639,14 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         Log.i(PANEL_TAG, "panel $id ${p.panel.label}: Wide view ${if (t.on) "on" else "off"} (remembered for $pkg): the window %.1f by %.1f degrees, its display %s; %s".format(
             java.util.Locale.ROOT, next.widthDeg, next.heightDeg, spec.line(), p.appShape?.line() ?: "what the app asks for is read in a moment",
         ))
-        if (t.tip) showNotice(p, com.hayeco.flipspaces.core.spatial.WideView.TIP, now)
+        val hint = com.hayeco.flipspaces.core.spatial.StaleDensity.HINT.takeIf { com.hayeco.flipspaces.core.spatial.StaleDensity.stale(p.startedDpi, spec.dpi) }
+        if (hint != null) Log.i(PANEL_TAG, "panel $id ${p.panel.label}: started at ${p.startedDpi} dpi, now ${spec.dpi}; the Refresh hint is shown")
+        if (t.tip) {
+            showNotice(p, com.hayeco.flipspaces.core.spatial.WideView.TIP, now)
+            p.noticeNext = hint
+        } else if (hint != null) {
+            showNotice(p, hint, now)
+        }
         setLayout(layout.replace(next), commit = true)
         // Read what the app does at its new size once it has laid out again.
         p.shapeAskedMs = now - SHAPE_EVERY_MS + SHAPE_AFTER_TOGGLE_MS
@@ -3634,6 +3655,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
 
     private fun showNotice(p: PanelGl, text: String, nowMs: Long) {
         p.notice = text
+        p.noticeNext = null
         p.noticeUntilMs = nowMs + com.hayeco.flipspaces.core.spatial.WideView.NOTICE_MS
     }
 
@@ -4160,7 +4182,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         p.panel = next
         if (SpaceSession.focusKept?.panelId == next.id) SpaceSession.focusKept = com.hayeco.flipspaces.core.spatial.FocusedWindow.keep(next)
         p.state = showing.copy(appClosed = false)
-        p.empty.launched(now)
+        p.appLaunched(now)
         p.tasksCheckedMs = now
         setLayout(layout.replace(next), commit = true)
         PanelHost.relaunch(showing.displayId, app.label, app.packageName, app.activityName) { err ->
@@ -4177,7 +4199,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
         crashes.remove(p.panel.id)
         SpaceSession.crashedApps.remove(p.panel.packageName)
         p.state = showing.copy(appClosed = false)
-        p.empty.launched(now)
+        p.appLaunched(now)
         p.tasksCheckedMs = now
         // 0.5.24: an app that closed is reopened at a sane size.
         val (capped, why) = com.hayeco.flipspaces.core.spatial.ReopenCap.cap(p.panel, wideView.isOn(p.panel.packageName), appDensity.smallestDp(p.panel.packageName))
@@ -4321,7 +4343,9 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
             if (showing.appClosed || showing.paused || p.moving || p.tasksPending || nowMs - p.tasksCheckedMs < TASKS_CHECK_MS) continue
             if (p.tasksCheckedMs == 0L) {
                 // First check after the display came up: the launch is still settling.
+                // An app moved to a new display ([moveToNewDisplay]) comes here too and was not started again: it keeps its density.
                 p.empty.launched(nowMs)
+                if (p.startedDpi == 0) p.startedDpi = p.dpi
             }
             p.tasksCheckedMs = nowMs
             p.tasksPending = true
@@ -5352,6 +5376,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                 }
                 openDisplays += id
                 liveGeneration = gen
+                p.startedDpi = 0
                 p.tasksCheckedMs = 0L
                 p.state = PanelState.Showing(id, error)
                 onGl {
@@ -5676,6 +5701,7 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                 drawOn(offerRect(panel), viewProj, p.banner.id, 1f)
             }
             // 0.5.21: Wide view's tip, or why it cannot turn off, for 4 s.
+            if (nowMs >= p.noticeUntilMs) p.noticeNext?.let { showNotice(p, it, nowMs) }
             p.notice?.takeIf { card == null && p.offer == null && nowMs < p.noticeUntilMs }?.let { notice ->
                 p.banner.set(listOf(notice), Look.GLASS_RAISED, Look.INK, 26f)
                 drawOn(offerRect(panel), viewProj, p.banner.id, 1f)

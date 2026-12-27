@@ -1205,6 +1205,7 @@
     <string name="spatial_card_close_window">Chiudi finestra</string>
     <string name="spatial_wide_view">Vista larga</string>
     <string name="spatial_wide_view_tip">Vista larga dà a questa app uno schermo orizzontale. Alcune app non si dispongono bene; tocca di nuovo per disattivarla.</string>
+    <string name="spatial_stale_density_hint">Se il testo ha dimensioni sbagliate, premi la freccia rotonda sopra questa finestra per riavviare l\'app.</string>
     <string name="spatial_wide_view_cannot_disable">Questa app funziona solo in orizzontale, quindi Vista larga resta attiva.</string>
     <string name="spatial_fix_open_shizuku">Apri Shizuku</string>
     <string name="spatial_fix_allow_shizuku">Consenti Pocket XR in Shizuku</string>

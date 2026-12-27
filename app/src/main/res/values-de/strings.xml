@@ -1195,6 +1195,7 @@
     <string name="spatial_card_close_window">Fenster schließen</string>
     <string name="spatial_wide_view">Breitbild</string>
     <string name="spatial_wide_view_tip">Breitbild gibt dieser App einen Bildschirm im Querformat. Manche Apps sehen damit nicht gut aus; tippe erneut, um es auszuschalten.</string>
+    <string name="spatial_stale_density_hint">Wenn Text die falsche Größe hat, drücke den runden Pfeil über diesem Fenster, um die App neu zu starten.</string>
     <string name="spatial_wide_view_cannot_disable">Diese App läuft nur im Querformat, daher bleibt Breitbild an.</string>
     <string name="spatial_fix_open_shizuku">Shizuku öffnen</string>
     <string name="spatial_fix_allow_shizuku">Pocket XR in Shizuku erlauben</string>

@@ -1205,6 +1205,7 @@
     <string name="spatial_card_close_window">Fermer la fenêtre</string>
     <string name="spatial_wide_view">Vue large</string>
     <string name="spatial_wide_view_tip">Vue large donne à cette app un écran en paysage. Certaines apps s\'affichent mal ; touchez à nouveau pour la désactiver.</string>
+    <string name="spatial_stale_density_hint">Si le texte n\'a pas la bonne taille, touchez la flèche ronde au-dessus de cette fenêtre pour relancer l\'app.</string>
     <string name="spatial_wide_view_cannot_disable">Cette app ne fonctionne qu\'en paysage, Vue large reste donc activée.</string>
     <string name="spatial_fix_open_shizuku">Ouvrir Shizuku</string>
     <string name="spatial_fix_allow_shizuku">Autoriser Pocket XR dans Shizuku</string>
