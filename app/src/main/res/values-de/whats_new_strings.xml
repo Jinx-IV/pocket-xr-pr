@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Zugeklappte Flip-Handys bleiben im Space</string>
     <string name="whats_new_folded_flip_body">Auf einem zugeklappten Handy, das nur spiegelt, schickt das Öffnen einer App die Brille nicht mehr zurück zum Spiegeln. Braucht das Head-Tracking USB-Zugriff, gibt es jetzt eine Taste dafür.</string>
     <string name="whats_new_folded_flip_tried">Gemeldet von einem Tester mit Galaxy Z Flip 6. Auf diesem Handy noch nicht getestet.</string>
+    <string name="whats_new_one_usb_network_title">Kopf-Tracking auf mehr XREAL One Brillen</string>
+    <string name="whats_new_one_usb_network_body">Manche One Brillen starten mit ausgeschaltetem USB-Netzwerk, daher drehten sich die Fenster mit deinem Kopf. Pocket XR bittet sie jetzt bei jedem Anschließen, es einzuschalten. Erlaube den USB-Zugriff, wenn Android fragt.</string>
+    <string name="whats_new_one_usb_network_tried">Funktionierte in einem Test-Build bei einem Tester mit Pixel 9 Pro und One. Das Einschalten bei jedem Anschließen ist noch nicht auf einer Brille getestet.</string>
     <string name="whats_new_new_phone_helper_title">Helfer-Einrichtung beginnt beim richtigen Schritt</string>
     <string name="whats_new_new_phone_helper_body">Auf einem Handy, auf dem die Entwickleroptionen noch nie an waren, wurde dieser Schritt übersprungen und die Einrichtung blieb beim Koppeln hängen. Jetzt sollte sich zuerst die Seite mit der Buildnummer öffnen.</string>
     <string name="whats_new_new_phone_helper_tried">Gefunden in Logs von einem XREAL Beam Pro. Noch nicht auf einem Handy getestet.</string>

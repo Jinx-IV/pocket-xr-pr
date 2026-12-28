@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Сложенные Flip остаются в Space</string>
     <string name="whats_new_folded_flip_body">На сложенном телефоне, который только дублирует экран, открытие приложения больше не возвращает очки к дублированию. Если отслеживанию головы нужен доступ по USB, теперь для этого есть кнопка.</string>
     <string name="whats_new_folded_flip_tried">Сообщил тестер с Galaxy Z Flip 6. На этом телефоне ещё не проверено.</string>
+    <string name="whats_new_one_usb_network_title">Отслеживание головы на большем числе очков XREAL One</string>
+    <string name="whats_new_one_usb_network_body">Некоторые очки One запускаются с выключенной USB-сетью, поэтому окна поворачивались вместе с головой. Теперь Pocket XR просит включить её при каждом подключении. Разрешите доступ к USB, когда Android спросит.</string>
+    <string name="whats_new_one_usb_network_tried">В тестовой сборке заработало у тестировщика с Pixel 9 Pro и One. Запрос при каждом подключении на очках ещё не проверен.</string>
     <string name="whats_new_new_phone_helper_title">Настройка помощника начинается с нужного шага</string>
     <string name="whats_new_new_phone_helper_body">На телефоне, где параметры разработчика ни разу не включали, настройка пропускала этот шаг и застревала на сопряжении. Теперь сначала должна открываться страница с номером сборки.</string>
     <string name="whats_new_new_phone_helper_tried">Найдено в журналах XREAL Beam Pro. На телефоне ещё не проверено.</string>

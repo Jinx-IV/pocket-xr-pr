@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Los Flip plegados se quedan en el Space</string>
     <string name="whats_new_folded_flip_body">En un teléfono plegado que solo duplica, abrir una app ya no devuelve las gafas a la duplicación. Si el seguimiento de cabeza necesita acceso USB, ahora hay un botón para ello.</string>
     <string name="whats_new_folded_flip_tried">Informado por un tester con un Galaxy Z Flip 6. Aún no probado en ese teléfono.</string>
+    <string name="whats_new_one_usb_network_title">Seguimiento de cabeza en más gafas XREAL One</string>
+    <string name="whats_new_one_usb_network_body">Algunas gafas One arrancan con la red USB apagada, así que las ventanas giraban con tu cabeza. Ahora Pocket XR les pide que la activen cada vez que las conectas. Permite el acceso USB cuando Android lo pida.</string>
+    <string name="whats_new_one_usb_network_tried">Funcionó en una versión de prueba con un tester con un Pixel 9 Pro y unas One. Pedirlo en cada conexión aún no se ha probado en las gafas.</string>
     <string name="whats_new_new_phone_helper_title">La configuración del asistente empieza por el paso correcto</string>
     <string name="whats_new_new_phone_helper_body">En un teléfono donde nunca se habían activado las opciones de desarrollador, la configuración se saltaba ese paso y se quedaba atascada en la vinculación. Ahora debería abrir primero la página con el Número de compilación.</string>
     <string name="whats_new_new_phone_helper_tried">Detectado en los registros de un XREAL Beam Pro. Aún no se ha probado en un teléfono.</string>

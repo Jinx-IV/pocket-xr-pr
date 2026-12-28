@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">I Flip chiusi restano nello Space</string>
     <string name="whats_new_folded_flip_body">Su un telefono chiuso che duplica soltanto, aprire un\'app non riporta più gli occhiali alla duplicazione. Se il tracciamento della testa ha bisogno dell\'accesso USB, ora c\'è un pulsante apposito.</string>
     <string name="whats_new_folded_flip_tried">Segnalato da un tester con un Galaxy Z Flip 6. Non ancora provato su quel telefono.</string>
+    <string name="whats_new_one_usb_network_title">Tracciamento della testa su più occhiali XREAL One</string>
+    <string name="whats_new_one_usb_network_body">Alcuni occhiali One partono con la rete USB disattivata, quindi le finestre giravano con la testa. Ora Pocket XR chiede loro di attivarla ogni volta che li colleghi. Consenti l\'accesso USB quando Android lo chiede.</string>
+    <string name="whats_new_one_usb_network_tried">Ha funzionato in una build di prova per un tester con un Pixel 9 Pro e gli One. La richiesta a ogni collegamento non è ancora stata provata sugli occhiali.</string>
     <string name="whats_new_new_phone_helper_title">La configurazione dell\'helper parte dal passo giusto</string>
     <string name="whats_new_new_phone_helper_body">Su un telefono dove le Opzioni sviluppatore non erano mai state attivate, la configurazione saltava quel passo e si bloccava all\'accoppiamento. Ora dovrebbe aprire prima la pagina con il Numero build.</string>
     <string name="whats_new_new_phone_helper_tried">Trovato nei log di un XREAL Beam Pro. Non ancora provato su un telefono.</string>
