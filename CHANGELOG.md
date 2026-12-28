@@ -2,12 +2,91 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
-## 1.9.1: Send logs opens your email app again
+## Unreleased
+
+- **The top of the trackpad's Menu should show all of its text.** The line that says to plug in your glasses takes two
+  lines in Russian and German and the second one was cut off. At a larger text size every language was, and so were the
+  labels of the round buttons and the window layouts. They now make room for their text. Reported by Anton Kravchenko.
+  Checked in every language up to twice the usual text size, but not on a phone yet.
+
+## 1.9.5: The whole Back question, and wrong text sizes after Wide view
+
+- **The "Back might close" question should show all of its text and all three buttons.** The end of its text was cut off
+  and its Close window button was never drawn. The text now shrinks or takes a second line to fit. The other messages
+  shown over a window fit their text the same way. Found in a video from Anton Kravchenko, in Russian, but English was
+  cut off too. Not tried on glasses yet.
+- **A way to put right text that is the wrong size after Wide view.** In the same video YouTube's titles beside the player
+  were about twice their usual size and broke in the middle of words. YouTube probably keeps the size from before Wide
+  view was turned on. That isn't proven and hasn't been seen on another phone yet. After a big change Pocket XR now says
+  to press the round arrow above the window, and that then closes the app fully before it starts again. It goes back to
+  the app's first page. Not tried on a phone or glasses yet.
+
+## 1.9.4: Fewer crashes and unwanted phone locks
+
+- **Fewer crashes and freezes.** From Google Play's crash reports. Pocket XR should no longer close when another app's
+  notification can't be read on Android 17, when a helper command is cut short, or when a PC screen gets sound before its
+  audio is ready. Closing a PC screen while a picture is still arriving should no longer crash either. The once a second
+  tracking log no longer runs where a slow USB answer from Android could freeze the app. Not tried on a phone yet.
+- **The phone should no longer lock when a window changes size.** On a vivo phone with Android 17 the logs showed the
+  phone locking within a second of almost every size change. There Pocket XR now gives the window a new display of the
+  right size and moves the app to it. Other phones change over only if they lock the same way twice, and stay as they are
+  otherwise. Reported by Anton Kravchenko. Why that phone locks isn't known, and this hasn't been tried on one yet.
+- **Send logs includes the phone's text size and display size.** It helps find out why a layout looks wrong.
+
+## 1.9.3: Windows should fill again after you unlock the phone
+
+- **The Pocket XR helper should start again by itself.** It could stop when the phone was locked or unlocked, and app
+  windows then stayed empty until you started it from the settings. Pocket XR now starts it again. If it can't, the
+  trackpad offers Start helper. With the phone locked and no Space open it waits until you unlock, so locking still puts
+  everything to sleep. Reported by a tester with a Galaxy S23 Ultra. Not tried on a phone yet.
+- **Unlock the phone from the trackpad.** When the phone is locked the trackpad says so at the top, with an Unlock phone
+  button. Before, that was only in the Menu. Reported by the same tester. Not tried on a phone yet.
+- **Send logs now records when the phone locked and why.** It helps find out why a phone locks while the Space is open. It
+  doesn't stop the lock. For a tester with a vivo phone.
+- **PC VR says when Windows is blocking it.** With Smart App Control on, Windows won't load ALVR's files because they
+  aren't signed, and the glasses stayed in the lobby with no reason. The PC helper now checks for this and both it and
+  the glasses say so. It needs the next PC helper too. It doesn't make PC VR work with Smart App Control on. Found from a
+  report by a tester with an XREAL Aura. Not tried on glasses yet.
+- **The hand cursor should move more evenly on a hot phone.** When a phone gets hot Pocket XR moves hand tracking from its
+  graphics chip to its processor, and a moving hand's cursor then followed in uneven steps. It now looks for a second hand
+  only once a second there while it follows the first, and evens out pictures that arrive late. So a second hand can take
+  about a second to appear on a hot phone. Nothing changes while hand tracking runs on the graphics chip. For John Davis,
+  whose hands were a little jittery on a Galaxy S20 FE 5G. Heat is the likely cause there but not proven. Not tried on
+  glasses yet.
+
+## 1.9.2: Hold to right click a PC screen, and hand tracking on Android 11
+
+- **Pinch and hold for a right click on a PC screen.** Hold a pinch or a finger still on a PC screen for 0.8 seconds. A
+  ring fills up and letting go right clicks. A quick tap still clicks and moving still drags. A real mouse works as before.
+  A two finger tap on a PC screen in the Space right clicks too, where it used to click left. Made by Jinx-IV, who tried
+  the pinch and hold on an XREAL Aura with a Windows PC. The two finger tap and the longer click it now sends have not been
+  tried on glasses yet.
+- **Bluetooth controllers come back after they sleep, on the XREAL Aura's puck.** Some controllers connected again but did
+  nothing until Bluetooth was turned off and on. The Pocket XR helper now does that for you when the controller goes to
+  sleep, unless Bluetooth audio is playing or another controller is in use. Other Bluetooth devices on the puck drop for a
+  moment when it does. Only on Android XR devices, never on phones. Made by Jinx-IV, who tried it on the puck. Our changes
+  on top have not been tried on it yet.
+- **The helper is easier to set up on the XREAL Aura's puck.** The Pocket XR helper has a row on the home screen there.
+  Settings opens beside Pocket XR and you type the pairing code straight into Pocket XR instead of into a notification.
+  Once it is paired the helper starts by itself when Pocket XR opens. Suggested by Jinx-IV, who also made the row and the
+  automatic start. Typing the code in Pocket XR has not been tried on the puck yet.
+- **Hand tracking should no longer close the app on Android 11.** Starting hand tracking there closed Pocket XR, because it
+  asked the phone for its chip's name in a way Android 11 doesn't have. Reported by John Davis on a Galaxy S20 FE 5G. Not
+  tried on a phone yet.
+- **PC screens and the phone screen window open only from Pocket XR.** They work as before in the Space.
+
+## 1.9.1: A keyboard under any window, and Send logs opens your email app again
 
 - **Send logs opens your email app again.** It now goes straight to your email app with the logs attached and Mike's
   address filled in. With more than one email app it asks which to use. Before, it could open the share sheet even with
   Gmail installed. The share sheet still opens on a phone with no email app. Found by Mike on a Galaxy Z Flip 7. Not tried
   on a phone yet.
+- **A keyboard button under each window.** The buttons under an app window now include a keyboard. Press it and the
+  keyboard in your glasses opens under that window and types into it, even if it was open under another one. Press it again
+  to put the keyboard away. It works whether or not the keyboard is turned on in the Control Center. Suggested by John
+  Davis. Not tried on glasses yet.
+- **A smaller keyboard.** Drag its corner and it now goes down to half the smallest size it had before. Suggested by John
+  Davis. Not tried on glasses yet.
 
 ## 1.9.0: A keyboard in the glasses, AI 3D and new Settings screens
 

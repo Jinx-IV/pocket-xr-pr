@@ -13,7 +13,7 @@ import java.util.concurrent.Executors
 /**
  * Unreleased (a Galaxy Z Flip 6 tester's XBX A01+): switches the XBX A01 and A01+ between 2D and half side by side 3D
  * ([XbxDisplayMode]) over the link their heartbeat holds ([McuHeartbeat.ask]), and keeps which of the two they are in, as
- * Android cannot tell. **Not tried on these glasses by the project.**
+ * Android cannot tell. The tester ran it on an A01+ with the test build 1.9.0.1-xbx3dtest1 (27 Dec 2026): both ways work.
  */
 object XbxStereo {
     private const val TAG = "FlipSpaces/XbxStereo"

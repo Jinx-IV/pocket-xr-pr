@@ -369,12 +369,13 @@ class PanelResizeGate(
 
     /**
      * The resizes to send now, as panel id to size; each panel at most once per [minGapMs], and
-     * (0.5.8) only once [ready] says the app drew at the last size sent, or [settleMs] passed.
+     * (0.5.8) only once [ready] says the app drew at the last size sent, or [settleMs] passed. A panel on [hold]
+     * keeps waiting, however long ([ResizeLockGuard]).
      */
-    fun due(nowMs: Long, ready: (Int) -> Boolean = { true }): List<Pair<Int, Pair<Int, Int>>> {
+    fun due(nowMs: Long, hold: (Int) -> Boolean = { false }, ready: (Int) -> Boolean = { true }): List<Pair<Int, Pair<Int, Int>>> {
         val out = mutableListOf<Pair<Int, Pair<Int, Int>>>()
         for ((id, e) in entries) {
-            if (!e.differs) continue
+            if (!e.differs || hold(id)) continue
             if (nowMs - e.lastMs < minGapMs) continue
             if (nowMs - e.lastMs < settleMs && !ready(id)) continue
             e.appliedW = e.wantW

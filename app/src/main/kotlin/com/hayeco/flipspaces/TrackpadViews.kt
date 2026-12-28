@@ -1394,7 +1394,7 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
         pressMotion(this)
         setPadding(context.dp(16f), 0, context.dp(16f), 0)
         tag = SPACE_PROMPT_OPEN
-        setOnClickListener { host.openSpace() }
+        setOnClickListener { if (shownPrompt == com.hayeco.flipspaces.core.pointer.SpacePrompt.PHONE_LOCKED) host.unlockPhone() else host.openSpace() }
     }
     private val spaceBanner = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
@@ -1413,16 +1413,20 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
         val p = if (cover) com.hayeco.flipspaces.core.pointer.SpacePrompt.NONE else host.spacePrompt()
         if (p == shownPrompt && (spaceBanner.visibility == View.VISIBLE) == (p != com.hayeco.flipspaces.core.pointer.SpacePrompt.NONE)) return
         shownPrompt = p
-        val open = p == com.hayeco.flipspaces.core.pointer.SpacePrompt.OPEN
+        val locked = p == com.hayeco.flipspaces.core.pointer.SpacePrompt.PHONE_LOCKED
+        val button = locked || p == com.hayeco.flipspaces.core.pointer.SpacePrompt.OPEN
         spaceText.text = when (p) {
             com.hayeco.flipspaces.core.pointer.SpacePrompt.OPEN -> context.getString(R.string.find_space_ready)
             com.hayeco.flipspaces.core.pointer.SpacePrompt.PLUG_IN -> context.getString(R.string.find_plug_in)
+            com.hayeco.flipspaces.core.pointer.SpacePrompt.PHONE_LOCKED -> context.getString(R.string.find_phone_locked)
             com.hayeco.flipspaces.core.pointer.SpacePrompt.NONE -> ""
         }
-        spaceOpen.visibility = if (open) View.VISIBLE else View.GONE
+        spaceOpen.text = context.getString(if (locked) R.string.pad_unlock_phone else R.string.home_open_space)
+        spaceIcon.setImageResource(if (locked) R.drawable.ic_unlock_icon else R.drawable.ic_open_space)
+        spaceOpen.visibility = if (button) View.VISIBLE else View.GONE
         // The accent's light only when there is something to tap, so the button is what the eye lands on.
-        (spaceBanner.background as? GlassDrawable)?.asks = open
-        spaceIcon.alpha = if (open) 1f else 0.7f
+        (spaceBanner.background as? GlassDrawable)?.asks = button
+        spaceIcon.alpha = if (button) 1f else 0.7f
         spaceBanner.visibility = if (p != com.hayeco.flipspaces.core.pointer.SpacePrompt.NONE) View.VISIBLE else View.GONE
         if (drawer.visibility == View.VISIBLE) buildDrawer()
         requestLayout()
@@ -2454,7 +2458,8 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
         trackpadHeading = null
         // 1.1.6 (issue 26: "there's no Developer settings"): the Developer card has its own switch in Help and more; the
         // wordmark's hidden long press (0.5.30) is gone.
-        drawerBody.addView(menuHeader(), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, c.dp(48f)).apply { topMargin = c.dp(if (cover) 20f else 46f) })
+        // Unreleased (Anton Kravchenko, in Russian): 48 dp or more, never just that: a status of two lines was sliced off.
+        drawerBody.addView(menuHeader().apply { minimumHeight = c.dp(48f) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = c.dp(if (cover) 20f else 46f) })
         // 1.1.15 (Mike: the Ko-fi link at the very top of the Menu): one slim pill, then the update row when there is one.
         // Never in the Play build.
         val top = com.hayeco.flipspaces.core.Support.menuTop(BuildConfig.PLAY_BUILD, updateVersion)
@@ -2542,7 +2547,7 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
                             setColor(if (active) Look.PALM else if (connected) Look.ACCENT else Look.INK_3)
                         }
                     }, LinearLayout.LayoutParams(c.dp(7f), c.dp(7f)))
-                    addView(c.padText(status, 12f, TEXT_B3).apply { maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END },
+                    addView(c.padText(status, 12f, TEXT_B3),
                         LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = c.dp(7f) })
                 }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = c.dp(5f) })
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = c.dp(13f) })
@@ -3184,10 +3189,10 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
             else -> TrackpadMenu.TILES_ACROSS
         }
         tiles.chunked(across).forEachIndexed { r, rowTiles ->
-            val line = LinearLayout(c).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false }
+            val line = LinearLayout(c).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false; isBaselineAligned = false; minimumHeight = c.dp(QUICK_TILE_DP) }
             for (i in 0 until across) {
                 val v = rowTiles.getOrNull(i) ?: android.widget.Space(c)
-                line.addView(v, LinearLayout.LayoutParams(0, c.dp(QUICK_TILE_DP), 1f).apply { if (i > 0) marginStart = c.dp(4f) })
+                line.addView(v, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { if (i > 0) marginStart = c.dp(4f) })
             }
             grid.addView(line, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { if (r > 0) topMargin = c.dp(6f) })
         }
@@ -3252,7 +3257,8 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
                         host.pocketMode()
                     }
                 }
-                addView(v, LinearLayout.LayoutParams(0, c.dp(MAIN_TILE_DP), 1f).apply { if (i > 0) marginStart = c.dp(10f) })
+                v.minimumHeight = c.dp(MAIN_TILE_DP)
+                addView(v, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply { if (i > 0) marginStart = c.dp(10f) })
             }
         }
     }
@@ -3650,7 +3656,8 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
                     orientation = LinearLayout.HORIZONTAL
                     for (i in 0 until 3) {
                         val v = line.getOrNull(i)?.let { arrangeTile(it) } ?: android.widget.Space(c)
-                        addView(v, LinearLayout.LayoutParams(0, c.dp(94f), 1f).apply { if (i > 0) marginStart = c.dp(8f) })
+                        v.minimumHeight = c.dp(94f)
+                        addView(v, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply { if (i > 0) marginStart = c.dp(8f) })
                     }
                 }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { if (r > 0) topMargin = c.dp(8f) })
             }
@@ -3678,7 +3685,7 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
                 maxLines = 2
                 ellipsize = android.text.TextUtils.TruncateAt.END
                 fitWords(this)
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { topMargin = c.dp(4f) })
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { topMargin = c.dp(4f) })
             contentDescription = choice.label
             for (i in 0 until childCount) getChildAt(i).importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             setOnClickListener {

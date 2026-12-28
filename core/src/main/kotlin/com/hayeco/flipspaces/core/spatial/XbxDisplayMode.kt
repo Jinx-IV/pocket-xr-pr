@@ -3,7 +3,7 @@ package com.hayeco.flipspaces.core.spatial
 /**
  * Unreleased (a Galaxy Z Flip 6 tester's XBX A01+, 23 Dec 2026: "3D toggle doesn't work still"): the 2D / 3D switch of the
  * XBX A01 and A01+, on the same MCU link as their heartbeat ([AirMcuHeartbeat]). The tester found the command with an app
- * of their own; Pocket XR has not been run with it on these glasses yet.
+ * of their own, and confirmed Pocket XR switches their A01+ both ways with it (27 Dec 2026). The A01 is untested.
  *
  * It is the Air's command ([AirDisplayMode.CMD_SET_MODE]), but with a payload of four bytes, the mode first; the Air's one
  * byte is refused (status 1). An answer to [AirDisplayMode.CMD_GET_MODE] is a status byte, then the mode.

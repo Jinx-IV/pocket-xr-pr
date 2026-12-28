@@ -14,7 +14,27 @@ object WhatsNew {
 
     /** One change people would notice. The app keys its words and its icon on the name. */
     enum class Topic {
+        // 1.9.5
+        BACK_CHOICES,
+        WIDE_VIEW_TEXT,
+
+        // 1.9.4
+        FEWER_CRASHES,
+        RESIZE_LOCK,
+
+        // 1.9.3
+        HELPER_RESTART,
+        UNLOCK_FROM_TRACKPAD,
+        HOT_PHONE_HANDS,
+
+        // 1.9.2
+        HOLD_RIGHT_CLICK,
+        ANDROID_11_HANDS,
+        CONTROLLER_WAKE,
+        AURA_HELPER_CODE,
+
         // 1.9.1
+        KEYBOARD_UNDER_WINDOW,
         SEND_LOGS_EMAIL,
 
         // 1.9.0
@@ -77,8 +97,47 @@ object WhatsNew {
      */
     val RELEASES: List<Release> = listOf(
         Release(
+            "1.9.5",
+            listOf(
+                Note(Topic.BACK_CHOICES, Kind.FIXED, Tried.NOT_YET),
+                Note(Topic.WIDE_VIEW_TEXT, Kind.BETTER, Tried.NOT_YET),
+            ),
+            headline = Topic.BACK_CHOICES,
+        ),
+        Release(
+            "1.9.4",
+            listOf(
+                Note(Topic.FEWER_CRASHES, Kind.FIXED, Tried.NOT_YET),
+                Note(Topic.RESIZE_LOCK, Kind.FIXED, Tried.NOT_YET),
+            ),
+            headline = Topic.FEWER_CRASHES,
+        ),
+        Release(
+            "1.9.3",
+            listOf(
+                Note(Topic.HELPER_RESTART, Kind.FIXED, Tried.NOT_YET),
+                Note(Topic.UNLOCK_FROM_TRACKPAD, Kind.BETTER, Tried.NOT_YET),
+                Note(Topic.HOT_PHONE_HANDS, Kind.BETTER, Tried.NOT_YET),
+            ),
+            headline = Topic.HELPER_RESTART,
+        ),
+        Release(
+            "1.9.2",
+            listOf(
+                Note(Topic.HOLD_RIGHT_CLICK, Kind.NEW, Tried.ON_GLASSES),
+                Note(Topic.ANDROID_11_HANDS, Kind.FIXED, Tried.NOT_YET),
+                Note(Topic.CONTROLLER_WAKE, Kind.FIXED, Tried.NOT_YET),
+                Note(Topic.AURA_HELPER_CODE, Kind.BETTER, Tried.NOT_YET),
+            ),
+            headline = Topic.HOLD_RIGHT_CLICK,
+        ),
+        Release(
             "1.9.1",
-            listOf(Note(Topic.SEND_LOGS_EMAIL, Kind.FIXED, Tried.NOT_YET)),
+            listOf(
+                Note(Topic.KEYBOARD_UNDER_WINDOW, Kind.BETTER, Tried.NOT_YET),
+                Note(Topic.SEND_LOGS_EMAIL, Kind.FIXED, Tried.NOT_YET),
+            ),
+            headline = Topic.KEYBOARD_UNDER_WINDOW,
         ),
         Release(
             "1.9.0",

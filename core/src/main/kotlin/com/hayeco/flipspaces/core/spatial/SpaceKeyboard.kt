@@ -412,6 +412,11 @@ class SpaceKeyboard {
         letGo()
     }
 
+    /** Back to following the window typed into, as when it opened. */
+    fun unpin() {
+        pinned = false
+    }
+
     fun close() {
         isOpen = false
         forLauncher = false
@@ -693,7 +698,9 @@ class SpaceKeyboard {
         /** The card's id as a panel, apart from every window's and the Control Center's. */
         const val PANEL_ID = -4
         const val DEFAULT_WIDTH_DEG = 36f
-        const val MIN_WIDTH_DEG = 24f
+
+        /** 1.9.1 (John Davis: "a few levels smaller on keyboard size"): 24 before; a key is still 0.8 degrees wide here. */
+        const val MIN_WIDTH_DEG = 12f
         const val MAX_WIDTH_DEG = 60f
 
         /** How far into the next key, in key widths, the pointer goes before that key has it. */

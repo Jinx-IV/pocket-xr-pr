@@ -575,7 +575,7 @@ internal class IconTexture(private val size: Int = 128) {
      * screen with a play triangle in it, a check at its lower right when on, a circle slash when off; the
      * unavailable one (an app that asks for landscape) is the on look, dimmed by the caller.
      */
-    enum class Icon { BACK, REFRESH, RESET, CLOSE, BROAD_ON, BROAD_OFF, FIT_ON, FIT_OFF, IMMERSIVE_ON, IMMERSIVE_OFF, SWITCH, LOCK, FULL_SCREEN, DEPTH_ON, DEPTH_OFF, AI_ON, AI_OFF }
+    enum class Icon { BACK, REFRESH, RESET, CLOSE, BROAD_ON, BROAD_OFF, FIT_ON, FIT_OFF, IMMERSIVE_ON, IMMERSIVE_OFF, SWITCH, LOCK, FULL_SCREEN, DEPTH_ON, DEPTH_OFF, AI_ON, AI_OFF, KEYBOARD_ON, KEYBOARD_OFF }
 
     var id = 0
         private set
@@ -791,6 +791,25 @@ internal class IconTexture(private val size: Int = 128) {
                     canvas.drawLine(x, y, x, y + dy * k, stroke)
                 }
             }
+            Icon.KEYBOARD_ON, Icon.KEYBOARD_OFF -> {
+                // 1.9.1: the trackpad's keyboard picture: a block with keys and a space bar; filled, with the keys cut out of
+                // it, while the keyboard is under this window.
+                val on = icon == Icon.KEYBOARD_ON
+                val body = android.graphics.RectF(s * 0.17f, s * 0.29f, s * 0.83f, s * 0.71f)
+                fill.color = foreground
+                stroke.strokeWidth = s * 0.055f
+                if (on) {
+                    canvas.drawRoundRect(body, s * 0.09f, s * 0.09f, fill)
+                    fill.xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR)
+                } else {
+                    canvas.drawRoundRect(body, s * 0.09f, s * 0.09f, stroke)
+                }
+                val r = s * 0.034f
+                for (x in floatArrayOf(0.29f, 0.43f, 0.57f, 0.71f)) canvas.drawCircle(s * x, s * 0.42f, r, fill)
+                for (x in floatArrayOf(0.29f, 0.71f)) canvas.drawCircle(s * x, s * 0.57f, r, fill)
+                canvas.drawRoundRect(android.graphics.RectF(s * 0.396f, s * 0.57f - r, s * 0.604f, s * 0.57f + r), r, r, fill)
+                fill.xfermode = null
+            }
         }
         if (id == 0) {
             val ids = IntArray(1)
@@ -937,6 +956,23 @@ internal class LabelTexture(private val width: Int, private val height: Int) {
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
         GLUtils.texImage2D(GLES30.GL_TEXTURE_2D, 0, bitmap, 0)
         GLES30.glGenerateMipmap(GLES30.GL_TEXTURE_2D)
+    }
+
+    private var detail: String? = null
+    private var detailLines = com.hayeco.flipspaces.core.spatial.TextFit.Lines(emptyList(), 0f)
+
+    /** A card's detail line, centred on one or two rows that fit ([com.hayeco.flipspaces.core.spatial.CardText]). */
+    fun setCardDetail(text: String, foreground: Int) {
+        // Called every frame while a card is up: measured only when the text changes.
+        if (text != detail) {
+            paint.typeface = com.hayeco.flipspaces.ui.LookType.regular
+            detailLines = com.hayeco.flipspaces.core.spatial.CardText.detail(text) { s, px ->
+                paint.textSize = px
+                paint.measureText(s)
+            }
+            detail = text
+        }
+        set(detailLines.lines, android.graphics.Color.TRANSPARENT, foreground, detailLines.size, centred = true)
     }
 
     /** How many lines [lines] take at [textPx] in regular type once wrapped to this texture's width, as [set] draws them. */

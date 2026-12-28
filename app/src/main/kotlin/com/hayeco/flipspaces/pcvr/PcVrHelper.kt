@@ -19,7 +19,7 @@ import java.net.SocketTimeoutException
  */
 class PcVrHelper(context: Context) {
     /** What the loading scene says while the helper works. */
-    enum class Stage { LOOKING, NO_HELPER, ASK_ON_PC, REFUSED, NO_STEAM, NO_ALVR, STARTING_STEAMVR, STEAMVR_READY }
+    enum class Stage { LOOKING, NO_HELPER, ASK_ON_PC, REFUSED, NO_STEAM, NO_ALVR, PC_BLOCKS, STARTING_STEAMVR, STEAMVR_READY }
 
     class Pc(val address: InetAddress, val port: Int, val name: String)
 
@@ -138,7 +138,8 @@ class PcVrHelper(context: Context) {
     }
 
     /**
-     * "off", "starting" or "ready"; "no_steam" or "no_alvr" when the PC is missing one; "unpaired" if the PC forgot this
+     * "off", "starting" or "ready"; "no_steam" or "no_alvr" when the PC is missing one; "blocked"
+     * when Windows won't load ALVR's files; "unpaired" if the PC forgot this
      * phone; null if the helper doesn't answer. Starting also has the helper trust this phone in ALVR and set it up.
      */
     /**
@@ -174,7 +175,9 @@ class PcVrHelper(context: Context) {
         }
         if (!answer.optBoolean("steam", true)) return "no_steam"
         if (!answer.optBoolean("alvr", true)) return "no_alvr"
-        return answer.optString("steamvr")
+        val steamVr = answer.optString("steamvr")
+        // The helper found that Windows won't load ALVR's files (Smart App Control): SteamVR would never be ready.
+        return if (steamVr != "ready" && answer.optBoolean("blocked")) "blocked" else steamVr
     }
 
     /** The streamer is asked for a fresh full frame, when the picture has stopped (the freeze guard). */
@@ -250,6 +253,11 @@ class PcVrHelper(context: Context) {
                 }
                 "no_alvr" -> {
                     stage(Stage.NO_ALVR, pc.name)
+                    return
+                }
+                "blocked" -> {
+                    Log.i(TAG, "PC helper: Windows blocks ALVR's files on ${pc.name}")
+                    stage(Stage.PC_BLOCKS, pc.name)
                     return
                 }
                 else -> stage(Stage.STARTING_STEAMVR, pc.name)

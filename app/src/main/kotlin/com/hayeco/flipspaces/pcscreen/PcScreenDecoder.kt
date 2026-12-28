@@ -178,6 +178,8 @@ class PcScreenDecoder(private var surface: Surface, private val fullRange: Boole
         frameHostProcessingLatency: Char, receiveTimeUs: Long, enqueueTimeUs: Long,
     ): Int {
         val c = codec ?: return MoonBridge.DR_NEED_IDR
+        // Stopping: nothing more goes into the codec.
+        if (!running) return MoonBridge.DR_OK
         if (decodeUnitType != MoonBridge.BUFFER_TYPE_PICDATA) {
             config.write(decodeUnitData, 0, decodeUnitLength)
             return MoonBridge.DR_OK
@@ -209,15 +211,23 @@ class PcScreenDecoder(private var surface: Surface, private val fullRange: Boole
         return true
     }
 
+    /**
+     * The codec itself is stopped in [cleanup]. moonlight-common-c calls this while its receive thread may still be in
+     * [submitDecodeUnit], and joins that thread only before cleanup (VideoStream.c, stopVideoStream). Stopping the codec
+     * here freed the input buffer that thread was copying into, which crashes in native code; Play has three such
+     * crashes in [queue].
+     */
     override fun stop() {
         running = false
         output?.join(500)
         output = null
-        codec?.let { runCatching { it.stop() } }
     }
 
     override fun cleanup() {
-        codec?.let { runCatching { it.release() } }
+        codec?.let {
+            runCatching { it.stop() }
+            runCatching { it.release() }
+        }
         codec = null
         renderedThread.quitSafely()
         Log.i(TAG, "decoder closed: $shown shown, $dropped dropped")

@@ -793,6 +793,8 @@
     <string name="sys_pcvr_no_steam_line">Instale o Steam e o SteamVR no seu PC e tente de novo.</string>
     <string name="sys_pcvr_no_alvr_title">O ALVR não está configurado em %1$s</string>
     <string name="sys_pcvr_no_alvr_line">Instale o streamer do ALVR no seu PC e abra-o uma vez.</string>
+    <string name="sys_pcvr_blocked_title">O Windows está bloqueando o PC VR em %1$s</string>
+    <string name="sys_pcvr_blocked_line">O Smart App Control não carrega os arquivos do ALVR porque eles não são assinados.</string>
     <string name="sys_pcvr_starting_steamvr_on">Iniciando o SteamVR em %1$s</string>
     <string name="sys_pcvr_connecting_steamvr">Conectando ao SteamVR</string>
     <string name="sys_pcvr_no_helper_line">Inicie o SteamVR no seu PC ou abra o assistente de PC do Pocket XR.</string>
@@ -1203,6 +1205,7 @@
     <string name="spatial_card_close_window">Fechar janela</string>
     <string name="spatial_wide_view">Visão larga</string>
     <string name="spatial_wide_view_tip">Visão larga dá a este app uma tela na horizontal. Alguns apps não se ajustam bem; toque de novo para desativar.</string>
+    <string name="spatial_stale_density_hint">Se o texto estiver com o tamanho errado, pressione a seta redonda acima desta janela para reiniciar o app.</string>
     <string name="spatial_wide_view_cannot_disable">Este app só roda na horizontal, então Visão larga fica ativada.</string>
     <string name="spatial_fix_open_shizuku">Abrir o Shizuku</string>
     <string name="spatial_fix_allow_shizuku">Permitir Pocket XR no Shizuku</string>

@@ -191,7 +191,15 @@ object LogBundle {
         val android: String,
         val glasses: String,
         val timeUtc: String,
+        /** Unreleased (a vivo tester, "fonts, borders, layout breaks"): the phone's own text size, boldness and display size ([screenLine]). */
+        val screen: String? = null,
     )
+
+    /** What the phone's settings do to every layout: [boldBy] is Android's font weight adjustment, null when it has none. */
+    fun screenLine(widthDp: Int, heightDp: Int, dpi: Int, defaultDpi: Int, textScale: Float, boldBy: Int?, language: String): String =
+        "%dx%d dp at %d dpi (made for %d), text size %.2f%s, language %s".format(
+            java.util.Locale.ROOT, widthDp, heightDp, dpi, defaultDpi, textScale, if (boldBy != null && boldBy > 0) ", bold text (+$boldBy)" else "", language,
+        )
 
     data class Written(val included: List<String>, val leftOut: List<String>, val bytes: Long)
 
@@ -213,6 +221,7 @@ object LogBundle {
         appendLine("Pocket XR ${info.appVersion} (versionCode ${info.versionCode})")
         appendLine("Phone: ${info.phone}")
         appendLine("Android: ${info.android}")
+        info.screen?.let { appendLine("Screen: $it") }
         appendLine("Glasses: ${info.glasses}")
         appendLine("Made: ${info.timeUtc} UTC")
     }

@@ -79,6 +79,13 @@ object WindowControls {
         FULL_SCREEN(PanelZone.FULL_SCREEN),
 
         /**
+         * 1.9.1 (John Davis: "ability to trigger keyboard under each window"): the spatial keyboard ([SpaceKeyboard]) opened
+         * under this window and typing into it, one space left of Immersive, so the row is even round Wide view. App windows
+         * only.
+         */
+        KEYBOARD(PanelZone.KEYBOARD),
+
+        /**
          * Unreleased (discussion 303, VITURE Pro: "a 3D button in each window's top bar" instead of the Menu):
          * Side by side 3D for the window's app ([SideBySide]), one space right of Back, in Back's capsule; with [AI_3D]
          * there, each of the three stands apart on a capsule of its own (Mike mixed the two up, 23 Dec 2026). App windows
@@ -168,6 +175,9 @@ object WindowControls {
             // 0.5.37: Immersive, one space to Wide view's left.
             val i1 = 0.5f - across(h) / 2f - across(space)
             places += Place(Control.IMMERSIVE, i1 - across(h), i1, b0, b0 + h / bodyH, round = true)
+            // 1.9.1: the keyboard, one space to Immersive's left.
+            val k1 = i1 - across(h) - across(space)
+            places += Place(Control.KEYBOARD, k1 - across(h), k1, b0, b0 + h / bodyH, round = true)
             // Bridge test 10: Full screen, one space to Fit video's right.
             val s0 = f0 + across(h) + across(space)
             places += Place(Control.FULL_SCREEN, s0, s0 + across(h), b0, b0 + h / bodyH, round = true)
@@ -189,7 +199,7 @@ object WindowControls {
     private val CAPSULE_GROUPS = listOf(
         listOf(Control.BACK, Control.DEPTH),
         listOf(Control.SWITCH_APP, Control.REFRESH, Control.RESET, Control.CLOSE),
-        listOf(Control.IMMERSIVE, Control.WIDE_VIEW, Control.FIT_VIDEO, Control.FULL_SCREEN),
+        listOf(Control.KEYBOARD, Control.IMMERSIVE, Control.WIDE_VIEW, Control.FIT_VIDEO, Control.FULL_SCREEN),
     )
 
     private val GROUPS_WITH_AI_3D = listOf(listOf(Control.BACK), listOf(Control.AI_3D), listOf(Control.DEPTH)) + CAPSULE_GROUPS.drop(1)

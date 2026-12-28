@@ -96,6 +96,18 @@ internal class NoteWords(val title: String, val body: String, val tried: String)
 @Composable
 internal fun words(topic: WhatsNew.Topic): NoteWords {
     val (t, b, r) = when (topic) {
+        WhatsNew.Topic.BACK_CHOICES -> Triple(R.string.whats_new_back_choices_title, R.string.whats_new_back_choices_body, R.string.whats_new_back_choices_tried)
+        WhatsNew.Topic.WIDE_VIEW_TEXT -> Triple(R.string.whats_new_wide_view_text_title, R.string.whats_new_wide_view_text_body, R.string.whats_new_wide_view_text_tried)
+        WhatsNew.Topic.FEWER_CRASHES -> Triple(R.string.whats_new_fewer_crashes_title, R.string.whats_new_fewer_crashes_body, R.string.whats_new_fewer_crashes_tried)
+        WhatsNew.Topic.RESIZE_LOCK -> Triple(R.string.whats_new_resize_lock_title, R.string.whats_new_resize_lock_body, R.string.whats_new_resize_lock_tried)
+        WhatsNew.Topic.HELPER_RESTART -> Triple(R.string.whats_new_helper_restart_title, R.string.whats_new_helper_restart_body, R.string.whats_new_helper_restart_tried)
+        WhatsNew.Topic.UNLOCK_FROM_TRACKPAD -> Triple(R.string.whats_new_unlock_from_trackpad_title, R.string.whats_new_unlock_from_trackpad_body, R.string.whats_new_unlock_from_trackpad_tried)
+        WhatsNew.Topic.HOT_PHONE_HANDS -> Triple(R.string.whats_new_hot_phone_hands_title, R.string.whats_new_hot_phone_hands_body, R.string.whats_new_hot_phone_hands_tried)
+        WhatsNew.Topic.HOLD_RIGHT_CLICK -> Triple(R.string.whats_new_hold_right_click_title, R.string.whats_new_hold_right_click_body, R.string.whats_new_hold_right_click_tried)
+        WhatsNew.Topic.ANDROID_11_HANDS -> Triple(R.string.whats_new_android_11_hands_title, R.string.whats_new_android_11_hands_body, R.string.whats_new_android_11_hands_tried)
+        WhatsNew.Topic.CONTROLLER_WAKE -> Triple(R.string.whats_new_controller_wake_title, R.string.whats_new_controller_wake_body, R.string.whats_new_controller_wake_tried)
+        WhatsNew.Topic.AURA_HELPER_CODE -> Triple(R.string.whats_new_aura_helper_code_title, R.string.whats_new_aura_helper_code_body, R.string.whats_new_aura_helper_code_tried)
+        WhatsNew.Topic.KEYBOARD_UNDER_WINDOW -> Triple(R.string.whats_new_keyboard_under_window_title, R.string.whats_new_keyboard_under_window_body, R.string.whats_new_keyboard_under_window_tried)
         WhatsNew.Topic.SEND_LOGS_EMAIL -> Triple(R.string.whats_new_send_logs_email_title, R.string.whats_new_send_logs_email_body, R.string.whats_new_send_logs_email_tried)
         WhatsNew.Topic.SPATIAL_KEYBOARD -> Triple(R.string.whats_new_spatial_keyboard_title, R.string.whats_new_spatial_keyboard_body, R.string.whats_new_spatial_keyboard_tried)
         WhatsNew.Topic.AI_3D -> Triple(R.string.whats_new_ai_3d_title, R.string.whats_new_ai_3d_body, R.string.whats_new_ai_3d_tried)

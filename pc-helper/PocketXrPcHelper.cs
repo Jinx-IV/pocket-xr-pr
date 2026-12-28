@@ -52,6 +52,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Web.Script.Serialization;
@@ -315,6 +316,71 @@ namespace PocketXr
                 }
                 catch { }
             }
+        }
+    }
+
+    /**
+     * ALVR's files that Windows refuses to load. With Smart App Control on, or a workplace's own rules, Windows blocks files
+     * it doesn't know that carry no signature. SteamVR then can't load ALVR (error 4551) and only says no headset was found,
+     * so the phone waited with no reason (a tester's report, 24 Dec 2026). Each file is mapped the way loading it would, without
+     * running any of it, and Windows' answer is read.
+     */
+    static class Blocked
+    {
+        /** Windows' "an Application Control policy has blocked this file". */
+        const int PolicyViolation = 4551;
+        const uint DontResolveDllReferences = 1;
+        /** FFmpeg parts that come with ALVR but its SteamVR driver doesn't load. */
+        static readonly string[] NotNeeded = { "avformat-", "avdevice-", "avfilter-" };
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        static extern IntPtr LoadLibraryEx(string file, IntPtr reserved, uint flags);
+        [DllImport("kernel32.dll")]
+        static extern bool FreeLibrary(IntPtr module);
+
+        static volatile string[] names = new string[0];
+        static int checking;
+
+        /** The blocked files' names from the last check; empty when nothing is blocked. */
+        public static string[] Names { get { return names; } }
+
+        /** Told on another thread when files turn out to be blocked. */
+        public static Action<string[]> Found;
+
+        /** Checks away from the phone's request: Windows may ask Microsoft about each file, which takes a while. */
+        public static void CheckSoon(string alvrDir)
+        {
+            if (alvrDir == null || Interlocked.Exchange(ref checking, 1) == 1) return;
+            // The last answer may be out of date: the phone isn't told of a block until this check finds one.
+            names = new string[0];
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                try
+                {
+                    var now = Check(Path.Combine(alvrDir, "bin", "win64"));
+                    names = now;
+                    if (now.Length == 0) return;
+                    Log.Line("Windows blocks ALVR's files: " + string.Join(", ", now));
+                    if (Found != null) Found(now);
+                }
+                catch (Exception e) { Log.Line("blocked files: " + e.Message); }
+                finally { Interlocked.Exchange(ref checking, 0); }
+            });
+        }
+
+        public static string[] Check(string folder)
+        {
+            var found = new List<string>();
+            if (!Directory.Exists(folder)) return found.ToArray();
+            foreach (var file in Directory.GetFiles(folder, "*.dll").OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
+            {
+                string name = Path.GetFileName(file);
+                if (NotNeeded.Any(n => name.StartsWith(n, StringComparison.OrdinalIgnoreCase))) continue;
+                IntPtr module = LoadLibraryEx(file, IntPtr.Zero, DontResolveDllReferences);
+                if (module != IntPtr.Zero) FreeLibrary(module);
+                else if (Marshal.GetLastWin32Error() == PolicyViolation) found.Add(name);
+            }
+            return found.ToArray();
         }
     }
 
@@ -623,6 +689,7 @@ namespace PocketXr
             string steamDir = SteamExe == null ? null : Path.GetDirectoryName(SteamExe);
             if (steamDir != null) Streamer.UseOurs(steamDir);
             UnblockAlvr();
+            Blocked.CheckSoon(AlvrDir);
             StartAlvrDashboard();
             Log.Line("starting SteamVR for the phone");
             Process.Start(new ProcessStartInfo("steam://rungameid/250820") { UseShellExecute = true });
@@ -1125,6 +1192,9 @@ namespace PocketXr
             icon.ContextMenuStrip = menu;
             icon.Visible = true;
 
+            Blocked.Found = files => ui.Post(_ => icon.ShowBalloonTip(15000, "Windows is blocking PC VR",
+                "Smart App Control or your workplace's rules won't let " + files.Length + (files.Length == 1 ? " file" : " files")
+                + " of ALVR load, because they aren't signed. SteamVR will say no headset was found.", ToolTipIcon.Warning), null);
             timer.Tick += (s, e) => UpdateState();
             timer.Start();
             UpdateState();
@@ -1146,6 +1216,7 @@ namespace PocketXr
             string s;
             if (Pc.SteamExe == null) s = "Steam is not installed";
             else if (Pc.AlvrDir == null) s = "ALVR's streamer is not set up";
+            else if (Blocked.Names.Length > 0) s = "Windows is blocking ALVR's files";
             else s = Pc.SteamVrRunning ? "SteamVR: running" : "SteamVR: off";
             state.Text = s;
         }
@@ -1321,6 +1392,7 @@ namespace PocketXr
             }
             return new Dictionary<string, object> {
                 { "ok", true }, { "pc", Environment.MachineName }, { "steam", steam }, { "alvr", alvr }, { "steamvr", Pc.SteamVrState },
+                { "blocked", Blocked.Names.Length > 0 },
             };
         }
 

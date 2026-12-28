@@ -1043,6 +1043,9 @@ class SpaceActivity : Activity() {
     /** Unreleased: the Space draws and tracks the head ([startSpace], [stopSpace]). */
     private var spaceRuns = false
 
+    /** Unreleased: the Space draws now, so it needs the shell helper even with the phone locked. */
+    val running: Boolean get() = spaceRuns
+
     /** Unreleased: a presented Space with another app over it on the phone stops and starts with the phone's screen. */
     private val screenWatch = object : android.content.BroadcastReceiver() {
         override fun onReceive(context: android.content.Context, intent: Intent) =
@@ -1086,6 +1089,7 @@ class SpaceActivity : Activity() {
 
     private fun startSpace() {
         spaceRuns = true
+        com.hayeco.flipspaces.platform.helper.HelperAutoStart.spaceStarted()
         presentation?.let { runCatching { it.show() } }
         view.onResume()
         // 0.5.13: the display delay saved for these glasses (EDID name and product id).
@@ -1130,6 +1134,8 @@ class SpaceActivity : Activity() {
         SpaceSession.active = true
         // 0.5.54: a Space on the glasses with "Glasses set the frame clock (test)" on: the glasses are the pacesetter.
         if (openedOffPhone) GlassesPacesetter.spaceStarted(this, openedOn)
+        // Unreleased (a vivo tester, "the phone locks during use"): a lock and Android's reason for it go in the log.
+        if (openedOffPhone) PhoneLockLog.spaceStarted(this, openedOn)
         getSystemService(PowerManager::class.java)?.let {
             renderer.setThermalStatus(it.currentThermalStatus)
             it.addThermalStatusListener(mainExecutor, thermal)
@@ -1233,6 +1239,7 @@ class SpaceActivity : Activity() {
 
     private fun stopSpace() {
         spaceRuns = false
+        PhoneLockLog.spaceStopped()
         // 0.5.18: stopped by something coming over it (vc38: wm_stop_activity 0.5 s after the start).
         covered("was stopped")
         PanelHost.onReady -= holdOnGlasses

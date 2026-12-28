@@ -783,6 +783,8 @@
     <string name="sys_pcvr_no_steam_line">Installiere Steam und SteamVR auf deinem PC und versuch es erneut.</string>
     <string name="sys_pcvr_no_alvr_title">ALVR ist auf %1$s nicht eingerichtet</string>
     <string name="sys_pcvr_no_alvr_line">Installiere den ALVR Streamer auf deinem PC und öffne ihn einmal.</string>
+    <string name="sys_pcvr_blocked_title">Windows blockiert PC VR auf %1$s</string>
+    <string name="sys_pcvr_blocked_line">Smart App Control lädt die Dateien von ALVR nicht, weil sie nicht signiert sind.</string>
     <string name="sys_pcvr_starting_steamvr_on">SteamVR wird auf %1$s gestartet</string>
     <string name="sys_pcvr_connecting_steamvr">Verbinde mit SteamVR</string>
     <string name="sys_pcvr_no_helper_line">Starte SteamVR auf deinem PC oder führe den Pocket XR PC-Helfer aus.</string>
@@ -1193,6 +1195,7 @@
     <string name="spatial_card_close_window">Fenster schließen</string>
     <string name="spatial_wide_view">Breitbild</string>
     <string name="spatial_wide_view_tip">Breitbild gibt dieser App einen Bildschirm im Querformat. Manche Apps sehen damit nicht gut aus; tippe erneut, um es auszuschalten.</string>
+    <string name="spatial_stale_density_hint">Wenn Text die falsche Größe hat, drücke den runden Pfeil über diesem Fenster, um die App neu zu starten.</string>
     <string name="spatial_wide_view_cannot_disable">Diese App läuft nur im Querformat, daher bleibt Breitbild an.</string>
     <string name="spatial_fix_open_shizuku">Shizuku öffnen</string>
     <string name="spatial_fix_allow_shizuku">Pocket XR in Shizuku erlauben</string>

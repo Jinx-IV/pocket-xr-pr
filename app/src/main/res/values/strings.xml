@@ -1004,6 +1004,8 @@
     <string name="sys_pcvr_no_steam_line">Install Steam and SteamVR on your PC, then try again.</string>
     <string name="sys_pcvr_no_alvr_title">ALVR isn\'t set up on %1$s</string>
     <string name="sys_pcvr_no_alvr_line">Install the ALVR streamer on your PC and open it once.</string>
+    <string name="sys_pcvr_blocked_title">Windows is blocking PC VR on %1$s</string>
+    <string name="sys_pcvr_blocked_line">Smart App Control won\'t load ALVR\'s files because they aren\'t signed.</string>
     <string name="sys_pcvr_starting_steamvr_on">Starting SteamVR on %1$s</string>
     <string name="sys_pcvr_connecting_steamvr">Connecting to SteamVR</string>
     <string name="sys_pcvr_no_helper_line">Start SteamVR on your PC, or run the Pocket XR PC helper.</string>
@@ -1540,6 +1542,7 @@
     <!-- Name of a window button that gives an app a landscape screen -->
     <string name="spatial_wide_view">Wide view</string>
     <string name="spatial_wide_view_tip">Wide view gives this app a landscape screen. Some apps don\'t lay out well; tap again to turn it off.</string>
+    <string name="spatial_stale_density_hint">If text looks the wrong size, press the round arrow above this window to start the app again.</string>
     <string name="spatial_wide_view_cannot_disable">This app only runs in landscape, so Wide view stays on.</string>
     <string name="spatial_fix_open_shizuku">Open Shizuku</string>
     <string name="spatial_fix_allow_shizuku">Allow Pocket XR in Shizuku</string>
