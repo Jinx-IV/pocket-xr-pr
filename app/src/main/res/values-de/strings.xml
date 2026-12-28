@@ -1095,6 +1095,11 @@
     <string name="spatial_head_searching">Suche das USB-Netzwerk der Brille.</string>
     <string name="spatial_head_no_network">Kein USB-Netzwerk zur Brille. Android listet: %1$s. %2$s hat die NCM- oder ECM-Schnittstelle der Brille vielleicht nicht aktiviert.</string>
     <string name="spatial_head_no_networks">keine Netzwerke</string>
+    <string name="spatial_head_one_no_network">Das USB-Netzwerk der Brille ist aus. Darüber läuft das Kopf-Tracking, daher drehen sich die Fenster vorerst mit deinem Kopf.</string>
+    <string name="spatial_head_one_net_access">Erlaube den USB-Zugriff, wenn Android fragt, damit Pocket XR es einschalten kann. Fragt Android nicht, zieh die Brille ab und schließ sie wieder an.</string>
+    <string name="spatial_head_one_net_already_on">Die Brille meldet, dass es an ist, aber das Handy sieht es nicht. Zieh sie ab und schließ sie wieder an.</string>
+    <string name="spatial_head_one_net_not_back">Pocket XR hat die Brille gebeten, es einzuschalten, aber es ist nicht erschienen. Zieh sie ab und schließ sie wieder an.</string>
+    <string name="spatial_head_one_net_failed">Pocket XR konnte die Brille nicht bitten, es einzuschalten. Zieh sie ab und schließ sie wieder an.</string>
     <string name="spatial_head_hid_glasses">Diese Brille (USB %1$04X:%2$04X) sendet das Kopf-Tracking über USB HID wie die Air-Familie von XREAL, nicht über ein USB-Netzwerk. Pocket XR liest es über HID nur bei Air, Air 2, Air 2 Pro und Air 2 Ultra, daher gibt es für diese Brille noch kein Kopf-Tracking; der Space bleibt an den Kopf gebunden. USB-Schnittstellen: %3$s.</string>
     <string name="spatial_head_none_listed">keine aufgeführt</string>
     <string name="spatial_head_viture_beast_off">Das VITURE-Kopf-Tracking ist für die VITURE Beast (USB %1$04X:%2$04X) aus, daher bleibt der Space vor dir und dreht sich mit dem Kopf. Schalte das VITURE-Kopf-Tracking im Kopf-Tracking-Bildschirm ein, um dich im Space umzusehen.</string>

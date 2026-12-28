@@ -40,6 +40,7 @@ object UsbPrompt {
             if (com.hayeco.flipspaces.core.spatial.AirImuProtocol.isAir(device.vendorId, device.productId)) {
                 com.hayeco.flipspaces.spatial.HeadTracker.kick("Air family glasses plugged in on USB")
             }
+            com.hayeco.flipspaces.spatial.OneNetworkLink.attached(device.vendorId, device.productId)
             attached(device.deviceName)
         }
     }

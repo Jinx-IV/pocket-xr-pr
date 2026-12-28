@@ -1105,6 +1105,11 @@
     <string name="spatial_head_searching">Ricerca della rete USB degli occhiali.</string>
     <string name="spatial_head_no_network">Nessuna rete USB verso gli occhiali. Android elenca: %1$s. %2$s potrebbe non aver attivato l\'interfaccia NCM o ECM degli occhiali.</string>
     <string name="spatial_head_no_networks">nessuna rete</string>
+    <string name="spatial_head_one_no_network">La rete USB degli occhiali è disattivata. Il tracciamento della testa passa da lì, quindi per ora le finestre girano con la testa.</string>
+    <string name="spatial_head_one_net_access">Consenti l\'accesso USB quando Android lo chiede, così Pocket XR può attivarla. Se Android non lo chiede, scollega gli occhiali e ricollegali.</string>
+    <string name="spatial_head_one_net_already_on">Gli occhiali dicono che è attiva, ma il telefono non la vede. Scollegali e ricollegali.</string>
+    <string name="spatial_head_one_net_not_back">Pocket XR ha chiesto agli occhiali di attivarla, ma non è comparsa. Scollegali e ricollegali.</string>
+    <string name="spatial_head_one_net_failed">Pocket XR non è riuscito a chiedere agli occhiali di attivarla. Scollegali e ricollegali.</string>
     <string name="spatial_head_hid_glasses">Questi occhiali (USB %1$04X:%2$04X) inviano il tracciamento della testa tramite USB HID, come la famiglia Air di XREAL, non tramite una rete USB. Pocket XR lo legge via HID solo su Air, Air 2, Air 2 Pro e Air 2 Ultra, quindi il tracciamento della testa non è ancora disponibile su questi occhiali; lo Spazio resta bloccato alla testa. Interfacce USB: %3$s.</string>
     <string name="spatial_head_none_listed">nessuna in elenco</string>
     <string name="spatial_head_viture_beast_off">Il tracciamento della testa VITURE è disattivato per i VITURE Beast (USB %1$04X:%2$04X), quindi lo Spazio resta davanti a te e gira con la testa. Attiva il tracciamento della testa VITURE nella schermata del tracciamento della testa per guardarti intorno nello Spazio.</string>

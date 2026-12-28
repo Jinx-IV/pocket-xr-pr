@@ -1085,6 +1085,11 @@
     <string name="spatial_head_searching">正在查找眼镜的 USB 网络。</string>
     <string name="spatial_head_no_network">没有通往眼镜的 USB 网络。Android 列出：%1$s。%2$s 可能没有启用眼镜的 NCM 或 ECM 接口。</string>
     <string name="spatial_head_no_networks">无网络</string>
+    <string name="spatial_head_one_no_network">眼镜的 USB 网络已关闭。头部追踪要通过它传输，所以窗口暂时会随头部转动。</string>
+    <string name="spatial_head_one_net_access">Android 询问时请允许 USB 访问，这样 Pocket XR 才能打开它。如果 Android 没有询问，请拔下眼镜再重新插上。</string>
+    <string name="spatial_head_one_net_already_on">眼镜显示网络已打开，但手机看不到它。请拔下眼镜再重新插上。</string>
+    <string name="spatial_head_one_net_not_back">Pocket XR 已请求眼镜打开网络，但网络没有出现。请拔下眼镜再重新插上。</string>
+    <string name="spatial_head_one_net_failed">Pocket XR 无法请求眼镜打开网络。请拔下眼镜再重新插上。</string>
     <string name="spatial_head_hid_glasses">此眼镜（USB %1$04X:%2$04X）像 XREAL 的 Air 系列一样通过 USB HID 发送头部追踪数据，而不是通过 USB 网络。Pocket XR 只在 Air、Air 2、Air 2 Pro 和 Air 2 Ultra 上通过 HID 读取，因此此眼镜暂不支持头部追踪；空间会跟随头部固定在面前。USB 接口：%3$s。</string>
     <string name="spatial_head_none_listed">未列出</string>
     <string name="spatial_head_viture_beast_off">VITURE Beast（USB %1$04X:%2$04X）的 VITURE 头部追踪已关闭，因此空间保持在你面前并随头部转动。在头部追踪页面开启 VITURE 头部追踪，即可环顾空间。</string>

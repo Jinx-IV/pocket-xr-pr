@@ -1105,6 +1105,11 @@
     <string name="spatial_head_searching">Procurando a rede USB dos óculos.</string>
     <string name="spatial_head_no_network">Nenhuma rede USB para os óculos. O Android lista: %1$s. O %2$s pode não ter ativado a interface NCM ou ECM dos óculos.</string>
     <string name="spatial_head_no_networks">nenhuma rede</string>
+    <string name="spatial_head_one_no_network">A rede USB dos óculos está desligada. O rastreamento de cabeça chega por ela, então por enquanto as janelas giram com a sua cabeça.</string>
+    <string name="spatial_head_one_net_access">Permita o acesso USB quando o Android pedir, para que o Pocket XR possa ligá-la. Se o Android não pedir, desconecte os óculos e conecte-os de novo.</string>
+    <string name="spatial_head_one_net_already_on">Os óculos dizem que ela está ligada, mas o celular não a vê. Desconecte-os e conecte-os de novo.</string>
+    <string name="spatial_head_one_net_not_back">O Pocket XR pediu aos óculos para ligá-la, mas ela não apareceu. Desconecte-os e conecte-os de novo.</string>
+    <string name="spatial_head_one_net_failed">O Pocket XR não conseguiu pedir aos óculos para ligá-la. Desconecte-os e conecte-os de novo.</string>
     <string name="spatial_head_hid_glasses">Estes óculos (USB %1$04X:%2$04X) enviam o rastreamento de cabeça por USB HID, como a família Air da XREAL, e não por uma rede USB. O Pocket XR só lê por HID no Air, Air 2, Air 2 Pro e Air 2 Ultra, então o rastreamento de cabeça ainda não está disponível nestes óculos; o Espaço fica preso à cabeça. Interfaces USB: %3$s.</string>
     <string name="spatial_head_none_listed">nenhuma listada</string>
     <string name="spatial_head_viture_beast_off">O rastreamento de cabeça VITURE está desligado para o VITURE Beast (USB %1$04X:%2$04X), então o Espaço fica à sua frente e gira com a cabeça. Ligue o rastreamento de cabeça VITURE na tela de rastreamento de cabeça para olhar em volta no Espaço.</string>

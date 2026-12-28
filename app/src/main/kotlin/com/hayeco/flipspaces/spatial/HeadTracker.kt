@@ -36,6 +36,7 @@ import com.hayeco.flipspaces.core.spatial.HeadTrackingStatus
 import com.hayeco.flipspaces.core.spatial.ImuReportType
 import com.hayeco.flipspaces.core.spatial.OneImuFramer
 import com.hayeco.flipspaces.core.spatial.OneImuProtocol
+import com.hayeco.flipspaces.core.spatial.OneNetworkStep
 import com.hayeco.flipspaces.core.spatial.Quat
 import com.hayeco.flipspaces.core.spatial.RateMeter
 import com.hayeco.flipspaces.core.spatial.Vec3
@@ -117,6 +118,9 @@ object HeadTracker {
 
     /** 1.1.10: how often the USB list is read again while HID glasses are plugged in. */
     private const val HID_RECHECK_MS = 10_000L
+
+    /** How often One series glasses with no USB network are looked at while Android's USB access is not given yet. */
+    private const val USB_ACCESS_RECHECK_MS = 1_000L
 
     private val _status = MutableStateFlow<HeadTrackingStatus>(HeadTrackingStatus.Off)
     val status: StateFlow<HeadTrackingStatus> = _status.asStateFlow()
@@ -862,6 +866,19 @@ object HeadTracker {
                 report(st)
                 _answer.value = null
                 if (!waitFor(HID_RECHECK_MS, GlassesNetwork.scan(context).fingerprint, context)) return
+                continue
+            }
+            // 1.9.8 (a Pixel 9 Pro with an XREAL One): One series glasses that list no NCM or ECM at all. The status says
+            // so instead of blaming Android, and the glasses are asked to turn their network on ([OneNetworkLink]).
+            val oneNoNet = OneNetworkLink.check(context) { Thread.currentThread().isInterrupted }
+            if (Thread.currentThread().isInterrupted) return
+            if (oneNoNet != null) {
+                if (_status.value != oneNoNet) Log.i(TAG, "head tracking: ${oneNoNet.summary}")
+                report(oneNoNet)
+                _answer.value = null
+                // While USB access is waited for, look often: the tester's first try came 20 s after the screen opened.
+                val recheck = if (oneNoNet.step == OneNetworkStep.NEEDS_ACCESS) USB_ACCESS_RECHECK_MS else HID_RECHECK_MS
+                if (!waitFor(recheck, GlassesNetwork.scan(context).fingerprint, context)) return
                 continue
             }
             if (backoff.failures == 0) report(HeadTrackingStatus.Searching)

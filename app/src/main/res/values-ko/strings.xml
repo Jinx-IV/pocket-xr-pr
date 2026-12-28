@@ -1085,6 +1085,11 @@
     <string name="spatial_head_searching">글래스의 USB 네트워크를 찾는 중이에요.</string>
     <string name="spatial_head_no_network">글래스와 연결된 USB 네트워크가 없어요. Android 목록: %1$s. %2$s에서 글래스의 NCM 또는 ECM 인터페이스를 활성화하지 않았을 수 있어요.</string>
     <string name="spatial_head_no_networks">네트워크 없음</string>
+    <string name="spatial_head_one_no_network">글래스의 USB 네트워크가 꺼져 있어요. 헤드 트래킹이 이 네트워크를 사용하기 때문에 지금은 창이 머리를 따라 움직여요.</string>
+    <string name="spatial_head_one_net_access">Android에서 물어보면 USB 접근을 허용해 주세요. 그러면 Pocket XR이 네트워크를 켤 수 있어요. 물어보지 않으면 글래스를 뽑았다가 다시 연결해 주세요.</string>
+    <string name="spatial_head_one_net_already_on">글래스는 켜져 있다고 하지만 휴대폰에서 보이지 않아요. 글래스를 뽑았다가 다시 연결해 주세요.</string>
+    <string name="spatial_head_one_net_not_back">Pocket XR이 글래스에 켜 달라고 요청했지만 네트워크가 나타나지 않았어요. 글래스를 뽑았다가 다시 연결해 주세요.</string>
+    <string name="spatial_head_one_net_failed">Pocket XR이 글래스에 켜 달라고 요청하지 못했어요. 글래스를 뽑았다가 다시 연결해 주세요.</string>
     <string name="spatial_head_hid_glasses">이 글래스(USB %1$04X:%2$04X)는 XREAL Air 계열처럼 USB 네트워크가 아닌 USB HID로 헤드 트래킹을 보내요. Pocket XR은 Air, Air 2, Air 2 Pro, Air 2 Ultra에서만 HID로 읽을 수 있어서, 이 글래스에서는 아직 헤드 트래킹을 쓸 수 없어요. 스페이스는 헤드 고정 상태로 유지돼요. USB 인터페이스: %3$s.</string>
     <string name="spatial_head_none_listed">목록 없음</string>
     <string name="spatial_head_viture_beast_off">VITURE Beast(USB %1$04X:%2$04X)의 VITURE 헤드 트래킹이 꺼져 있어서 스페이스가 눈앞에 있고 머리를 따라 돌아요. 스페이스를 둘러보려면 헤드 트래킹 화면에서 VITURE 헤드 트래킹을 켜세요.</string>

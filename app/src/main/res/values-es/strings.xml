@@ -1105,6 +1105,11 @@
     <string name="spatial_head_searching">Buscando la red USB de las gafas.</string>
     <string name="spatial_head_no_network">No hay red USB con las gafas. Android muestra: %1$s. Puede que %2$s no haya activado la interfaz NCM o ECM de las gafas.</string>
     <string name="spatial_head_no_networks">ninguna red</string>
+    <string name="spatial_head_one_no_network">La red USB de las gafas está apagada. El seguimiento de cabeza llega por ella, así que por ahora las ventanas giran con tu cabeza.</string>
+    <string name="spatial_head_one_net_access">Permite el acceso USB cuando Android lo pida para que Pocket XR pueda activarla. Si Android no lo pide, desconecta las gafas y vuelve a conectarlas.</string>
+    <string name="spatial_head_one_net_already_on">Las gafas dicen que está activada, pero el teléfono no la ve. Desconéctalas y vuelve a conectarlas.</string>
+    <string name="spatial_head_one_net_not_back">Pocket XR pidió a las gafas que la activaran, pero no ha aparecido. Desconéctalas y vuelve a conectarlas.</string>
+    <string name="spatial_head_one_net_failed">Pocket XR no pudo pedir a las gafas que la activaran. Desconéctalas y vuelve a conectarlas.</string>
     <string name="spatial_head_hid_glasses">Estas gafas (USB %1$04X:%2$04X) envían el seguimiento de cabeza por USB HID, como la familia Air de XREAL, no por una red USB. Pocket XR solo lo lee por HID en las Air, Air 2, Air 2 Pro y Air 2 Ultra, así que el seguimiento de cabeza aún no está disponible en estas gafas; el Espacio queda fijo a la cabeza. Interfaces USB: %3$s.</string>
     <string name="spatial_head_none_listed">ninguna en la lista</string>
     <string name="spatial_head_viture_beast_off">El seguimiento de cabeza VITURE está desactivado para las VITURE Beast (USB %1$04X:%2$04X), así que el Espacio se queda delante de ti y gira con tu cabeza. Activa el seguimiento de cabeza VITURE en la pantalla de seguimiento de cabeza para mirar alrededor del Espacio.</string>

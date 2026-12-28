@@ -1385,6 +1385,11 @@
     <!-- %1$s is a list of network names; %2$s is Android or One UI -->
     <string name="spatial_head_no_network">No USB network to the glasses. Android lists: %1$s. %2$s may not have brought up the glasses\' NCM or ECM interface.</string>
     <string name="spatial_head_no_networks">no networks</string>
+    <string name="spatial_head_one_no_network">The glasses\' USB network is off. Head tracking comes over it, so the windows turn with your head for now.</string>
+    <string name="spatial_head_one_net_access">Allow USB access when Android asks, so Pocket XR can turn it on. If Android doesn\'t ask, unplug the glasses and plug them in again.</string>
+    <string name="spatial_head_one_net_already_on">The glasses say it is on, but the phone can\'t see it. Unplug them and plug them in again.</string>
+    <string name="spatial_head_one_net_not_back">Pocket XR asked the glasses to turn it on, but it hasn\'t come up. Unplug them and plug them in again.</string>
+    <string name="spatial_head_one_net_failed">Pocket XR couldn\'t ask the glasses to turn it on. Unplug them and plug them in again.</string>
     <!-- %1$04X:%2$04X is a USB id in hex; %3$s is a list of USB interfaces -->
     <string name="spatial_head_hid_glasses">These glasses (USB %1$04X:%2$04X) send head tracking over USB HID, like XREAL\'s Air family, not over a USB network. Pocket XR reads it over HID only on the Air, Air 2, Air 2 Pro and Air 2 Ultra, so head tracking is not available on these glasses yet; the Space stays head locked. USB interfaces: %3$s.</string>
     <string name="spatial_head_none_listed">none listed</string>
