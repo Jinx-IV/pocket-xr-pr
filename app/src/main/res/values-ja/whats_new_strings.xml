@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">閉じた Flip でも Space のまま</string>
     <string name="whats_new_folded_flip_body">ミラーリングのみのスマホを閉じた状態でアプリを開いても、グラスがミラーリングに戻らなくなりました。ヘッドトラッキングに USB アクセスが必要なときは、専用のボタンが出ます。</string>
     <string name="whats_new_folded_flip_tried">Galaxy Z Flip 6 のテスターからの報告。その機種ではまだ試していません。</string>
+    <string name="whats_new_new_phone_helper_title">ヘルパーの設定が正しい手順から始まります</string>
+    <string name="whats_new_new_phone_helper_body">開発者向けオプションを一度もオンにしていないスマートフォンでは、その手順が飛ばされ、ペア設定で止まっていました。今後は「ビルド番号」のあるページが先に開くはずです。</string>
+    <string name="whats_new_new_phone_helper_tried">XREAL Beam Pro のログで見つかりました。スマートフォンではまだ試していません。</string>
     <string name="whats_new_xbx_3d_title">XREAL XBX A01+ で 3D</string>
     <string name="whats_new_xbx_3d_body">3D ボタンでこのグラスを 3D に切り替えられるようになり、左右の目にそれぞれの映像が届きます。Space を閉じると 2D に戻ります。</string>
     <string name="whats_new_xbx_3d_tried">Galaxy Z Flip 6 と XBX A01+ を使うテスターが試しました。A01 ではまだ試していません。</string>

@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Zugeklappte Flip-Handys bleiben im Space</string>
     <string name="whats_new_folded_flip_body">Auf einem zugeklappten Handy, das nur spiegelt, schickt das Öffnen einer App die Brille nicht mehr zurück zum Spiegeln. Braucht das Head-Tracking USB-Zugriff, gibt es jetzt eine Taste dafür.</string>
     <string name="whats_new_folded_flip_tried">Gemeldet von einem Tester mit Galaxy Z Flip 6. Auf diesem Handy noch nicht getestet.</string>
+    <string name="whats_new_new_phone_helper_title">Helfer-Einrichtung beginnt beim richtigen Schritt</string>
+    <string name="whats_new_new_phone_helper_body">Auf einem Handy, auf dem die Entwickleroptionen noch nie an waren, wurde dieser Schritt übersprungen und die Einrichtung blieb beim Koppeln hängen. Jetzt sollte sich zuerst die Seite mit der Buildnummer öffnen.</string>
+    <string name="whats_new_new_phone_helper_tried">Gefunden in Logs von einem XREAL Beam Pro. Noch nicht auf einem Handy getestet.</string>
     <string name="whats_new_xbx_3d_title">3D auf der XREAL XBX A01+</string>
     <string name="whats_new_xbx_3d_body">Die 3D-Taste schaltet diese Brille jetzt auf 3D, sodass jedes Auge sein eigenes Bild bekommt. Wenn der Space geschlossen wird, geht sie zurück auf 2D.</string>
     <string name="whats_new_xbx_3d_tried">Getestet von einem Tester mit Galaxy Z Flip 6 und XBX A01+. Auf der A01 noch nicht getestet.</string>

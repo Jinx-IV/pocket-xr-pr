@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Celulares Flip dobrados continuam no Space</string>
     <string name="whats_new_folded_flip_body">Em um celular dobrado que só espelha, abrir um app não manda mais os óculos de volta para o espelhamento. Se o rastreamento de cabeça precisar de acesso USB, agora há um botão para isso.</string>
     <string name="whats_new_folded_flip_tried">Relatado por um testador com um Galaxy Z Flip 6. Ainda não testado nesse celular.</string>
+    <string name="whats_new_new_phone_helper_title">A configuração do auxiliar começa na etapa certa</string>
+    <string name="whats_new_new_phone_helper_body">Em um telefone onde as opções do desenvolvedor nunca tinham sido ativadas, a configuração pulava essa etapa e travava no pareamento. Agora ela deve abrir primeiro a página com o Número de compilação.</string>
+    <string name="whats_new_new_phone_helper_tried">Encontrado nos registros de um XREAL Beam Pro. Ainda não testado em um telefone.</string>
     <string name="whats_new_xbx_3d_title">3D nos XREAL XBX A01+</string>
     <string name="whats_new_xbx_3d_body">O botão 3D agora muda estes óculos para 3D, e cada olho recebe a sua própria imagem. Eles voltam para 2D quando o Space é fechado.</string>
     <string name="whats_new_xbx_3d_tried">Testado por um testador com um Galaxy Z Flip 6 e os XBX A01+. Ainda não testado nos A01.</string>
