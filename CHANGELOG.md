@@ -2,6 +2,13 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- **The helper setup should start with Developer options on a phone where they were never turned on.** It skipped that
+  step and opened Wireless debugging, which Android keeps shut until Developer options are on. The button now opens the
+  page with Build number first. Found in logs from an XREAL Beam Pro with Air 2 Pro glasses, where setup got no further
+  than pairing. Not tried on a phone yet.
+
 ## 1.9.6: 3D on the XREAL XBX A01+
 
 - **3D on the XREAL XBX A01 and A01+.** The 3D button did nothing on these glasses. It now switches them to 3D, where
