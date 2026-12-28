@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">閉じた Flip でも Space のまま</string>
     <string name="whats_new_folded_flip_body">ミラーリングのみのスマホを閉じた状態でアプリを開いても、グラスがミラーリングに戻らなくなりました。ヘッドトラッキングに USB アクセスが必要なときは、専用のボタンが出ます。</string>
     <string name="whats_new_folded_flip_tried">Galaxy Z Flip 6 のテスターからの報告。その機種ではまだ試していません。</string>
+    <string name="whats_new_xbx_3d_title">XREAL XBX A01+ で 3D</string>
+    <string name="whats_new_xbx_3d_body">3D ボタンでこのグラスを 3D に切り替えられるようになり、左右の目にそれぞれの映像が届きます。Space を閉じると 2D に戻ります。</string>
+    <string name="whats_new_xbx_3d_tried">Galaxy Z Flip 6 と XBX A01+ を使うテスターが試しました。A01 ではまだ試していません。</string>
+    <string name="whats_new_menu_text_title">メニューの文字がすべて表示されます</string>
+    <string name="whats_new_menu_text_body">ロシア語やドイツ語、または文字サイズが大きいときに、スマートフォンのメニュー上部とボタンの文字が切れなくなるはずです。</string>
+    <string name="whats_new_menu_text_tried">Anton Kravchenko さんからの報告です。スマートフォンではまだ試していません。</string>
+    <string name="whats_new_save_logs_title">ログをダウンロードに保存</string>
+    <string name="whats_new_save_logs_body">ログを送信できないときは、スマートフォンのダウンロードフォルダに保存できるようになりました。ログの送信の隣にあります。</string>
+    <string name="whats_new_save_logs_tried">ログを Google ドライブに保存できなかったテスターのためのものです。スマートフォンではまだ試していません。</string>
     <string name="whats_new_back_choices_title">戻るときの 3 つの選択肢がすべて見えます</string>
     <string name="whats_new_back_choices_body">戻る操作でアプリが閉じるかもしれないとき、確認の文章全体とウィンドウを閉じるボタンが表示されるはずです。</string>
     <string name="whats_new_back_choices_tried">Anton Kravchenko の動画で見つかりました。グラスではまだ試していません。</string>

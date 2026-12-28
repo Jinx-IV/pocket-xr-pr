@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">折叠的 Flip 手机会留在 Space 中</string>
     <string name="whats_new_folded_flip_body">在折叠且只能镜像的手机上，打开应用不再让眼镜回到镜像。如果头部追踪需要 USB 访问权限，现在会有一个按钮。</string>
     <string name="whats_new_folded_flip_tried">由一位 Galaxy Z Flip 6 测试者报告。尚未在该手机上试过。</string>
+    <string name="whats_new_xbx_3d_title">XREAL XBX A01+ 支持 3D</string>
+    <string name="whats_new_xbx_3d_body">现在按 3D 按钮即可将这款眼镜切换到 3D，双眼会各自看到自己的画面。关闭 Space 后会回到 2D。</string>
+    <string name="whats_new_xbx_3d_tried">由一位使用 Galaxy Z Flip 6 和 XBX A01+ 的测试者试过。尚未在 A01 上试过。</string>
+    <string name="whats_new_menu_text_title">菜单会显示全部文字</string>
+    <string name="whats_new_menu_text_body">使用俄语、德语或较大的文字时，手机菜单顶部和按钮上的文字现在应该不会再被截断。</string>
+    <string name="whats_new_menu_text_tried">由 Anton Kravchenko 报告。尚未在手机上试过。</string>
+    <string name="whats_new_save_logs_title">将日志保存到下载文件夹</string>
+    <string name="whats_new_save_logs_body">如果无法发送日志，现在可以将其保存到手机的下载文件夹。该选项就在发送日志旁边。</string>
+    <string name="whats_new_save_logs_tried">为一位无法将日志保存到 Google Drive 的测试者而做。尚未在手机上试过。</string>
     <string name="whats_new_back_choices_title">返回时显示全部三个选项</string>
     <string name="whats_new_back_choices_body">当返回可能会关闭应用时，提示现在应该会显示完整文字和关闭窗口按钮。</string>
     <string name="whats_new_back_choices_tried">在 Anton Kravchenko 的视频中发现。尚未在眼镜上试过。</string>

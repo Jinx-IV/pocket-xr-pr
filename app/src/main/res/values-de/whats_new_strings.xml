@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">Zugeklappte Flip-Handys bleiben im Space</string>
     <string name="whats_new_folded_flip_body">Auf einem zugeklappten Handy, das nur spiegelt, schickt das Öffnen einer App die Brille nicht mehr zurück zum Spiegeln. Braucht das Head-Tracking USB-Zugriff, gibt es jetzt eine Taste dafür.</string>
     <string name="whats_new_folded_flip_tried">Gemeldet von einem Tester mit Galaxy Z Flip 6. Auf diesem Handy noch nicht getestet.</string>
+    <string name="whats_new_xbx_3d_title">3D auf der XREAL XBX A01+</string>
+    <string name="whats_new_xbx_3d_body">Die 3D-Taste schaltet diese Brille jetzt auf 3D, sodass jedes Auge sein eigenes Bild bekommt. Wenn der Space geschlossen wird, geht sie zurück auf 2D.</string>
+    <string name="whats_new_xbx_3d_tried">Getestet von einem Tester mit Galaxy Z Flip 6 und XBX A01+. Auf der A01 noch nicht getestet.</string>
+    <string name="whats_new_menu_text_title">Das Menü zeigt seinen ganzen Text</string>
+    <string name="whats_new_menu_text_body">Oben im Menü auf dem Handy und auf seinen Tasten sollte auf Russisch, Deutsch oder bei größerer Schrift kein Text mehr abgeschnitten werden.</string>
+    <string name="whats_new_menu_text_tried">Gemeldet von Anton Kravchenko. Noch nicht auf einem Handy getestet.</string>
+    <string name="whats_new_save_logs_title">Logs in Downloads speichern</string>
+    <string name="whats_new_save_logs_body">Wenn das Senden der Logs nicht klappt, kannst du sie jetzt im Ordner Downloads auf deinem Handy speichern. Die Taste ist neben der zum Senden.</string>
+    <string name="whats_new_save_logs_tried">Für einen Tester, dessen Logs sich nicht in Google Drive speichern ließen. Noch nicht auf einem Handy getestet.</string>
     <string name="whats_new_back_choices_title">Alle drei Optionen beim Zurückgehen</string>
     <string name="whats_new_back_choices_body">Wenn Zurück eine App schließen könnte, sollte die Frage jetzt ihren ganzen Text und die Taste zum Schließen des Fensters zeigen.</string>
     <string name="whats_new_back_choices_tried">In einem Video von Anton Kravchenko gefunden. Noch nicht mit Brille getestet.</string>

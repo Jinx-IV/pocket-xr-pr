@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">Сложенные Flip остаются в Space</string>
     <string name="whats_new_folded_flip_body">На сложенном телефоне, который только дублирует экран, открытие приложения больше не возвращает очки к дублированию. Если отслеживанию головы нужен доступ по USB, теперь для этого есть кнопка.</string>
     <string name="whats_new_folded_flip_tried">Сообщил тестер с Galaxy Z Flip 6. На этом телефоне ещё не проверено.</string>
+    <string name="whats_new_xbx_3d_title">3D на XREAL XBX A01+</string>
+    <string name="whats_new_xbx_3d_body">Кнопка 3D теперь переключает эти очки в 3D, и каждый глаз видит своё изображение. Когда Space закрывается, они возвращаются в 2D.</string>
+    <string name="whats_new_xbx_3d_tried">Проверено тестировщиком с Galaxy Z Flip 6 и XBX A01+. На A01 ещё не проверено.</string>
+    <string name="whats_new_menu_text_title">Меню показывает весь текст</string>
+    <string name="whats_new_menu_text_body">Текст вверху меню на телефоне и на его кнопках больше не должен обрезаться на русском, на немецком или при крупном шрифте.</string>
+    <string name="whats_new_menu_text_tried">Сообщил Anton Kravchenko. На телефоне ещё не проверено.</string>
+    <string name="whats_new_save_logs_title">Сохранить журналы в «Загрузки»</string>
+    <string name="whats_new_save_logs_body">Если отправить журналы не получается, теперь их можно сохранить в папку «Загрузки» на телефоне. Это рядом с отправкой журналов.</string>
+    <string name="whats_new_save_logs_tried">Для тестировщика, у которого журналы не сохранялись в Google Drive. На телефоне ещё не проверено.</string>
     <string name="whats_new_back_choices_title">Все три варианта при возврате назад</string>
     <string name="whats_new_back_choices_body">Когда «Назад» может закрыть приложение, вопрос теперь должен показывать весь текст и кнопку закрытия окна.</string>
     <string name="whats_new_back_choices_tried">Найдено в видео от Anton Kravchenko. В очках ещё не проверено.</string>

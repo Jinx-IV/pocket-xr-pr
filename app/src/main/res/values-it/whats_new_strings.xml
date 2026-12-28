@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">I Flip chiusi restano nello Space</string>
     <string name="whats_new_folded_flip_body">Su un telefono chiuso che duplica soltanto, aprire un\'app non riporta più gli occhiali alla duplicazione. Se il tracciamento della testa ha bisogno dell\'accesso USB, ora c\'è un pulsante apposito.</string>
     <string name="whats_new_folded_flip_tried">Segnalato da un tester con un Galaxy Z Flip 6. Non ancora provato su quel telefono.</string>
+    <string name="whats_new_xbx_3d_title">3D sugli XREAL XBX A01+</string>
+    <string name="whats_new_xbx_3d_body">Il pulsante 3D ora passa questi occhiali al 3D, così ogni occhio riceve la propria immagine. Tornano in 2D quando lo Space si chiude.</string>
+    <string name="whats_new_xbx_3d_tried">Provato da un tester con un Galaxy Z Flip 6 e gli XBX A01+. Non ancora provato sugli A01.</string>
+    <string name="whats_new_menu_text_title">Il menu mostra tutto il testo</string>
+    <string name="whats_new_menu_text_body">La parte alta del menu del telefono e i suoi pulsanti non dovrebbero più tagliare il testo in russo, in tedesco o con caratteri più grandi.</string>
+    <string name="whats_new_menu_text_tried">Segnalato da Anton Kravchenko. Non ancora provato su un telefono.</string>
+    <string name="whats_new_save_logs_title">Salva i log in Download</string>
+    <string name="whats_new_save_logs_body">Se l\'invio dei log non funziona, ora puoi salvarli nella cartella Download del telefono. L\'opzione è accanto a quella per inviarli.</string>
+    <string name="whats_new_save_logs_tried">Per un tester che non riusciva a salvare i log su Google Drive. Non ancora provato su un telefono.</string>
     <string name="whats_new_back_choices_title">Tutte e tre le scelte quando torni indietro</string>
     <string name="whats_new_back_choices_body">Quando Indietro può chiudere un\'app, la domanda ora dovrebbe mostrare tutto il testo e il pulsante per chiudere la finestra.</string>
     <string name="whats_new_back_choices_tried">Visto in un video di Anton Kravchenko. Non ancora provato con gli occhiali.</string>
