@@ -11,4 +11,5 @@
     <string name="set_eye_mm">Eye distance: %1$d mm</string>
     <string name="set_stereo_help">Each eye gets its own picture, so windows sit at their distance. Off is the steadiest. The 3D / 2D button in the launcher switches it too.</string>
     <string name="set_helper_needed">The Space needs the helper to open your apps as windows.</string>
+    <string name="set_save_logs">Save logs to Downloads</string>
 </resources>

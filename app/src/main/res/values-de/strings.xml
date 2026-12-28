@@ -605,7 +605,6 @@
     <string name="home_spatial_reset_done">Einstellungen für Räumliche Fenster sind wieder auf Pocket XR-Standard.</string>
     <string name="home_display_number">Display %1$d</string>
     <string name="home_display_went_away">Das Brillendisplay ist weg.</string>
-    <string name="home_glasses_report_saved">Brillenbericht gespeichert: %1$s</string>
     <string name="home_glasses_report_not_saved">Brillenbericht erstellt (nicht gespeichert)</string>
     <string name="home_keep_phone_app_open">Lass die App auf dem Handy offen, um die Brille zu nutzen.</string>
     <string name="home_basic_surface_failed">%1$s Die einfache Oberfläche ist auch fehlgeschlagen: %2$s</string>

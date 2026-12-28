@@ -783,7 +783,6 @@
 
     <!-- MainActivity -->
     <!-- %1$s: the file name -->
-    <string name="home_glasses_report_saved">Glasses report saved: %1$s</string>
     <string name="home_glasses_report_not_saved">Glasses report made (not saved)</string>
     <!-- Shown on the glasses under the name Pocket XR when nothing else would open there -->
     <string name="home_keep_phone_app_open">Keep the phone app open to use the glasses.</string>

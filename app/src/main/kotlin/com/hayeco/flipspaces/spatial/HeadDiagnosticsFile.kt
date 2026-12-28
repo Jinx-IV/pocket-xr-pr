@@ -81,8 +81,8 @@ object HeadDiagnosticsFile {
         Log.i(TAG, "head tracking diagnostics copied (${text.length} characters)")
     }.isSuccess
 
-    /** Saves [text] under reports/ and opens the share sheet with the text and the file. */
-    fun share(context: Context, text: String): File? {
+    /** Leaves [text] in Downloads and opens the share sheet with the text and the file; the copy's name, or null without one. */
+    fun share(context: Context, text: String): String? {
         val file = runCatching {
             val dir = File(context.getExternalFilesDir(null) ?: context.filesDir, "reports").apply { mkdirs() }
             File(dir, "head-tracking-" + SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(Date()) + ".txt").apply { writeText(text) }
@@ -92,11 +92,19 @@ object HeadDiagnosticsFile {
             .putExtra(Intent.EXTRA_TEXT, text)
         file?.let { f ->
             runCatching { androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".reports", f) }
-                .onSuccess { u -> send.putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+                .onSuccess { u ->
+                    send.putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    send.clipData = ClipData.newRawUri(f.name, u)
+                }
                 .onFailure { Log.i(TAG, "the diagnostics file is not attached: ${it.message}") }
+        }
+        val copy = file?.let { f ->
+            runCatching { f.inputStream().use { com.hayeco.flipspaces.Downloads.save(context.applicationContext, f.name, "text/plain", it) } }
+                .onFailure { Log.w(TAG, "the diagnostics have no copy in Downloads: ${it.message}") }
+                .getOrNull()
         }
         runCatching { context.startActivity(Intent.createChooser(send, context.getString(com.hayeco.flipspaces.R.string.head_share_chooser)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             .onFailure { Log.i(TAG, "no share sheet: ${it.message}") }
-        return file
+        return copy
     }
 }

@@ -614,7 +614,6 @@
     <string name="home_spatial_reset_done">Los ajustes de Ventanas espaciales volvieron a los valores de Pocket XR.</string>
     <string name="home_display_number">Pantalla %1$d</string>
     <string name="home_display_went_away">La pantalla de las gafas se desconectó.</string>
-    <string name="home_glasses_report_saved">Informe de las gafas guardado: %1$s</string>
     <string name="home_glasses_report_not_saved">Informe de las gafas creado (no guardado)</string>
     <string name="home_keep_phone_app_open">Mantén abierta la app del teléfono para usar las gafas.</string>
     <string name="home_basic_surface_failed">%1$s La superficie básica también falló: %2$s</string>

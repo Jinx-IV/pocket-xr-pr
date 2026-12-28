@@ -596,7 +596,6 @@
     <string name="home_spatial_reset_done">空间窗口设置已恢复为 Pocket XR 的默认值。</string>
     <string name="home_display_number">显示屏 %1$d</string>
     <string name="home_display_went_away">眼镜显示屏已断开。</string>
-    <string name="home_glasses_report_saved">眼镜报告已保存：%1$s</string>
     <string name="home_glasses_report_not_saved">眼镜报告已生成（未保存）</string>
     <string name="home_keep_phone_app_open">要使用眼镜，请保持手机上的应用处于打开状态。</string>
     <string name="home_basic_surface_failed">%1$s 基础画面也失败了：%2$s</string>

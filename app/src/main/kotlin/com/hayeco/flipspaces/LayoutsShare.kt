@@ -1,12 +1,9 @@
 package com.hayeco.flipspaces
 
 import android.content.ClipData
-import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Environment
-import android.provider.MediaStore
 import com.hayeco.flipspaces.Log
 import com.hayeco.flipspaces.core.AppCatalog
 import com.hayeco.flipspaces.core.spatial.LayoutsFile
@@ -49,7 +46,7 @@ object LayoutsShare {
         dir.listFiles()?.forEach { it.delete() }
         val file = File(dir, name).apply { writeBytes(bytes) }
         val uri = androidx.core.content.FileProvider.getUriForFile(app, app.packageName + ".reports", file)
-        val copy = runCatching { toDownloads(app, name, bytes) }
+        val copy = runCatching { Downloads.save(app, name, LayoutsFile.MIME, bytes.inputStream()) }
             .onFailure { Log.w(TAG, "layouts: no copy in Downloads: ${it.message}") }
             .getOrNull()
         val send = Intent(Intent.ACTION_SEND).setType(LayoutsFile.MIME)
@@ -62,28 +59,6 @@ object LayoutsShare {
         })
         Log.i(TAG, "layouts shared: $count presets in $name, ${bytes.size} bytes${if (copy != null) ", a copy in Downloads as $copy" else ""}")
         return copy
-    }
-
-    /** [bytes] saved as Downloads/[name]; the name it got there (Android adds " (1)" to one in use). */
-    private fun toDownloads(app: Context, name: String, bytes: ByteArray): String {
-        val values = ContentValues().apply {
-            put(MediaStore.Downloads.DISPLAY_NAME, name)
-            put(MediaStore.Downloads.MIME_TYPE, LayoutsFile.MIME)
-            put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
-            put(MediaStore.Downloads.IS_PENDING, 1)
-        }
-        val resolver = app.contentResolver
-        val u = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("MediaStore gave no place for the file")
-        try {
-            resolver.openOutputStream(u, "w")?.use { it.write(bytes) } ?: error("cannot write")
-            resolver.update(u, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
-        } catch (e: Exception) {
-            resolver.delete(u, null, null)
-            throw e
-        }
-        return resolver.query(u, arrayOf(MediaStore.Downloads.DISPLAY_NAME), null, null, null)?.use { c ->
-            if (c.moveToFirst()) c.getString(0) else null
-        } ?: name
     }
 
     /** Adds the presets in [uri] and says what happened, in a sentence or two for the user. */

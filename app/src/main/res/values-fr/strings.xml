@@ -614,7 +614,6 @@
     <string name="home_spatial_reset_done">Les réglages des Fenêtres spatiales sont revenus aux valeurs par défaut de Pocket XR.</string>
     <string name="home_display_number">Écran %1$d</string>
     <string name="home_display_went_away">L\'écran des lunettes a disparu.</string>
-    <string name="home_glasses_report_saved">Rapport des lunettes enregistré : %1$s</string>
     <string name="home_glasses_report_not_saved">Rapport des lunettes créé (non enregistré)</string>
     <string name="home_keep_phone_app_open">Gardez l\'app du téléphone ouverte pour utiliser les lunettes.</string>
     <string name="home_basic_surface_failed">%1$s La surface de base a aussi échoué : %2$s</string>

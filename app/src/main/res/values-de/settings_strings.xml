@@ -10,4 +10,5 @@
     <string name="set_eye_mm">Augenabstand: %1$d mm</string>
     <string name="set_stereo_help">Jedes Auge bekommt sein eigenes Bild, so stehen die Fenster in ihrer Entfernung. Aus ist am ruhigsten. Die Taste 3D / 2D im Launcher schaltet es ebenfalls um.</string>
     <string name="set_helper_needed">Der Space braucht den Helfer, um deine Apps als Fenster zu öffnen.</string>
+    <string name="set_save_logs">Logs in Downloads speichern</string>
 </resources>

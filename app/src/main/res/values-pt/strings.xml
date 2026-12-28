@@ -614,7 +614,6 @@
     <string name="home_spatial_reset_done">As configurações de Janelas espaciais voltaram ao padrão do Pocket XR.</string>
     <string name="home_display_number">Tela %1$d</string>
     <string name="home_display_went_away">A tela dos óculos foi desconectada.</string>
-    <string name="home_glasses_report_saved">Relatório dos óculos salvo: %1$s</string>
     <string name="home_glasses_report_not_saved">Relatório dos óculos feito (não salvo)</string>
     <string name="home_keep_phone_app_open">Mantenha o app aberto no celular para usar os óculos.</string>
     <string name="home_basic_surface_failed">%1$s A superfície básica também falhou: %2$s</string>

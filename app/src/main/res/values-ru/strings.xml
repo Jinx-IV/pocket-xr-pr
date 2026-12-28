@@ -623,7 +623,6 @@
     <string name="home_spatial_reset_done">Настройки пространственных окон вернулись к значениям Pocket XR по умолчанию.</string>
     <string name="home_display_number">Дисплей %1$d</string>
     <string name="home_display_went_away">Дисплей очков пропал.</string>
-    <string name="home_glasses_report_saved">Отчёт об очках сохранён: %1$s</string>
     <string name="home_glasses_report_not_saved">Отчёт об очках создан (не сохранён)</string>
     <string name="home_keep_phone_app_open">Не закрывайте приложение на телефоне, чтобы пользоваться очками.</string>
     <string name="home_basic_surface_failed">%1$s Простая поверхность тоже не сработала: %2$s</string>

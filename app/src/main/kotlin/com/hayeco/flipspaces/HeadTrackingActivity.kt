@@ -193,9 +193,12 @@ class HeadTrackingActivity : ComponentActivity() {
                         android.widget.Toast.makeText(this, if (ok) resources.getQuantityString(R.plurals.head_copied_lines, text.lines().size, text.lines().size) else getString(R.string.head_copy_refused), android.widget.Toast.LENGTH_SHORT).show()
                     },
                     onShare = {
-                        HeadDiagnosticsFile.share(this, HeadDiagnosticsFile.text(this, facts.soc, facts.dynamicSensors, SpaceSession.timingLine))
+                        HeadDiagnosticsFile.share(this, HeadDiagnosticsFile.text(this, facts.soc, facts.dynamicSensors, SpaceSession.timingLine))?.let { copy ->
+                            android.widget.Toast.makeText(this, getString(R.string.pad_layouts_in_downloads, copy), android.widget.Toast.LENGTH_LONG).show()
+                        }
                     },
                     onSendLogs = { SendLogs.send(this, this) },
+                    onSaveLogs = { SendLogs.save(this, this) },
                     onRetry = {
                         // Unreleased: waiting for USB access, the button asks for it.
                         if (HeadTracker.status.value is com.hayeco.flipspaces.core.spatial.HeadTrackingStatus.UsbPermission) HeadTracker.askUsbAgain("the head tracking screen")

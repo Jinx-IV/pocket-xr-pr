@@ -10,4 +10,5 @@
     <string name="set_eye_mm">Distancia entre ojos: %1$d mm</string>
     <string name="set_stereo_help">Cada ojo recibe su propia imagen, así las ventanas quedan a su distancia. Desactivado es lo más estable. El botón 3D / 2D del lanzador también lo cambia.</string>
     <string name="set_helper_needed">El Space necesita el asistente para abrir tus apps como ventanas.</string>
+    <string name="set_save_logs">Guardar los registros en Descargas</string>
 </resources>

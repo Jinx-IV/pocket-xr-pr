@@ -708,6 +708,9 @@ interface PadHost {
     /** 1.2.3 (issue 54): Air glasses are plugged in, so the Menu offers the display mode switch. */
     fun airDisplayOffered(): Boolean
 
+    /** XBX glasses whose 2D / 3D mode is known: the mode row shows without the Air's untested switch. */
+    fun xbxDisplayShown(): Boolean
+
     /** 1.2.3 (issue 54): the "Air display mode (untested)" switch, off by default. */
     fun airDisplayOn(): Boolean
 
@@ -2576,6 +2579,7 @@ internal class PadScreen(context: Context, private val host: PadHost) : ViewGrou
             glassesKnown = host.glassesCheckAvailable(),
             airOffered = air,
             airOn = air && host.airDisplayOn(),
+            xbxShown = host.xbxDisplayShown(),
             directionApplies = com.hayeco.flipspaces.core.pointer.TrackpadSettings.directionApplies(settings.mode),
             developerShown = developerShown,
             glassesConnected = host.glassesConnected(),
