@@ -9,6 +9,9 @@ import com.hayeco.flipspaces.core.spatial.XbxDisplayMode
 import com.hayeco.flipspaces.core.spatial.XbxStereoAsk
 import java.io.IOException
 import java.util.concurrent.Executors
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Unreleased (a Galaxy Z Flip 6 tester's XBX A01+): switches the XBX A01 and A01+ between 2D and half side by side 3D
@@ -21,9 +24,16 @@ object XbxStereo {
     /** One thread, so a 2D sent as one Space closes never overtakes the next Space's 3D. */
     private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "PocketXR-XBX-3D").apply { isDaemon = true } }
 
+    private val _known = MutableStateFlow<Int?>(null)
+
+    /**
+     * The mode the glasses took or reported last ([XbxDisplayMode]), or null while that is not known: after an unplug, and
+     * until their heartbeat starts. For the Menu and the phone's screen, which must not go on saying 3D after a new plug-in.
+     */
+    val known: StateFlow<Int?> = _known.asStateFlow()
+
     /** The glasses are in half side by side: they took it, or said so. */
-    @Volatile var half = false
-        private set
+    val half: Boolean get() = _known.value == XbxDisplayMode.MODE_HALF_SBS
 
     /** Guarded by itself. */
     private val asks = XbxStereoAsk()
@@ -81,7 +91,7 @@ object XbxStereo {
 
     fun usbUnplugged() {
         synchronized(asks) { asks.unplugged() }
-        half = false
+        _known.value = null
     }
 
     private fun link(context: Context): McuHeartbeat {
@@ -94,7 +104,7 @@ object XbxStereo {
         val answer = mcu.ask(AirDisplayMode.CMD_GET_MODE)
         val mode = XbxDisplayMode.modeOf(answer) ?: throw IOException("the glasses gave no mode (answer ${hex(answer)})")
         Log.i(TAG, "the XBX glasses report mode 0x%02X (${AirDisplayMode.label(mode)})".format(java.util.Locale.ROOT, mode))
-        now(mode == XbxDisplayMode.MODE_HALF_SBS)
+        now(mode)
         return mode
     }
 
@@ -102,12 +112,13 @@ object XbxStereo {
         val answer = mcu.ask(AirDisplayMode.CMD_SET_MODE, XbxDisplayMode.payload(XbxDisplayMode.of(sideBySide)))
         if (!AirDisplayMode.setTaken(answer)) throw IOException("the glasses refused ${name(sideBySide)} (answer ${hex(answer)})")
         Log.i(TAG, "the XBX glasses took ${name(sideBySide)}")
-        now(sideBySide)
+        now(XbxDisplayMode.of(sideBySide))
     }
 
-    private fun now(sideBySide: Boolean) {
-        if (half == sideBySide) return
-        half = sideBySide
+    private fun now(mode: Int) {
+        val was = half
+        _known.value = mode
+        if (half == was) return
         SpaceActivity.alive()?.let { a -> a.runOnUiThread { a.glassesStereoChanged() } }
     }
 

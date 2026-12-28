@@ -212,10 +212,11 @@ class MainActivity : ComponentActivity() {
                     onOpenSpatial = { startActivity(Intent(this, SpatialActivity::class.java)) },
                     onOpenHeadTracking = { startActivity(Intent(this, HeadTrackingActivity::class.java)) },
                     onGlassesReport = {
-                        val file = com.hayeco.flipspaces.spatial.GlassesReportFile.share(this)
-                        message = if (file != null) getString(R.string.home_glasses_report_saved, file.name) else getString(R.string.home_glasses_report_not_saved)
+                        val copy = com.hayeco.flipspaces.spatial.GlassesReportFile.share(this)
+                        message = if (copy != null) getString(R.string.pad_layouts_in_downloads, copy) else getString(R.string.home_glasses_report_not_saved)
                     },
                     onSendLogs = { SendLogs.send(this, this) },
+                    onSaveLogs = { SendLogs.save(this, this) },
                     onOpenTour = { startActivity(Intent(this, TourActivity::class.java)) },
                     onOpenWhatsNew = { WhatsNewActivity.open(this) },
                     onOpenPcScreens = { startActivity(Intent(this, XrHomeActivity::class.java)) },

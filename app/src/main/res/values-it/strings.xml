@@ -614,7 +614,6 @@
     <string name="home_spatial_reset_done">Le impostazioni di Finestre spaziali sono tornate ai valori predefiniti di Pocket XR.</string>
     <string name="home_display_number">Display %1$d</string>
     <string name="home_display_went_away">Il display degli occhiali è scomparso.</string>
-    <string name="home_glasses_report_saved">Rapporto occhiali salvato: %1$s</string>
     <string name="home_glasses_report_not_saved">Rapporto occhiali creato (non salvato)</string>
     <string name="home_keep_phone_app_open">Tieni aperta l\'app sul telefono per usare gli occhiali.</string>
     <string name="home_basic_surface_failed">%1$s Anche la superficie di base non è riuscita: %2$s</string>

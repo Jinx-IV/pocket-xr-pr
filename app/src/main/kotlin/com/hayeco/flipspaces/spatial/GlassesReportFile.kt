@@ -71,8 +71,8 @@ object GlassesReportFile {
         )
     }
 
-    /** Builds the report, saves it, logs it and opens the share sheet; the saved file, or null if it could not be written. */
-    fun share(context: Context): File? {
+    /** Builds the report, logs it, leaves a copy in Downloads and opens the share sheet; the copy's name, or null without one. */
+    fun share(context: Context): String? {
         val text = build(context).text()
         Log.i(TAG, "glasses report:\n$text")
         val file = runCatching {
@@ -85,11 +85,20 @@ object GlassesReportFile {
         // 1.1.5 (issue 26: saving it to Downloads with a file manager failed): the file too, so apps that save files get one.
         file?.let { f ->
             runCatching { androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".reports", f) }
-                .onSuccess { u -> send.putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+                .onSuccess { u ->
+                    send.putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    send.clipData = android.content.ClipData.newRawUri(f.name, u)
+                }
                 .onFailure { Log.i(TAG, "the report file is not attached: ${it.message}") }
+        }
+        // A tester could not save it to Google Drive from the share sheet, and wanted it on the phone.
+        val copy = file?.let { f ->
+            runCatching { f.inputStream().use { com.hayeco.flipspaces.Downloads.save(context.applicationContext, f.name, "text/plain", it) } }
+                .onFailure { Log.w(TAG, "the report has no copy in Downloads: ${it.message}") }
+                .getOrNull()
         }
         runCatching { context.startActivity(Intent.createChooser(send, context.getString(R.string.sys_report_share_title)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             .onFailure { Log.i(TAG, "no share sheet: ${it.message}") }
-        return file
+        return copy
     }
 }

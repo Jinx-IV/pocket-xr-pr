@@ -10,4 +10,5 @@
     <string name="set_eye_mm">Расстояние между глазами: %1$d мм</string>
     <string name="set_stereo_help">Каждый глаз получает своё изображение, поэтому окна видны на своём расстоянии. Без 3D картинка стабильнее всего. Кнопка 3D / 2D в лаунчере тоже это переключает.</string>
     <string name="set_helper_needed">Чтобы открывать приложения в окнах, Space нужен помощник.</string>
+    <string name="set_save_logs">Сохранить журналы в «Загрузки»</string>
 </resources>

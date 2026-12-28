@@ -146,6 +146,8 @@ object TrackpadMenu {
         val glassesKnown: Boolean = false,
         val airOffered: Boolean = false,
         val airOn: Boolean = false,
+        /** XBX glasses whose 2D / 3D mode is known. */
+        val xbxShown: Boolean = false,
         val directionApplies: Boolean = false,
         val developerShown: Boolean = false,
         /** 1.6.75: the glasses are plugged in (their display is there), whether or not the Space is up on them. */
@@ -195,7 +197,7 @@ object TrackpadMenu {
         // Always: it matters most when the glasses are not plugged in yet.
         Item.OPEN_ON_PLUG_IN -> true
         Item.AIR_DISPLAY -> s.airOffered
-        Item.AIR_DISPLAY_MODE -> s.airOffered && s.airOn
+        Item.AIR_DISPLAY_MODE -> s.xbxShown || (s.airOffered && s.airOn)
         // The tour is for the main screen; the cover is too small for it and keeps the gesture cards.
         Item.TOUR -> !s.cover
         Item.BUTTON_GUIDE -> !s.cover

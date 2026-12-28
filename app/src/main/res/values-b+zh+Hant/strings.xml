@@ -596,7 +596,6 @@
     <string name="home_spatial_reset_done">空間視窗設定已恢復為 Pocket XR 的預設值。</string>
     <string name="home_display_number">顯示器 %1$d</string>
     <string name="home_display_went_away">眼鏡顯示器已中斷連線。</string>
-    <string name="home_glasses_report_saved">眼鏡報告已儲存：%1$s</string>
     <string name="home_glasses_report_not_saved">已產生眼鏡報告 (未儲存)</string>
     <string name="home_keep_phone_app_open">請讓手機上的應用程式保持開啟，才能使用眼鏡。</string>
     <string name="home_basic_surface_failed">%1$s 基本畫面也失敗了：%2$s</string>

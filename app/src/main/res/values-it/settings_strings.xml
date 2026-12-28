@@ -10,4 +10,5 @@
     <string name="set_eye_mm">Distanza tra gli occhi: %1$d mm</string>
     <string name="set_stereo_help">Ogni occhio riceve la propria immagine, così le finestre stanno alla loro distanza. Spento è il più stabile. Anche il pulsante 3D / 2D nel launcher lo cambia.</string>
     <string name="set_helper_needed">Lo Space ha bisogno dell\'helper per aprire le tue app come finestre.</string>
+    <string name="set_save_logs">Salva i log in Download</string>
 </resources>

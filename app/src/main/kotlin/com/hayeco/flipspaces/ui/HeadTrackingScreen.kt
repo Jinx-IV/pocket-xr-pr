@@ -100,6 +100,7 @@ fun HeadTrackingScreen(
     onShare: () -> Unit = {},
     /** 1.1.14: the logs and this screen's text in one zip on an email to Mike ([com.hayeco.flipspaces.SendLogs]). */
     onSendLogs: () -> Unit = {},
+    onSaveLogs: () -> Unit = {},
     /** 1.2.8: glasses that aren't XREAL's ([OtherGlassesCard]); null hides the card. */
     other: OtherGlassesCard? = null,
     /** 1.6.12: taps on the glasses: two recentre, three open or close the launcher. */
@@ -135,6 +136,7 @@ fun HeadTrackingScreen(
                 }
                 GlassButton(com.hayeco.flipspaces.core.LogBundle.BUTTON, Modifier.fillMaxWidth(), onClick = onSendLogs)
                 Small(com.hayeco.flipspaces.core.LogBundle.WHAT_IS_SENT)
+                GlassButton(stringResource(R.string.set_save_logs), Modifier.fillMaxWidth(), onClick = onSaveLogs)
             }
         }
         item {

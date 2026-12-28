@@ -1099,12 +1099,35 @@ open class TrackpadActivity : Activity(), PadHost {
     /** The mode the Air last reported, or null before a reading. */
     @Volatile private var airMode: Int? = null
 
+    /** The plug-in [airMode] and [airNote] are from: Android gives glasses a new device name each time. */
+    @Volatile private var airDevice: String? = null
+
+    /**
+     * The mode the Menu shows. The XBX glasses' is kept by [com.hayeco.flipspaces.spatial.XbxStereo], which every switch and
+     * unplug goes through. An Air's is only as good as its plug-in (a tester's Menu said 3D after they were unplugged in 3D
+     * and came back in 2D).
+     */
+    private fun airModeNow(): Int? {
+        val device = com.hayeco.flipspaces.spatial.AirImuLink.find(this)
+        if (device?.deviceName != airDevice) {
+            airDevice = device?.deviceName
+            airMode = null
+            if (!airBusy) airNote = null
+        }
+        return if (xbx()) com.hayeco.flipspaces.spatial.XbxStereo.known.value else airMode
+    }
+
+    private fun xbx(): Boolean = com.hayeco.flipspaces.spatial.XbxStereo.connected(this)
+
     /** What the mode row says while there is no mode: reading, or the last problem. */
     @Volatile private var airNote: String? = null
 
     @Volatile private var airBusy = false
 
-    override fun airDisplayOffered(): Boolean = com.hayeco.flipspaces.spatial.AirImuLink.find(this) != null
+    override fun airDisplayOffered(): Boolean = com.hayeco.flipspaces.spatial.AirImuLink.find(this) != null && !xbx()
+
+    // Only once the mode is known: reading it would start the heartbeat, which takes the glasses' own buttons over.
+    override fun xbxDisplayShown(): Boolean = xbx() && com.hayeco.flipspaces.spatial.XbxStereo.known.value != null
 
     override fun airDisplayOn(): Boolean = com.hayeco.flipspaces.spatial.SpaceStore(this).airDisplayMode
 
@@ -1117,18 +1140,19 @@ open class TrackpadActivity : Activity(), PadHost {
     }
 
     override fun airDisplayLine(): String {
-        if (airMode == null && airNote == null && !airBusy) airRead(0L)
-        return airMode?.let { com.hayeco.flipspaces.core.spatial.AirDisplayMode.label(it) } ?: airNote ?: getString(R.string.pad_air_reading)
+        val mode = airModeNow()
+        if (mode == null && airNote == null && !airBusy) airRead(0L)
+        return mode?.let { com.hayeco.flipspaces.core.spatial.AirDisplayMode.label(it) } ?: airNote ?: getString(R.string.pad_air_reading)
     }
 
-    override fun airDisplayAction(): String = when (val m = airMode) {
+    override fun airDisplayAction(): String = when (val m = airModeNow()) {
         null -> getString(R.string.pad_air_read_again)
         else -> getString(if (com.hayeco.flipspaces.core.spatial.AirDisplayMode.isSideBySide(m)) R.string.pad_air_switch_to_2d else R.string.pad_air_switch_to_3d)
     }
 
     override fun airDisplaySwitch() {
         if (airBusy) return
-        val from = airMode
+        val from = airModeNow()
         if (from == null) {
             airRead(0L)
             return

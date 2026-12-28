@@ -93,6 +93,8 @@ class TrackpadMenu126Test {
         assertFalse(Item.AIR_DISPLAY in TrackpadMenu.items(session))
         assertEquals(listOf(Item.AIR_DISPLAY), TrackpadMenu.items(session.copy(airOffered = true)).filter { it == Item.AIR_DISPLAY || it == Item.AIR_DISPLAY_MODE })
         assertTrue(Item.AIR_DISPLAY_MODE in TrackpadMenu.items(session.copy(airOffered = true, airOn = true)))
+        // XBX glasses: their mode, without the Air's untested switch.
+        assertEquals(listOf(Item.AIR_DISPLAY_MODE), TrackpadMenu.items(session.copy(xbxShown = true)).filter { it == Item.AIR_DISPLAY || it == Item.AIR_DISPLAY_MODE })
         assertTrue(Item.SIDE_BY_SIDE_FLAT in TrackpadMenu.items(session.copy(sideBySideOn = true)))
         assertFalse(Item.SIDE_BY_SIDE_FLAT in TrackpadMenu.items(session))
         assertTrue(Item.DEVELOPER_CARD in TrackpadMenu.items(session.copy(developerShown = true)))

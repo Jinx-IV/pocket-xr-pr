@@ -10,4 +10,5 @@
     <string name="set_eye_mm">Distância entre os olhos: %1$d mm</string>
     <string name="set_stereo_help">Cada olho recebe a sua própria imagem, então as janelas ficam na distância delas. Desligado é o mais estável. O botão 3D / 2D no inicializador também muda isso.</string>
     <string name="set_helper_needed">O Space precisa do auxiliar para abrir seus apps como janelas.</string>
+    <string name="set_save_logs">Salvar os registros em Downloads</string>
 </resources>

@@ -10,4 +10,5 @@
     <string name="set_eye_mm">Écart des yeux : %1$d mm</string>
     <string name="set_stereo_help">Chaque œil reçoit sa propre image, les fenêtres sont donc à leur distance. Désactivé est le plus stable. Le bouton 3D / 2D du lanceur le change aussi.</string>
     <string name="set_helper_needed">Le Space a besoin de l\'assistant pour ouvrir vos applis en fenêtres.</string>
+    <string name="set_save_logs">Enregistrer les journaux dans Téléchargements</string>
 </resources>

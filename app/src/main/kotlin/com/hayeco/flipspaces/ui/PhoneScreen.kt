@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hayeco.flipspaces.R
 import com.hayeco.flipspaces.core.AppEntry
 import com.hayeco.flipspaces.core.ContentMode
@@ -86,6 +87,7 @@ fun PhoneScreen(
     onOpenHeadTracking: () -> Unit,
     onGlassesReport: () -> Unit,
     onSendLogs: () -> Unit = {},
+    onSaveLogs: () -> Unit = {},
     onGlassesCheck: () -> Unit = {},
     onOpenTour: () -> Unit = {},
     onOpenWhatsNew: () -> Unit = {},
@@ -171,7 +173,7 @@ fun PhoneScreen(
                 }
             }
         }
-        item { GlassesCard(glasses, hosting, onOpenTrackpad, onOpenHome) }
+        item { GlassesCard(glasses, hosting, presents, onOpenTrackpad, onOpenHome) }
         // What stops the Space from working, right under the glasses.
         banner?.let { b -> item { FlatBannerCard(b, onFix) } }
         // Unreleased (a vivo V2562, 23 Dec 2026: Turn on pressed three times for settings the phone refuses): not where
@@ -303,6 +305,7 @@ fun PhoneScreen(
                 row { NavRow(R.drawable.ic_whats_new, stringResource(R.string.whats_new_row), stringResource(R.string.whats_new_row_detail), onClick = onOpenWhatsNew) }
                 // 1.1.14: the logs to Mike by email, the one line saying what goes.
                 row { NavRow(R.drawable.ic_set_send, com.hayeco.flipspaces.core.LogBundle.BUTTON, com.hayeco.flipspaces.core.LogBundle.WHAT_IS_SENT, onClick = onSendLogs) }
+                row { NavRow(R.drawable.ic_set_report, stringResource(R.string.set_save_logs), onClick = onSaveLogs) }
             }
         }
         item {
@@ -435,15 +438,19 @@ fun FlatBannerCard(banner: FlatBanner, onFix: (FlatFix) -> Unit, modifier: Modif
 
 /** The glasses, in a picture and in words, and the two things done here: the trackpad, and Pocket XR on the glasses. */
 @Composable
-private fun GlassesCard(glasses: GlassesState, hosting: HostingAssessment?, onOpenTrackpad: () -> Unit, onOpenHome: () -> Unit) {
+private fun GlassesCard(glasses: GlassesState, hosting: HostingAssessment?, presents: Boolean, onOpenTrackpad: () -> Unit, onOpenHome: () -> Unit) {
     val connected = glasses is GlassesState.Connected
+    val xbxMode by com.hayeco.flipspaces.spatial.XbxStereo.known.collectAsStateWithLifecycle()
     GlassCard {
         GlassesArt(connected)
         when (glasses) {
             is GlassesState.Connected -> {
                 Text(glasses.display.name, style = MaterialTheme.typography.titleLarge)
                 StatusLine(stringResource(R.string.home_glasses_connected), true)
-                hosting?.let { Small(stringResource(R.string.home_mode_line, it.mode.label)) }
+                // A phone that only mirrors never says more than "not known yet", and the Space is drawn there without it.
+                val mode = xbxMode?.let { com.hayeco.flipspaces.core.spatial.AirDisplayMode.label(it) }
+                    ?: hosting?.mode?.takeUnless { presents && it == ContentMode.UNKNOWN }?.label
+                mode?.let { Small(stringResource(R.string.home_mode_line, it)) }
                 Small(glasses.display.summary)
                 if (hosting?.dexOwnsDisplay == true) Small(stringResource(R.string.home_dex_owns_display))
             }
