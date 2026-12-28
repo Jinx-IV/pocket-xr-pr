@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">摺疊的 Flip 手機會留在 Space 中</string>
     <string name="whats_new_folded_flip_body">在摺疊且只能鏡像的手機上，開啟 App 不再讓眼鏡回到鏡像。如果頭部追蹤需要 USB 存取權限，現在會有一個按鈕。</string>
     <string name="whats_new_folded_flip_tried">由一位 Galaxy Z Flip 6 測試者回報。尚未在該手機上試過。</string>
+    <string name="whats_new_one_usb_network_title">更多 XREAL One 眼鏡支援頭部追蹤</string>
+    <string name="whats_new_one_usb_network_body">有些 One 眼鏡啟動時 USB 網路是關閉的，所以視窗會隨頭部轉動。現在每次插上眼鏡時，Pocket XR 都會要求開啟它。Android 詢問時請允許 USB 存取。</string>
+    <string name="whats_new_one_usb_network_tried">一位使用 Pixel 9 Pro 和 One 的測試者在測試版中試過有效。每次插上都要求的做法尚未在眼鏡上試過。</string>
     <string name="whats_new_new_phone_helper_title">小幫手設定從正確的步驟開始</string>
     <string name="whats_new_new_phone_helper_body">在從未開啟過開發人員選項的手機上，設定會跳過這一步並卡在配對。現在應該會先開啟有「版本號碼」的頁面。</string>
     <string name="whats_new_new_phone_helper_tried">在 XREAL Beam Pro 的記錄中發現。尚未在手機上試過。</string>

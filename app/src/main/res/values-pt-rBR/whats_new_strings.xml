@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Celulares Flip dobrados continuam no Space</string>
     <string name="whats_new_folded_flip_body">Em um celular dobrado que só espelha, abrir um app não manda mais os óculos de volta para o espelhamento. Se o rastreamento de cabeça precisar de acesso USB, agora há um botão para isso.</string>
     <string name="whats_new_folded_flip_tried">Relatado por um testador com um Galaxy Z Flip 6. Ainda não testado nesse celular.</string>
+    <string name="whats_new_one_usb_network_title">Rastreamento de cabeça em mais óculos XREAL One</string>
+    <string name="whats_new_one_usb_network_body">Alguns óculos One começam com a rede USB desligada, então as janelas giravam com a sua cabeça. Agora o Pocket XR pede para ligá-la sempre que você conecta os óculos. Permita o acesso USB quando o Android pedir.</string>
+    <string name="whats_new_one_usb_network_tried">Funcionou em uma versão de teste para um testador com um Pixel 9 Pro e os One. Pedir a cada conexão ainda não foi testado nos óculos.</string>
     <string name="whats_new_new_phone_helper_title">A configuração do auxiliar começa na etapa certa</string>
     <string name="whats_new_new_phone_helper_body">Em um telefone onde as opções do desenvolvedor nunca tinham sido ativadas, a configuração pulava essa etapa e travava no pareamento. Agora ela deve abrir primeiro a página com o Número de compilação.</string>
     <string name="whats_new_new_phone_helper_tried">Encontrado nos registros de um XREAL Beam Pro. Ainda não testado em um telefone.</string>

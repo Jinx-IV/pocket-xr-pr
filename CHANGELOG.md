@@ -2,6 +2,15 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.9.8: Head tracking on an XREAL One with its USB network off
+
+- **Head tracking should work on an XREAL One that starts with its USB network off.** The windows turned with your head,
+  because head tracking comes over that network. Pocket XR now asks the glasses to turn it on each time you plug them
+  in. Allow USB access when Android asks. Found in logs from a tester with a Pixel 9 Pro and an XREAL One. Head tracking
+  worked for them in a test build that asked at most once in 10 minutes. Asking on every plug-in has not been tried on
+  glasses yet, and neither has any of it on a One Pro or 1S.
+- **The head tracking message says when the glasses' USB network is off** and what to do next. It used to blame Android.
+
 ## 1.9.7: Helper setup on a new phone
 
 - **The helper setup should start with Developer options on a phone where they were never turned on.** It skipped that
