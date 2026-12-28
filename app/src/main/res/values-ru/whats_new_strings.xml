@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Сложенные Flip остаются в Space</string>
     <string name="whats_new_folded_flip_body">На сложенном телефоне, который только дублирует экран, открытие приложения больше не возвращает очки к дублированию. Если отслеживанию головы нужен доступ по USB, теперь для этого есть кнопка.</string>
     <string name="whats_new_folded_flip_tried">Сообщил тестер с Galaxy Z Flip 6. На этом телефоне ещё не проверено.</string>
+    <string name="whats_new_new_phone_helper_title">Настройка помощника начинается с нужного шага</string>
+    <string name="whats_new_new_phone_helper_body">На телефоне, где параметры разработчика ни разу не включали, настройка пропускала этот шаг и застревала на сопряжении. Теперь сначала должна открываться страница с номером сборки.</string>
+    <string name="whats_new_new_phone_helper_tried">Найдено в журналах XREAL Beam Pro. На телефоне ещё не проверено.</string>
     <string name="whats_new_xbx_3d_title">3D на XREAL XBX A01+</string>
     <string name="whats_new_xbx_3d_body">Кнопка 3D теперь переключает эти очки в 3D, и каждый глаз видит своё изображение. Когда Space закрывается, они возвращаются в 2D.</string>
     <string name="whats_new_xbx_3d_tried">Проверено тестировщиком с Galaxy Z Flip 6 и XBX A01+. На A01 ещё не проверено.</string>

@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">I Flip chiusi restano nello Space</string>
     <string name="whats_new_folded_flip_body">Su un telefono chiuso che duplica soltanto, aprire un\'app non riporta più gli occhiali alla duplicazione. Se il tracciamento della testa ha bisogno dell\'accesso USB, ora c\'è un pulsante apposito.</string>
     <string name="whats_new_folded_flip_tried">Segnalato da un tester con un Galaxy Z Flip 6. Non ancora provato su quel telefono.</string>
+    <string name="whats_new_new_phone_helper_title">La configurazione dell\'helper parte dal passo giusto</string>
+    <string name="whats_new_new_phone_helper_body">Su un telefono dove le Opzioni sviluppatore non erano mai state attivate, la configurazione saltava quel passo e si bloccava all\'accoppiamento. Ora dovrebbe aprire prima la pagina con il Numero build.</string>
+    <string name="whats_new_new_phone_helper_tried">Trovato nei log di un XREAL Beam Pro. Non ancora provato su un telefono.</string>
     <string name="whats_new_xbx_3d_title">3D sugli XREAL XBX A01+</string>
     <string name="whats_new_xbx_3d_body">Il pulsante 3D ora passa questi occhiali al 3D, così ogni occhio riceve la propria immagine. Tornano in 2D quando lo Space si chiude.</string>
     <string name="whats_new_xbx_3d_tried">Provato da un tester con un Galaxy Z Flip 6 e gli XBX A01+. Non ancora provato sugli A01.</string>

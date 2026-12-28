@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">摺疊的 Flip 手機會留在 Space 中</string>
     <string name="whats_new_folded_flip_body">在摺疊且只能鏡像的手機上，開啟 App 不再讓眼鏡回到鏡像。如果頭部追蹤需要 USB 存取權限，現在會有一個按鈕。</string>
     <string name="whats_new_folded_flip_tried">由一位 Galaxy Z Flip 6 測試者回報。尚未在該手機上試過。</string>
+    <string name="whats_new_new_phone_helper_title">小幫手設定從正確的步驟開始</string>
+    <string name="whats_new_new_phone_helper_body">在從未開啟過開發人員選項的手機上，設定會跳過這一步並卡在配對。現在應該會先開啟有「版本號碼」的頁面。</string>
+    <string name="whats_new_new_phone_helper_tried">在 XREAL Beam Pro 的記錄中發現。尚未在手機上試過。</string>
     <string name="whats_new_xbx_3d_title">XREAL XBX A01+ 支援 3D</string>
     <string name="whats_new_xbx_3d_body">現在按 3D 按鈕即可將這款眼鏡切換到 3D，雙眼會各自看到自己的畫面。關閉 Space 後會回到 2D。</string>
     <string name="whats_new_xbx_3d_tried">由一位使用 Galaxy Z Flip 6 和 XBX A01+ 的測試者試過。尚未在 A01 上試過。</string>

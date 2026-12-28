@@ -96,6 +96,7 @@ internal class NoteWords(val title: String, val body: String, val tried: String)
 @Composable
 internal fun words(topic: WhatsNew.Topic): NoteWords {
     val (t, b, r) = when (topic) {
+        WhatsNew.Topic.NEW_PHONE_HELPER -> Triple(R.string.whats_new_new_phone_helper_title, R.string.whats_new_new_phone_helper_body, R.string.whats_new_new_phone_helper_tried)
         WhatsNew.Topic.XBX_3D -> Triple(R.string.whats_new_xbx_3d_title, R.string.whats_new_xbx_3d_body, R.string.whats_new_xbx_3d_tried)
         WhatsNew.Topic.MENU_TEXT -> Triple(R.string.whats_new_menu_text_title, R.string.whats_new_menu_text_body, R.string.whats_new_menu_text_tried)
         WhatsNew.Topic.SAVE_LOGS -> Triple(R.string.whats_new_save_logs_title, R.string.whats_new_save_logs_body, R.string.whats_new_save_logs_tried)

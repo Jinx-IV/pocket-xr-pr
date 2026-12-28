@@ -2,12 +2,14 @@
 
 Each release lists what changed for people using Pocket XR. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 1.9.7: Helper setup on a new phone
 
 - **The helper setup should start with Developer options on a phone where they were never turned on.** It skipped that
   step and opened Wireless debugging, which Android keeps shut until Developer options are on. The button now opens the
   page with Build number first. Found in logs from an XREAL Beam Pro with Air 2 Pro glasses, where setup got no further
   than pairing. Not tried on a phone yet.
+- **The hand tracking message says the VITURE Phantom Beast has no camera.** It named the Beast as one that has, which
+  could be read as both. Reported by an owner of the Phantom Beast.
 
 ## 1.9.6: 3D on the XREAL XBX A01+
 

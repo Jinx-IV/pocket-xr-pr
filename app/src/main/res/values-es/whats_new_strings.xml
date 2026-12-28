@@ -89,6 +89,9 @@
     <string name="whats_new_folded_flip_title">Los Flip plegados se quedan en el Space</string>
     <string name="whats_new_folded_flip_body">En un teléfono plegado que solo duplica, abrir una app ya no devuelve las gafas a la duplicación. Si el seguimiento de cabeza necesita acceso USB, ahora hay un botón para ello.</string>
     <string name="whats_new_folded_flip_tried">Informado por un tester con un Galaxy Z Flip 6. Aún no probado en ese teléfono.</string>
+    <string name="whats_new_new_phone_helper_title">La configuración del asistente empieza por el paso correcto</string>
+    <string name="whats_new_new_phone_helper_body">En un teléfono donde nunca se habían activado las opciones de desarrollador, la configuración se saltaba ese paso y se quedaba atascada en la vinculación. Ahora debería abrir primero la página con el Número de compilación.</string>
+    <string name="whats_new_new_phone_helper_tried">Detectado en los registros de un XREAL Beam Pro. Aún no se ha probado en un teléfono.</string>
     <string name="whats_new_xbx_3d_title">3D en las XREAL XBX A01+</string>
     <string name="whats_new_xbx_3d_body">El botón 3D ahora pasa estas gafas a 3D, así que cada ojo recibe su propia imagen. Vuelven a 2D cuando se cierra el Space.</string>
     <string name="whats_new_xbx_3d_tried">Probado por un tester con un Galaxy Z Flip 6 y las XBX A01+. Aún no se ha probado en las A01.</string>
