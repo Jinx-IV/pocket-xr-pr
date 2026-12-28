@@ -1105,6 +1105,11 @@
     <string name="spatial_head_searching">Recherche du réseau USB des lunettes.</string>
     <string name="spatial_head_no_network">Aucun réseau USB vers les lunettes. Android liste : %1$s. %2$s n\'a peut-être pas activé l\'interface NCM ou ECM des lunettes.</string>
     <string name="spatial_head_no_networks">aucun réseau</string>
+    <string name="spatial_head_one_no_network">Le réseau USB des lunettes est désactivé. Le suivi de la tête passe par lui, donc les fenêtres tournent avec votre tête pour l\'instant.</string>
+    <string name="spatial_head_one_net_access">Autorisez l\'accès USB quand Android le demande pour que Pocket XR puisse l\'activer. Si Android ne demande rien, débranchez les lunettes et rebranchez-les.</string>
+    <string name="spatial_head_one_net_already_on">Les lunettes indiquent qu\'il est activé, mais le téléphone ne le voit pas. Débranchez-les et rebranchez-les.</string>
+    <string name="spatial_head_one_net_not_back">Pocket XR a demandé aux lunettes de l\'activer, mais il n\'est pas apparu. Débranchez-les et rebranchez-les.</string>
+    <string name="spatial_head_one_net_failed">Pocket XR n\'a pas pu demander aux lunettes de l\'activer. Débranchez-les et rebranchez-les.</string>
     <string name="spatial_head_hid_glasses">Ces lunettes (USB %1$04X:%2$04X) envoient le suivi de la tête par USB HID, comme la famille Air de XREAL, et non par un réseau USB. Pocket XR ne le lit en HID que sur les Air, Air 2, Air 2 Pro et Air 2 Ultra, le suivi de la tête n\'est donc pas encore disponible sur ces lunettes ; l\'Espace reste verrouillé sur la tête. Interfaces USB : %3$s.</string>
     <string name="spatial_head_none_listed">aucune listée</string>
     <string name="spatial_head_viture_beast_off">Le suivi de la tête VITURE est désactivé pour les VITURE Beast (USB %1$04X:%2$04X), l\'Espace reste donc devant vous et tourne avec votre tête. Activez le suivi de la tête VITURE sur l\'écran du suivi de la tête pour regarder autour de vous dans l\'Espace.</string>

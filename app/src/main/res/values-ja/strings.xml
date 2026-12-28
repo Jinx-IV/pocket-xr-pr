@@ -1085,6 +1085,11 @@
     <string name="spatial_head_searching">グラスの USB ネットワークを探しています。</string>
     <string name="spatial_head_no_network">グラスへの USB ネットワークがありません。Android の一覧: %1$s。%2$s がグラスの NCM または ECM インターフェースを起動していない可能性があります。</string>
     <string name="spatial_head_no_networks">ネットワークなし</string>
+    <string name="spatial_head_one_no_network">グラスの USB ネットワークがオフです。ヘッドトラッキングはこのネットワークを使うため、今はウィンドウが頭と一緒に動きます。</string>
+    <string name="spatial_head_one_net_access">Android に確認されたら USB アクセスを許可してください。Pocket XR がネットワークをオンにします。確認が出ない場合は、グラスを抜いてもう一度接続してください。</string>
+    <string name="spatial_head_one_net_already_on">グラスはオンだと応答していますが、スマートフォンから見えません。グラスを抜いてもう一度接続してください。</string>
+    <string name="spatial_head_one_net_not_back">Pocket XR がグラスにオンにするよう求めましたが、ネットワークが現れません。グラスを抜いてもう一度接続してください。</string>
+    <string name="spatial_head_one_net_failed">Pocket XR はグラスにオンにするよう求めることができませんでした。グラスを抜いてもう一度接続してください。</string>
     <string name="spatial_head_hid_glasses">このグラス（USB %1$04X:%2$04X）は、XREAL の Air シリーズと同じく、USB ネットワークではなく USB HID でヘッドトラッキングを送ります。Pocket XR が HID で読み取れるのは Air、Air 2、Air 2 Pro、Air 2 Ultra のみのため、このグラスではまだヘッドトラッキングを使えません。スペースはヘッドロックのままです。USB インターフェース: %3$s。</string>
     <string name="spatial_head_none_listed">なし</string>
     <string name="spatial_head_viture_beast_off">VITURE Beast（USB %1$04X:%2$04X）では VITURE ヘッドトラッキングがオフになっているため、スペースは正面にあり、頭と一緒に回ります。スペースを見回すには、ヘッドトラッキングの画面で VITURE ヘッドトラッキングをオンにしてください。</string>
