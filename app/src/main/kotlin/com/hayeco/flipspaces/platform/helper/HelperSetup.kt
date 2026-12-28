@@ -71,9 +71,13 @@ object HelperSetup {
     /**
      * Unreleased: whether Developer options are on, from their own setting, USB debugging and Wireless debugging
      * ([HelperNextStep.developerOptions]); after the About phone step was already shown once, a 0 no longer holds setup up.
+     *
+     * A phone where they were never turned on has no such setting at all, and Android's own Settings then counts them as
+     * off. So a missing one is off here too, not unknown (28 Dec 2026, a Beam Pro on 1.9.6: read as unknown, setup went
+     * to pairing, six times, with Wireless debugging still off).
      */
     fun developerOptions(context: Context): Boolean? {
-        val flag = globalFlag(context, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED)
+        val flag = globalFlag(context, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, missing = false)
         val usb = globalFlag(context, Settings.Global.ADB_ENABLED)
         val wireless = globalFlag(context, ADB_WIFI_ENABLED)
         val on = HelperNextStep.developerOptions(flag, usb, wireless, developerStepShown)
@@ -84,9 +88,13 @@ object HelperSetup {
     /** Unreleased: About phone was opened for Developer options once since Pocket XR started. Main thread only. */
     private var developerStepShown = false
 
-    /** A 0/1 global setting, or null when it is missing or this app may not read it (some phones hide Wireless debugging's). */
-    fun globalFlag(context: Context, name: String): Boolean? = runCatching {
-        Settings.Global.getInt(context.contentResolver, name, -1).takeIf { it >= 0 }?.let { it != 0 }
+    /**
+     * A 0/1 global setting, [missing] where the phone has no such setting, or null where this app may not read it (some
+     * phones hide Wireless debugging's).
+     */
+    fun globalFlag(context: Context, name: String, missing: Boolean? = null): Boolean? = runCatching {
+        val value = Settings.Global.getInt(context.contentResolver, name, -1)
+        if (value >= 0) value != 0 else missing
     }.getOrNull()
 
     /**
