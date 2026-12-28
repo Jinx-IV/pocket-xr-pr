@@ -103,6 +103,15 @@
     <string name="whats_new_folded_flip_title">Folded Flip phones stay in the Space</string>
     <string name="whats_new_folded_flip_body">On a folded phone that only mirrors, opening an app no longer sends the glasses back to mirroring. If head tracking needs USB access, there is now a button for it.</string>
     <string name="whats_new_folded_flip_tried">Reported by a Galaxy Z Flip 6 tester. Not tried on that phone yet.</string>
+    <string name="whats_new_xbx_3d_title">3D on the XREAL XBX A01+</string>
+    <string name="whats_new_xbx_3d_body">The 3D button now switches these glasses to 3D, so each eye gets its own picture. They go back to 2D when the Space closes.</string>
+    <string name="whats_new_xbx_3d_tried">Tried by a tester with a Galaxy Z Flip 6 and the XBX A01+. Not tried on the A01 yet.</string>
+    <string name="whats_new_menu_text_title">The Menu shows all of its text</string>
+    <string name="whats_new_menu_text_body">The top of the phone\'s Menu and its buttons should no longer cut off text in Russian, German or at a larger text size.</string>
+    <string name="whats_new_menu_text_tried">Reported by Anton Kravchenko. Not tried on a phone yet.</string>
+    <string name="whats_new_save_logs_title">Save logs to Downloads</string>
+    <string name="whats_new_save_logs_body">If sending logs doesn\'t work, you can now save them to your phone\'s Downloads folder. It\'s next to Send logs.</string>
+    <string name="whats_new_save_logs_tried">For a tester whose logs would not save to Google Drive. Not tried on a phone yet.</string>
     <string name="whats_new_back_choices_title">All three choices when you go back</string>
     <string name="whats_new_back_choices_body">When Back might close an app, the question should now show all of its text and its Close window button.</string>
     <string name="whats_new_back_choices_tried">Found in a video from Anton Kravchenko. Not tried on glasses yet.</string>

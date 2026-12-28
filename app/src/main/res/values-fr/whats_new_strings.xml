@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">Les Flip pliés restent dans le Space</string>
     <string name="whats_new_folded_flip_body">Sur un téléphone plié qui ne fait que dupliquer, ouvrir une app ne renvoie plus les lunettes à la duplication. Si le suivi de la tête a besoin de l\'accès USB, il y a maintenant un bouton pour cela.</string>
     <string name="whats_new_folded_flip_tried">Signalé par un testeur avec un Galaxy Z Flip 6. Pas encore essayé sur ce téléphone.</string>
+    <string name="whats_new_xbx_3d_title">La 3D sur les XREAL XBX A01+</string>
+    <string name="whats_new_xbx_3d_body">Le bouton 3D fait maintenant passer ces lunettes en 3D, et chaque œil reçoit sa propre image. Elles reviennent en 2D quand le Space se ferme.</string>
+    <string name="whats_new_xbx_3d_tried">Essayé par un testeur avec un Galaxy Z Flip 6 et les XBX A01+. Pas encore essayé sur les A01.</string>
+    <string name="whats_new_menu_text_title">Le menu affiche tout son texte</string>
+    <string name="whats_new_menu_text_body">Le haut du menu du téléphone et ses boutons ne devraient plus couper le texte en russe, en allemand ou avec un texte plus grand.</string>
+    <string name="whats_new_menu_text_tried">Signalé par Anton Kravchenko. Pas encore essayé sur un téléphone.</string>
+    <string name="whats_new_save_logs_title">Enregistrer les journaux dans Téléchargements</string>
+    <string name="whats_new_save_logs_body">Si l\'envoi des journaux ne marche pas, vous pouvez maintenant les enregistrer dans le dossier Téléchargements du téléphone. C\'est à côté de l\'option d\'envoi.</string>
+    <string name="whats_new_save_logs_tried">Pour un testeur qui ne pouvait pas enregistrer ses journaux dans Google Drive. Pas encore essayé sur un téléphone.</string>
     <string name="whats_new_back_choices_title">Les trois choix quand vous revenez en arrière</string>
     <string name="whats_new_back_choices_body">Quand Retour risque de fermer une appli, la question devrait maintenant afficher tout son texte et le bouton pour fermer la fenêtre.</string>
     <string name="whats_new_back_choices_tried">Repéré dans une vidéo d\'Anton Kravchenko. Pas encore essayé avec des lunettes.</string>

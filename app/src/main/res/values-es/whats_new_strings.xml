@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">Los Flip plegados se quedan en el Space</string>
     <string name="whats_new_folded_flip_body">En un teléfono plegado que solo duplica, abrir una app ya no devuelve las gafas a la duplicación. Si el seguimiento de cabeza necesita acceso USB, ahora hay un botón para ello.</string>
     <string name="whats_new_folded_flip_tried">Informado por un tester con un Galaxy Z Flip 6. Aún no probado en ese teléfono.</string>
+    <string name="whats_new_xbx_3d_title">3D en las XREAL XBX A01+</string>
+    <string name="whats_new_xbx_3d_body">El botón 3D ahora pasa estas gafas a 3D, así que cada ojo recibe su propia imagen. Vuelven a 2D cuando se cierra el Space.</string>
+    <string name="whats_new_xbx_3d_tried">Probado por un tester con un Galaxy Z Flip 6 y las XBX A01+. Aún no se ha probado en las A01.</string>
+    <string name="whats_new_menu_text_title">El menú muestra todo su texto</string>
+    <string name="whats_new_menu_text_body">La parte superior del menú del teléfono y sus botones ya no deberían cortar el texto en ruso, en alemán o con un tamaño de texto mayor.</string>
+    <string name="whats_new_menu_text_tried">Informado por Anton Kravchenko. Aún no se ha probado en un teléfono.</string>
+    <string name="whats_new_save_logs_title">Guardar los registros en Descargas</string>
+    <string name="whats_new_save_logs_body">Si no puedes enviar los registros, ahora puedes guardarlos en la carpeta Descargas del teléfono. Está junto a la opción de enviarlos.</string>
+    <string name="whats_new_save_logs_tried">Para un tester que no podía guardar sus registros en Google Drive. Aún no se ha probado en un teléfono.</string>
     <string name="whats_new_back_choices_title">Las tres opciones al volver atrás</string>
     <string name="whats_new_back_choices_body">Cuando Atrás puede cerrar una app, la pregunta ahora debería mostrar todo su texto y el botón para cerrar la ventana.</string>
     <string name="whats_new_back_choices_tried">Visto en un vídeo de Anton Kravchenko. Aún no se ha probado con gafas.</string>

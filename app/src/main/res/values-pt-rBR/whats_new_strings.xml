@@ -89,6 +89,15 @@
     <string name="whats_new_folded_flip_title">Celulares Flip dobrados continuam no Space</string>
     <string name="whats_new_folded_flip_body">Em um celular dobrado que só espelha, abrir um app não manda mais os óculos de volta para o espelhamento. Se o rastreamento de cabeça precisar de acesso USB, agora há um botão para isso.</string>
     <string name="whats_new_folded_flip_tried">Relatado por um testador com um Galaxy Z Flip 6. Ainda não testado nesse celular.</string>
+    <string name="whats_new_xbx_3d_title">3D nos XREAL XBX A01+</string>
+    <string name="whats_new_xbx_3d_body">O botão 3D agora muda estes óculos para 3D, e cada olho recebe a sua própria imagem. Eles voltam para 2D quando o Space é fechado.</string>
+    <string name="whats_new_xbx_3d_tried">Testado por um testador com um Galaxy Z Flip 6 e os XBX A01+. Ainda não testado nos A01.</string>
+    <string name="whats_new_menu_text_title">O menu mostra todo o texto</string>
+    <string name="whats_new_menu_text_body">A parte de cima do menu do telefone e os seus botões não devem mais cortar o texto em russo, em alemão ou com um tamanho de texto maior.</string>
+    <string name="whats_new_menu_text_tried">Relatado por Anton Kravchenko. Ainda não testado em um telefone.</string>
+    <string name="whats_new_save_logs_title">Salvar os registros em Downloads</string>
+    <string name="whats_new_save_logs_body">Se não der para enviar os registros, agora você pode salvá-los na pasta Downloads do telefone. A opção fica ao lado da de enviar.</string>
+    <string name="whats_new_save_logs_tried">Para um testador que não conseguia salvar os registros no Google Drive. Ainda não testado em um telefone.</string>
     <string name="whats_new_back_choices_title">As três opções ao voltar</string>
     <string name="whats_new_back_choices_body">Quando Voltar pode fechar um app, a pergunta agora deve mostrar todo o texto e o botão para fechar a janela.</string>
     <string name="whats_new_back_choices_tried">Visto em um vídeo de Anton Kravchenko. Ainda não testado com óculos.</string>
