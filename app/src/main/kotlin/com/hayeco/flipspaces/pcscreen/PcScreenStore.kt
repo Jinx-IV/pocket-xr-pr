@@ -79,6 +79,11 @@ class PcScreenStore(context: Context, val slot: Int = 0) {
         get() = prefs.getBoolean(KEY_PRECISE, false)
         set(value) = prefs.edit().putBoolean(KEY_PRECISE, value).apply()
 
+    /** Bare-hand single-pinch-drag scrolls (native touch when supported, wheel fallback otherwise); double-pinch drags left button. */
+    var pinchScroll: Boolean
+        get() = prefs.getBoolean(KEY_PINCH_SCROLL, true)
+        set(value) = prefs.edit().putBoolean(KEY_PINCH_SCROLL, value).apply()
+
     /** The clipboard shared with the PC while streaming (Apollo). */
     var clipboard: Boolean
         get() = prefs.getBoolean(KEY_CLIPBOARD, true)
@@ -179,6 +184,7 @@ class PcScreenStore(context: Context, val slot: Int = 0) {
         private const val KEY_SOUND = "sound"
         private const val KEY_MOUSE = "mouse"
         private const val KEY_PRECISE = "precise"
+        private const val KEY_PINCH_SCROLL = "pinch_scroll"
         private const val KEY_CLIPBOARD = "clipboard"
         private const val KEY_STATS = "stats"
         private const val KEY_CODEC = "codec"

@@ -98,6 +98,7 @@
     <string name="pc_screen_mouse_exact">Exact</string>
     <string name="pc_screen_mouse_moves">Moves</string>
     <string name="pc_screen_precise">Precise pointer</string>
+    <string name="pc_screen_pinch_scroll">Pinch scroll</string>
     <string name="pc_screen_clipboard">Share clipboard</string>
     <string name="pc_screen_stats">Stats on the screen</string>
     <string name="pc_screen_off">Off</string>

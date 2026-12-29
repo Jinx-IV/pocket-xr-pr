@@ -69,8 +69,8 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
     private lateinit var surface: SurfaceView
     private lateinit var rightClickRing: PcScreenRightClickRingView
 
-    private val longPress by lazy {
-        PcScreenLongPress(
+    private val scrollTouch by lazy {
+        PcScreenScrollTouch(
             scheduleDelayed = { delayMs, task -> main.postDelayed(task, delayMs) },
             cancelDelayed = { task -> main.removeCallbacks(task) },
             onArmed = { armed ->
@@ -92,12 +92,27 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
                     MoonBridge.sendMousePosition(x.toShort(), y.toShort(), w.toShort(), h.toShort())
                 }
             },
+            onMoveCursor = { ev -> position(ev) },
             onButton = { action, button -> MoonBridge.sendMouseButton(action, button) },
+            onVScroll = { amount -> MoonBridge.sendMouseHighResScroll(amount) },
+            onHScroll = { amount -> MoonBridge.sendMouseHighResHScroll(amount) },
+            onTouch = { type, id, x, y, pressure, major, minor, rot ->
+                MoonBridge.sendTouchEvent(type, id, x, y, pressure, major, minor, rot)
+            },
+            onTouchFallback = {
+                Log.i(TAG, "host lacks touch events (LI_ERR_UNSUPPORTED); falling back to high-res wheel scroll")
+            },
+            onPicturePoint = { ev, idx ->
+                val pt = onPictureAt(ev, idx)
+                PcScreenScrollTouch.PictureCoord(pt.x, pt.y, pt.width, pt.height)
+            },
             pressAction = MouseButtonPacket.PRESS_EVENT,
             releaseAction = MouseButtonPacket.RELEASE_EVENT,
             leftButton = MouseButtonPacket.BUTTON_LEFT,
             rightButton = MouseButtonPacket.BUTTON_RIGHT,
-        )
+        ).apply {
+            pinchScrollEnabled = store.pinchScroll
+        }
     }
 
     private var connection: NvConnection? = null
@@ -631,6 +646,11 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
         box.addView(kit.setting(getString(R.string.pc_screen_precise), kit.segmented(listOf(off, on), if (store.precise) 1 else 0) {
             store.precise = it == 1; fillPicture(box)
         }))
+        box.addView(kit.setting(getString(R.string.pc_screen_pinch_scroll), kit.segmented(listOf(off, on), if (store.pinchScroll) 1 else 0) {
+            store.pinchScroll = it == 1
+            scrollTouch.pinchScrollEnabled = store.pinchScroll
+            fillPicture(box)
+        }))
         box.addView(kit.setting(getString(R.string.pc_screen_clipboard), kit.segmented(listOf(off, on), if (store.clipboard) 1 else 0) {
             store.clipboard = it == 1; fillPicture(box)
         }))
@@ -1162,7 +1182,7 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
         generation++
         starting = false
         if (streaming) runCatching { gamepad.releaseAll() }
-        longPress.cancel()
+        scrollTouch.reset(sendCancelAll = streaming)
         releaseHeldButton()
         if (::rightClickRing.isInitialized) rightClickRing.clear()
         streaming = false
@@ -1227,7 +1247,7 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
         if (!streaming) return super.dispatchGenericMotionEvent(event)
         if (gamepad.motion(event)) return true
         when (event.actionMasked) {
-            MotionEvent.ACTION_HOVER_MOVE, MotionEvent.ACTION_HOVER_ENTER -> if (!longPress.isPending && !longPress.isClicking) position(event)
+            MotionEvent.ACTION_HOVER_MOVE, MotionEvent.ACTION_HOVER_ENTER -> if (!scrollTouch.isHoldPending) position(event)
             MotionEvent.ACTION_SCROLL -> {
                 val v = event.getAxisValue(MotionEvent.AXIS_VSCROLL)
                 if (v != 0f) MoonBridge.sendMouseHighResScroll((v * 120).toInt().toShort())
@@ -1240,73 +1260,8 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
     }
 
     private fun mouse(event: MotionEvent) {
-        when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN -> mouseDown(event)
-            MotionEvent.ACTION_POINTER_DOWN -> {
-                if (longPress.flushLeftDown()) heldButton = MouseButtonPacket.BUTTON_LEFT
-                position(event)
-            }
-            MotionEvent.ACTION_MOVE -> mouseMove(event)
-            MotionEvent.ACTION_POINTER_UP -> {
-                if (longPress.onPointerUp(event.getPointerId(event.actionIndex))) return
-                position(event)
-            }
-            MotionEvent.ACTION_UP -> mouseUp(event)
-            MotionEvent.ACTION_CANCEL -> {
-                longPress.cancel()
-                releaseHeldButton()
-            }
-            else -> position(event)
-        }
-    }
-
-    private fun mouseDown(event: MotionEvent) {
-        longPress.finishClick()
-        releaseHeldButton()
-        position(event)
-        if (!PcScreenLongPress.shouldBypass(event)) {
-            val idx = event.actionIndex
-            val pt = onPicture(event)
-            longPress.onDown(
-                PcScreenLongPress.DownPoint(
-                    pointerId = event.getPointerId(idx),
-                    viewX = event.getX(idx),
-                    viewY = event.getY(idx),
-                    picX = pt.x,
-                    picY = pt.y,
-                    picW = pt.width,
-                    picH = pt.height,
-                    downTimeMs = event.eventTime,
-                ),
-            )
-            return
-        }
-        heldButton = if (event.buttonState and MotionEvent.BUTTON_SECONDARY != 0) MouseButtonPacket.BUTTON_RIGHT
-        else MouseButtonPacket.BUTTON_LEFT
-        MoonBridge.sendMouseButton(MouseButtonPacket.PRESS_EVENT, heldButton)
-    }
-
-    private fun mouseMove(event: MotionEvent) {
-        if (longPress.isPending) {
-            val idx = event.findPointerIndex(longPress.pendingPointerId)
-            if (idx >= 0 && longPress.onMove(event.getX(idx), event.getY(idx))) return
-            if (idx < 0) longPress.flushLeftDown()
-            heldButton = MouseButtonPacket.BUTTON_LEFT
-            // Return so Moonlight's coalesced currentAbsoluteMouseState transmits the down-point position before BUTTON_LEFT press
-            // rather than being overwritten in the same microsecond by this move event's post-slop coordinates.
-            return
-        }
-        position(event)
-    }
-
-    private fun mouseUp(event: MotionEvent) {
-        val canceled = (event.flags and MotionEvent.FLAG_CANCELED) != 0
-        if (longPress.onUp(event.eventTime, canceled)) {
-            heldButton = 0
-            return
-        }
-        position(event)
-        releaseHeldButton()
+        scrollTouch.pinchScrollEnabled = store.pinchScroll
+        scrollTouch.onTouchEvent(event)
     }
 
     private fun releaseHeldButton() {
@@ -1359,16 +1314,21 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
      * display is mapped with the same fit. Mapped over this window's SurfaceView only when the pictures are drawn there
      * (no Space panel surface), as before.
      */
-    private fun onPicture(event: MotionEvent): PcScreenGeometry.PicturePoint {
+    private fun onPicture(event: MotionEvent): PcScreenGeometry.PicturePoint = onPictureAt(event, event.actionIndex)
+
+    private fun onPictureAt(event: MotionEvent, pointerIndex: Int): PcScreenGeometry.PicturePoint {
+        val idx = pointerIndex.coerceIn(0, (event.pointerCount - 1).coerceAtLeast(0))
         val onPanel = decoder?.let { !it.isOn(surface.holder.surface) } ?: (PcScreenSurfaces.current?.isValid == true)
         if (onPanel) {
             if (displayW <= 0) noteWindowPlace()
-            PcScreenGeometry.onPicture(event.rawX, event.rawY, displayW, displayH, streamW, streamH)?.let { return it }
+            val rx = if (idx == 0) event.rawX else event.getRawX(idx)
+            val ry = if (idx == 0) event.rawY else event.getRawY(idx)
+            PcScreenGeometry.onPicture(rx, ry, displayW, displayH, streamW, streamH)?.let { return it }
         }
         val w = surface.width.coerceAtLeast(1)
         val h = surface.height.coerceAtLeast(1)
         return PcScreenGeometry.PicturePoint(
-            (event.x - surface.left).toInt().coerceIn(0, w - 1), (event.y - surface.top).toInt().coerceIn(0, h - 1), w, h,
+            (event.getX(idx) - surface.left).toInt().coerceIn(0, w - 1), (event.getY(idx) - surface.top).toInt().coerceIn(0, h - 1), w, h,
         )
     }
 
@@ -1429,7 +1389,8 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
     }
 
     private fun updateLongPressSlop() {
-        longPress.slopPx = PcScreenLongPress.defaultSlopPx(
+        scrollTouch.density = resources.displayMetrics.density
+        scrollTouch.slopPx = PcScreenLongPress.defaultSlopPx(
             isAndroidXr = com.hayeco.flipspaces.XrHomeActivity.isAndroidXr(this),
             density = resources.displayMetrics.density,
             scaledTouchSlop = android.view.ViewConfiguration.get(this).scaledTouchSlop,
@@ -1503,7 +1464,7 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
         val held = PcScreenParked.Stream(c, d, listener, activeAddress, relativeMouse, mouseFactor, placeOnEnter, streamW, streamH, shapedToWindow, end)
         if (!PcScreenParked.park(held)) return false
         runCatching { gamepad.releaseAll() }
-        longPress.cancel()
+        scrollTouch.reset(sendCancelAll = true)
         releaseHeldButton()
         if (::rightClickRing.isInitialized) rightClickRing.clear()
         clip?.stop()
@@ -1547,12 +1508,13 @@ open class PcScreenActivity : Activity(), NvConnectionListener, SurfaceHolder.Ca
         super.onWindowFocusChanged(hasFocus)
         // Android lets the phone's clipboard be read only by the app with focus.
         if (hasFocus) clip?.phoneToPc()
-        else longPress.cancel()
+        else scrollTouch.reset(sendCancelAll = streaming)
     }
 
     override fun connectionStarted() {
         streaming = true
         sessionStarted = true
+        scrollTouch.onNewStream()
         // Unreleased (the Aura puck): the session is open on the computer until this PC screen ends it ([PcScreenCloseWatch]).
         Thread({ store.noteOpenSession(activeAddress ?: store.address) }, "PcScreen-note").start()
         main.post { startClipboard() }
