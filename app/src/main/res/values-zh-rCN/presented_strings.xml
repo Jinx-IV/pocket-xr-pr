@@ -7,4 +7,5 @@
     <string name="presented_close_space">关闭 Space</string>
     <string name="space_full_screen_presented">这部手机无法在眼镜上全屏打开应用， 因此改为让窗口铺满视野。 按“沉浸”即可返回。</string>
     <string name="space_protected_presented">%1$s 在这里只显示黑屏， 可能是因为视频受保护。 这部手机无法在眼镜上显示受保护的视频。 点按即可隐藏此提示。</string>
+    <string name="space_protected_presented_dex">%1$s 在这里只显示黑屏， 可能是因为视频受保护。 要观看， 请开启 Samsung DeX， 然后重新打开 %1$s。 点按即可隐藏此提示。</string>
 </resources>
