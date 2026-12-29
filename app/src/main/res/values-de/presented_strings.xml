@@ -7,4 +7,5 @@
     <string name="presented_close_space">Space schließen</string>
     <string name="space_full_screen_presented">Dieses Telefon kann Apps nicht im Vollbild auf der Brille öffnen. Stattdessen füllt das Fenster deine Sicht. Mit Immersiv geht es zurück.</string>
     <string name="space_protected_presented">%1$s zeigt hier nur Schwarz, wahrscheinlich weil das Video geschützt ist. Dieses Telefon kann geschützte Videos nicht auf der Brille zeigen. Zum Ausblenden tippen.</string>
+    <string name="space_protected_presented_dex">%1$s zeigt hier nur Schwarz, wahrscheinlich weil das Video geschützt ist. Schalte zum Ansehen Samsung DeX ein und öffne %1$s erneut. Zum Ausblenden tippen.</string>
 </resources>

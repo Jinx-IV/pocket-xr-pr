@@ -7,4 +7,5 @@
     <string name="presented_close_space">Space を閉じる</string>
     <string name="space_full_screen_presented">このスマートフォンでは グラスにアプリを全画面で開けません。 代わりにウィンドウを視界いっぱいに表示します。 戻るには「没入」を押してください。</string>
     <string name="space_protected_presented">%1$s は黒く表示されます。 動画が保護されているようです。 このスマートフォンでは 保護された動画をグラスに表示できません。 タップで閉じます。</string>
+    <string name="space_protected_presented_dex">%1$s は黒く表示されます。 動画が保護されているようです。 見るには Samsung DeX をオンにして %1$s を開き直してください。 タップで閉じます。</string>
 </resources>

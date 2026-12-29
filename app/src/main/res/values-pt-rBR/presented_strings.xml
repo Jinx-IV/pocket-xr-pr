@@ -7,4 +7,5 @@
     <string name="presented_close_space">Fechar o Space</string>
     <string name="space_full_screen_presented">Este celular não consegue abrir apps em tela cheia nos óculos, então a janela preenche a sua visão. Toque em Imersivo para voltar.</string>
     <string name="space_protected_presented">%1$s só aparece em preto aqui, provavelmente porque o vídeo é protegido. Este celular não consegue mostrar vídeo protegido nos óculos. Toque para ocultar este aviso.</string>
+    <string name="space_protected_presented_dex">%1$s só aparece em preto aqui, provavelmente porque o vídeo é protegido. Para assistir, ative o Samsung DeX e abra %1$s de novo. Toque para ocultar este aviso.</string>
 </resources>

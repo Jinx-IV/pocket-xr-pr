@@ -4679,8 +4679,15 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
 
     /** The offer on a black window: open it full screen, or in Presentation mode, where nothing can, only the reason. */
     private fun protectedOffer(label: String, secure: Boolean): String =
-        if (cannotOpenFullScreen()) str(R.string.space_protected_presented, label)
+        if (cannotOpenFullScreen()) protectedPresented(label)
         else ProtectedOffer.message(label, secure)
+
+    /**
+     * Unreleased (a Reddit user with a Galaxy S24+, 28 Dec 2026, told "This phone can't show protected video"):
+     * where the phone has DeX, turning it on gives the glasses a screen apps can open on, so the reason says that instead.
+     */
+    private fun protectedPresented(label: String): String =
+        str(if (com.hayeco.flipspaces.platform.WindowingProbe.dexInstalled(context)) R.string.space_protected_presented_dex else R.string.space_protected_presented, label)
 
     /** Opens a protected panel's app as a DeX window on the glasses and drops the panel. */
     private fun openInDex(p: PanelGl) {
@@ -6033,14 +6040,14 @@ class SpaceRenderer(private val context: Context) : GLSurfaceView.Renderer {
                     if (p.panel.packageName !in packages || p.offerDismissed) return@secure
                     Log.i(PANEL_TAG, "panel ${p.panel.id} $label: FLAG_SECURE window on display $d; offering a DeX window")
                     p.offer = protectedOffer(label, secure = true)
-                    problem = if (cannotOpenFullScreen()) str(R.string.space_protected_presented, label) else str(R.string.space_problem_protects, label)
+                    problem = if (cannotOpenFullScreen()) protectedPresented(label) else str(R.string.space_problem_protects, label)
                 }
             }
         }
         if (now && !was && p.offer == null) {
             Log.i(PANEL_TAG, "panel ${p.panel.id} $label: black for ${p.black.blackForMs} ms while drawing; offering a DeX window")
             p.offer = protectedOffer(label, secure = false)
-            problem = if (cannotOpenFullScreen()) str(R.string.space_protected_presented, label) else str(R.string.space_problem_looks_protected, label)
+            problem = if (cannotOpenFullScreen()) protectedPresented(label) else str(R.string.space_problem_looks_protected, label)
         } else if (!p.black.blackLongEnough && p.offer != null) {
             p.offer = null
         }

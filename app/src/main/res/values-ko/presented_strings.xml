@@ -7,4 +7,5 @@
     <string name="presented_close_space">Space 닫기</string>
     <string name="space_full_screen_presented">이 휴대전화는 안경에서 앱을 전체 화면으로 열 수 없어 대신 창이 시야를 채웁니다. 돌아가려면 몰입을 누르세요.</string>
     <string name="space_protected_presented">%1$s 창이 검게만 보입니다. 동영상이 보호되어 있기 때문일 수 있습니다. 이 휴대전화는 보호된 동영상을 안경에 표시할 수 없습니다. 탭하면 이 안내가 사라집니다.</string>
+    <string name="space_protected_presented_dex">%1$s 창이 검게만 보입니다. 동영상이 보호되어 있기 때문일 수 있습니다. 보려면 Samsung DeX를 켜고 %1$s 앱을 다시 여세요. 탭하면 이 안내가 사라집니다.</string>
 </resources>

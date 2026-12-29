@@ -7,4 +7,5 @@
     <string name="presented_close_space">Cerrar el Space</string>
     <string name="space_full_screen_presented">Este teléfono no puede abrir apps a pantalla completa en las gafas, así que la ventana llena tu vista. Pulsa Inmersivo para volver.</string>
     <string name="space_protected_presented">%1$s solo se ve en negro aquí, probablemente porque su vídeo está protegido. Este teléfono no puede mostrar vídeo protegido en las gafas. Toca para ocultar este aviso.</string>
+    <string name="space_protected_presented_dex">%1$s solo se ve en negro aquí, probablemente porque su vídeo está protegido. Para verlo, activa Samsung DeX y vuelve a abrir %1$s. Toca para ocultar este aviso.</string>
 </resources>
